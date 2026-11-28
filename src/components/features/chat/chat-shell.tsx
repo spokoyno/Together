@@ -63,13 +63,13 @@ export function ChatShell({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 pb-3">
-        <div className="flex gap-1 rounded-full bg-[var(--input-bg)] p-1">
+      <div className="border-b border-border/70 px-4 pb-3">
+        <div className="flex gap-1 rounded-full surface-input p-1">
           <button
             className={`flex-1 rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
               tab === "chat"
-                ? "bg-[var(--surface)] text-[var(--foreground)] shadow-sm"
-                : "text-[var(--muted)]"
+                ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]"
+                : "text-muted hover:text-foreground"
             }`}
             onClick={() => setTab("chat")}
             type="button"
@@ -79,8 +79,8 @@ export function ChatShell({
           <button
             className={`flex-1 rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
               tab === "personal"
-                ? "bg-[var(--surface)] text-[var(--foreground)] shadow-sm"
-                : "text-[var(--muted)]"
+                ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]"
+                : "text-muted hover:text-foreground"
             }`}
             onClick={() => setTab("personal")}
             type="button"

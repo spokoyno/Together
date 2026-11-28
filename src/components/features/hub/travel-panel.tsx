@@ -55,16 +55,16 @@ export function TravelPanel({ destinations }: TravelPanelProps) {
 
   return (
     <>
-      <div className="mb-4 flex gap-2">
+      <div className="mb-5 flex gap-1 rounded-[1.25rem] surface-input p-1">
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${tab === "planned" ? "bg-[var(--accent)] text-white" : "surface-input"}`}
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${tab === "planned" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"}`}
           onClick={() => setTab("planned")}
           type="button"
         >
           {t("hubPlannedTab")}
         </button>
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${tab === "completed" ? "bg-[var(--accent)] text-white" : "surface-input"}`}
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${tab === "completed" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"}`}
           onClick={() => setTab("completed")}
           type="button"
         >
@@ -77,7 +77,7 @@ export function TravelPanel({ destinations }: TravelPanelProps) {
           visible.map((item) => (
             <article className="rounded-3xl surface-panel p-4" key={item.id}>
               <div className="flex items-start gap-3">
-                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
                   <MapPin aria-hidden className="size-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -93,9 +93,9 @@ export function TravelPanel({ destinations }: TravelPanelProps) {
                     />
                   </div>
                   {item.description ? (
-                    <p className="mt-1 text-sm text-[var(--muted)]">{item.description}</p>
+                    <p className="mt-1 text-sm text-muted">{item.description}</p>
                   ) : null}
-                  <p className="mt-2 text-xs text-[var(--muted)]">
+                  <p className="mt-2 text-xs text-muted">
                     {item.author_name}
                     {item.planned_date ? ` · ${formatDateLocalized(locale, item.planned_date)}` : ""}
                     {item.completed_at
@@ -104,7 +104,7 @@ export function TravelPanel({ destinations }: TravelPanelProps) {
                   </p>
                   {item.status === "planned" ? (
                     <button
-                      className="mt-3 rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)]"
+                      className="mt-3 rounded-xl bg-accent-soft px-3 py-2 text-xs font-semibold text-accent"
                       disabled={isPending}
                       onClick={() =>
                         startTransition(async () => {
@@ -133,7 +133,7 @@ export function TravelPanel({ destinations }: TravelPanelProps) {
       {tab === "planned" ? (
         <button
           aria-label={t("hubTravelAdd")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary"
           onClick={() => setShowCreate(true)}
           type="button"
         >
@@ -172,10 +172,10 @@ export function TravelPanel({ destinations }: TravelPanelProps) {
                 type="date"
                 value={plannedDate}
               />
-              <p className="text-xs text-[var(--muted)]">{t("hubDateCalendarHint")}</p>
+              <p className="text-xs text-muted">{t("hubDateCalendarHint")}</p>
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={isPending}
                 type="submit"
               >

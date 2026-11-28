@@ -498,12 +498,12 @@ export function ChatPanel({
 
         {isLoadingOlder ? (
           <div className="mb-3 flex justify-center">
-            <Loader2 aria-hidden className="size-5 animate-spin text-[var(--muted)]" />
+            <Loader2 aria-hidden className="size-5 animate-spin text-muted" />
           </div>
         ) : hasMore ? (
-          <p className="mb-3 text-center text-xs text-[var(--muted)]">{t("chatScrollUp")}</p>
+          <p className="mb-3 text-center text-xs text-muted">{t("chatScrollUp")}</p>
         ) : messages.length > 0 ? (
-          <p className="mb-3 text-center text-xs text-[var(--muted)]">{t("chatConversationStart")}</p>
+          <p className="mb-3 text-center text-xs text-muted">{t("chatConversationStart")}</p>
         ) : null}
 
         {messages.length ? (
@@ -511,7 +511,7 @@ export function ChatPanel({
             {renderedMessages.map(({ message, showDay }) => (
               <div key={message.id}>
                 {showDay ? (
-                  <p className="my-4 text-center text-xs font-medium text-[var(--muted)]">
+                  <p className="sticky top-1 z-[1] mx-auto my-4 w-fit rounded-full border border-border/60 bg-chat-bg/80 px-3 py-1 text-center text-[11px] font-semibold text-muted backdrop-blur">
                     {formatChatDayHeaderLocalized(locale, message.createdAt)}
                   </p>
                 ) : null}
@@ -530,7 +530,7 @@ export function ChatPanel({
                 {message.sendStatus === "failed" ? (
                   <div className={`mt-1 flex ${message.senderId === userId ? "justify-end" : "justify-start"}`}>
                     <button
-                      className="text-xs font-semibold text-[var(--accent)] underline"
+                      className="text-xs font-semibold text-accent underline"
                       onClick={() => handleRetry(message)}
                       type="button"
                     >
@@ -544,8 +544,8 @@ export function ChatPanel({
         ) : (
           <div className="grid h-full place-items-center px-6 text-center">
             <div>
-              <p className="text-lg font-semibold">{t("chatStartTitle")}</p>
-              <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+              <p className="font-display text-xl font-semibold">{t("chatStartTitle")}</p>
+              <p className="mt-2 text-sm leading-6 text-muted">
                 {t("chatStartHint", { name: partnerName })}
               </p>
             </div>
@@ -556,7 +556,7 @@ export function ChatPanel({
 
       {partnerTyping ? (
         <div className="px-4 pb-1">
-          <p className="chat-typing-indicator text-xs text-[var(--muted)]">
+          <p className="chat-typing-indicator text-xs text-muted">
             {t("chatTyping", { name: partnerName })}
           </p>
         </div>
@@ -569,10 +569,10 @@ export function ChatPanel({
         {replyTo ? (
           <div className="mb-2 flex items-center gap-2 rounded-2xl surface-panel px-3 py-2">
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-[var(--accent)]">
+              <p className="text-xs font-medium text-accent">
                 {t("chatReplyTo", { name: replyTo.senderName })}
               </p>
-              <p className="truncate text-xs text-[var(--muted)]">
+              <p className="truncate text-xs text-muted">
                 {replyTo.body ?? t("chatPhotoLabel")}
               </p>
             </div>
@@ -592,7 +592,7 @@ export function ChatPanel({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img alt="" className="size-16 rounded-2xl object-cover shadow-md" src={pendingImagePreview} />
             {isUploading ? (
-              <Loader2 aria-hidden className="size-5 animate-spin text-[var(--muted)]" />
+              <Loader2 aria-hidden className="size-5 animate-spin text-muted" />
             ) : (
               <button
                 className="rounded-full surface-input px-3 py-1 text-xs font-semibold"
@@ -613,7 +613,7 @@ export function ChatPanel({
             renderTrigger={({ open, disabled }) => (
               <button
                 aria-label={t("chatAttachPhoto")}
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--surface)] text-[var(--muted)] shadow-md transition-transform active:scale-95 disabled:opacity-50"
+                className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-surface text-muted hover:text-foreground disabled:opacity-50"
                 disabled={disabled}
                 onClick={open}
                 type="button"
@@ -623,7 +623,7 @@ export function ChatPanel({
             )}
           />
           <textarea
-            className="max-h-28 min-h-11 flex-1 resize-none rounded-[22px] bg-[var(--surface)] px-4 py-2.5 text-[15px] shadow-md transition-colors focus:border-[var(--accent)] focus:outline-none"
+            className="max-h-28 min-h-11 flex-1 resize-none rounded-[22px] border border-border bg-surface px-4 py-2.5 text-[15px] shadow-[0_8px_24px_-12px_var(--shadow)] transition-colors focus:border-accent/60 focus:outline-none"
             disabled={isUploading}
             maxLength={2000}
             onChange={(event) => {
@@ -645,7 +645,7 @@ export function ChatPanel({
           {canSend ? (
             <button
               aria-label={t("chatSend")}
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-white shadow-md transition-transform active:scale-95 disabled:opacity-50"
+              className="grid size-11 shrink-0 place-items-center rounded-full btn-primary transition-transform active:scale-95 disabled:opacity-50"
               disabled={isUploading}
               type="submit"
             >
@@ -665,13 +665,13 @@ export function ChatPanel({
       </form>
 
       {saveNoteTarget ? (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/40 p-4 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]">
+        <div className="sheet-backdrop fixed inset-0 z-50 flex items-end bg-black/55 backdrop-blur-[3px]">
           <form
-            className="w-full max-w-md rounded-3xl surface-panel p-5 shadow-xl"
+            className="sheet-panel mx-auto max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] surface-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6"
             onSubmit={submitSaveWithNote}
           >
             <p className="text-lg font-semibold">{t("chatSaveWithNote")}</p>
-            <p className="mt-1 text-sm text-[var(--muted)]">{t("chatSaveWithNoteHint")}</p>
+            <p className="mt-1 text-sm text-muted">{t("chatSaveWithNoteHint")}</p>
             <textarea
               autoFocus
               className="mt-4 min-h-24 w-full rounded-2xl surface-input px-4 py-3 text-sm"
@@ -690,7 +690,7 @@ export function ChatPanel({
                 {t("commonCancel")}
               </button>
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={isPending || !saveNoteDraft.trim()}
                 type="submit"
               >

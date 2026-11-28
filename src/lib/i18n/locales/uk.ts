@@ -71,6 +71,8 @@ const overrides: CatalogOverride = {
   ratingLabel: "Оцінка",
   ratingNotYet: "ще не оцінив(ла)",
   dashboardTogether: "Разом",
+  dashboardDaysTogether: "днів разом",
+  dashboardSince: "з {date}",
   dashboardDays: "днів",
   dashboardPartnerMood: "Настрій партнера",
   dashboardYourMood: "Ваш настрій",

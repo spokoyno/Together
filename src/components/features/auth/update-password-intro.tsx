@@ -8,9 +8,9 @@ export function UpdatePasswordIntro() {
 
   return (
     <>
-      <p className="text-sm font-medium text-[var(--accent)]">{t("authNewPassword")}</p>
-      <h1 className="mt-2 text-3xl font-semibold">{t("authUpdatePasswordTitle")}</h1>
-      <p className="mt-3 leading-7 text-[var(--muted)]">{t("authUpdatePasswordHint")}</p>
+      <p className="text-sm font-medium text-accent">{t("authNewPassword")}</p>
+      <h1 className="mt-2 text-[2.1rem] leading-tight">{t("authUpdatePasswordTitle")}</h1>
+      <p className="mt-3 leading-7 text-muted">{t("authUpdatePasswordHint")}</p>
       <UpdatePasswordForm />
     </>
   );

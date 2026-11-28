@@ -127,8 +127,8 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
   return (
     <>
       <header>
-        <h1 className="text-2xl font-bold">{t("plansTitle")}</h1>
-        <p className="mt-1 text-sm text-[var(--muted)]">{t("plansCalendarSubtitle")}</p>
+        <h1 className="text-[2rem] leading-tight">{t("plansTitle")}</h1>
+        <p className="mt-1 text-sm text-muted">{t("plansCalendarSubtitle")}</p>
       </header>
 
       <section className="mt-6 rounded-3xl surface-panel p-4">
@@ -142,7 +142,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
             <ChevronLeft aria-hidden className="size-5" />
           </button>
           <p className="font-semibold capitalize">
-            {month.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}
+            {month.toLocaleDateString(locale, { month: "long", year: "numeric" })}
           </p>
           <button
             aria-label={t("plansNextMonth")}
@@ -154,7 +154,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
           </button>
         </div>
 
-        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-[var(--muted)]">
+        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted">
           {WEEKDAY_KEYS.map((key) => (
             <span key={key}>{t(key)}</span>
           ))}
@@ -175,9 +175,9 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
               <button
                 className={`relative grid h-11 place-items-center rounded-2xl text-sm font-medium transition-colors ${
                   isSelected
-                    ? "bg-[var(--accent)] text-white"
+                    ? "bg-accent-fill text-on-accent"
                     : isToday
-                      ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                      ? "bg-accent-soft text-accent"
                       : "surface-input"
                 }`}
                 key={cell.key}
@@ -193,7 +193,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
                 {hasPlans ? (
                   <span
                     className={`absolute bottom-1 size-1.5 rounded-full ${
-                      isSelected ? "bg-white" : "bg-[var(--accent)]"
+                      isSelected ? "bg-white" : "bg-accent-fill"
                     }`}
                   />
                 ) : null}
@@ -207,7 +207,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold">{formatDateLocalized(locale, selectedDay)}</h2>
           <button
-            className="inline-flex items-center gap-1 rounded-2xl bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-1 rounded-2xl btn-primary px-3 py-2 text-sm font-semibold"
             onClick={() => setShowCreate(true)}
             type="button"
           >
@@ -220,7 +220,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
           <div className="mt-3 flex flex-wrap gap-2">
             {selectedHolidays.map((holiday) => (
               <span
-                className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent)]"
+                className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"
                 key={holiday.key}
               >
                 {holiday.emoji} {holiday.label}
@@ -237,11 +237,11 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
                   <div>
                     <p className="font-semibold">{plan.title}</p>
                     {plan.details ? (
-                      <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{plan.details}</p>
+                      <p className="mt-1 text-sm leading-6 text-muted">{plan.details}</p>
                     ) : null}
                     <div className="mt-2 flex flex-wrap gap-2 text-xs">
                       {plan.is_surprise ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2 py-1 text-[var(--accent)]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-1 text-accent">
                           <Gift aria-hidden className="size-3" />
                           {t("plansSurprise")}
                         </span>
@@ -254,7 +254,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
                   {plan.created_by === userId ? (
                     <div className="flex gap-2">
                       <button
-                        className="text-xs font-semibold text-[var(--accent)]"
+                        className="text-xs font-semibold text-accent"
                         disabled={isPending}
                         onClick={() => startTransition(() => completePlan(plan.id))}
                         type="button"
@@ -262,7 +262,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
                         {t("plansDone")}
                       </button>
                       <button
-                        className="text-xs text-[var(--muted)]"
+                        className="text-xs text-muted"
                         disabled={isPending}
                         onClick={() => startTransition(() => deletePlan(plan.id))}
                         type="button"
@@ -275,7 +275,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
               </article>
             ))
           ) : (
-            <p className="rounded-3xl surface-panel border-dashed px-4 py-8 text-center text-sm text-[var(--muted)]">
+            <p className="rounded-3xl surface-panel border-dashed px-4 py-8 text-center text-sm text-muted">
               {t("plansDayEmpty")}
             </p>
           )}
@@ -283,9 +283,9 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
       </section>
 
       {showCreate ? (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/40 p-4 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]">
+        <div className="sheet-backdrop fixed inset-0 z-50 flex items-end bg-black/55 backdrop-blur-[3px]">
           <form
-            className="w-full max-w-md rounded-3xl surface-panel p-5 shadow-xl"
+            className="sheet-panel mx-auto max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] surface-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6"
             onSubmit={handleCreate}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -300,7 +300,7 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
               </button>
             </div>
 
-            <p className="mb-3 text-sm text-[var(--muted)]">{formatDateLocalized(locale, selectedDay)}</p>
+            <p className="mb-3 text-sm text-muted">{formatDateLocalized(locale, selectedDay)}</p>
 
             <div className="grid gap-3">
               <input
@@ -320,15 +320,15 @@ export function CalendarPlansPanel({ plans, userId, holidays }: CalendarPlansPan
                   <Gift aria-hidden className="size-4" />
                   {t("plansSurprise")}
                 </span>
-                <input className="size-5 accent-[var(--accent)]" name="isSurprise" type="checkbox" />
+                <input className="size-5 accent-accent-fill" name="isSurprise" type="checkbox" />
               </label>
               <label className="flex items-center justify-between rounded-2xl surface-input px-4 py-3">
                 <span className="font-medium">{t("plansRemindLabel")}</span>
-                <input className="size-5 accent-[var(--accent)]" name="remindEnabled" type="checkbox" />
+                <input className="size-5 accent-accent-fill" name="remindEnabled" type="checkbox" />
               </label>
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
               <button
-                className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
                 disabled={isPending}
                 type="submit"
               >

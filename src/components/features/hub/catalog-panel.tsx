@@ -45,7 +45,7 @@ function Poster({ url, emoji }: { url: string | null; emoji: string }) {
   }
 
   return (
-    <div className="grid size-28 shrink-0 place-items-center rounded-2xl bg-[var(--accent-soft)] text-2xl">
+    <div className="grid size-28 shrink-0 place-items-center rounded-2xl bg-accent-soft text-2xl">
       {emoji}
     </div>
   );
@@ -215,7 +215,7 @@ export function CatalogPanel({
                   </div>
                   {tab === "want" ? (
                     <button
-                      className="mt-3 rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+                      className="mt-3 rounded-xl btn-primary px-3 py-2.5 text-xs font-semibold disabled:opacity-60"
                       disabled={isPending}
                       onClick={() =>
                         setCompleteModal({
@@ -232,7 +232,7 @@ export function CatalogPanel({
                   ) : (
                     <div className="mt-3 space-y-2">
                       <div>
-                        <p className="mb-1 text-xs text-[var(--muted)]">{t("commonYou")}</p>
+                        <p className="mb-1 text-xs text-muted">{t("commonYou")}</p>
                         <RatingInput
                           onChange={(value) =>
                             setRatingDrafts((current) => ({ ...current, [entry.id]: value }))
@@ -247,7 +247,7 @@ export function CatalogPanel({
               </div>
 
               {tab === "completed" ? (
-                <div className="space-y-2 border-t border-[var(--border)] px-4 py-4">
+                <div className="space-y-2 border-t border-border px-4 py-4">
                   {entry.reviews[partnerId] ? (
                     <p className="rounded-xl surface-input px-3 py-2 text-sm">
                       <span className="font-semibold">{partnerName}: </span>
@@ -266,7 +266,7 @@ export function CatalogPanel({
                     value={reviewDrafts[entry.id] ?? entry.reviews[userId] ?? ""}
                   />
                   <button
-                    className="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+                    className="rounded-xl btn-primary px-3 py-2.5 text-xs font-semibold disabled:opacity-60"
                     disabled={isPending}
                     onClick={() => saveFeedback(entry.id)}
                     type="button"
@@ -288,7 +288,7 @@ export function CatalogPanel({
       {tab === "want" ? (
         <button
           aria-label={t("commonAdd")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary"
           onClick={() => setShowSearch(true)}
           type="button"
         >
@@ -298,7 +298,7 @@ export function CatalogPanel({
 
       {showSearch ? (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-[var(--background)]"
+          className="fixed inset-0 z-50 flex flex-col bg-background"
           onClick={() => {
             setShowSearch(false);
             setQuery("");
@@ -307,8 +307,8 @@ export function CatalogPanel({
           role="presentation"
         >
           <div className="flex flex-col flex-1" onClick={(event) => event.stopPropagation()}>
-          <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-3">
-            <Search aria-hidden className="size-5 shrink-0 text-[var(--muted)]" />
+          <div className="flex items-center gap-2 border-b border-border px-4 py-3">
+            <Search aria-hidden className="size-5 shrink-0 text-muted" />
             <input
               autoFocus
               className="min-w-0 flex-1 bg-transparent text-base outline-none"
@@ -343,16 +343,16 @@ export function CatalogPanel({
                     <div className="min-w-0">
                       <p className="font-semibold leading-snug">{item.title}</p>
                       {item.year ? (
-                        <p className="mt-1 text-xs text-[var(--muted)]">{item.year}</p>
+                        <p className="mt-1 text-xs text-muted">{item.year}</p>
                       ) : null}
                     </div>
                   </button>
                 ))}
               </div>
             ) : query.length >= 2 ? (
-              <p className="text-center text-sm text-[var(--muted)]">{t("hubNothingFound")}</p>
+              <p className="text-center text-sm text-muted">{t("hubNothingFound")}</p>
             ) : (
-              <p className="text-center text-sm text-[var(--muted)]">{t("hubMinTwoChars")}</p>
+              <p className="text-center text-sm text-muted">{t("hubMinTwoChars")}</p>
             )}
           </div>
           </div>
@@ -362,7 +362,7 @@ export function CatalogPanel({
       {addModal ? (
         <ModalSheet as="form" onClose={() => setAddModal(null)} onSubmit={submitAdd} open>
             <p className="text-lg font-bold">{addModal.item.title}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">{t("hubYourRating")}</p>
+            <p className="mt-2 text-sm text-muted">{t("hubYourRating")}</p>
             <div className="mt-2">
               <RatingInput
                 onChange={(rating) => setAddModal((current) => (current ? { ...current, rating } : null))}
@@ -370,7 +370,7 @@ export function CatalogPanel({
               />
             </div>
             <button
-              className="mt-4 w-full rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+              className="mt-4 w-full rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
               disabled={isPending}
               type="submit"
             >
@@ -382,7 +382,7 @@ export function CatalogPanel({
       {completeModal ? (
         <ModalSheet as="form" onClose={() => setCompleteModal(null)} onSubmit={submitComplete} open>
             <p className="text-lg font-bold">{completeModal.title}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">{t("hubYourRating")}</p>
+            <p className="mt-2 text-sm text-muted">{t("hubYourRating")}</p>
             <div className="mt-2">
               <RatingInput
                 onChange={(rating) =>
@@ -402,7 +402,7 @@ export function CatalogPanel({
               value={completeModal.review}
             />
             <button
-              className="mt-4 w-full rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+              className="mt-4 w-full rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
               disabled={isPending}
               type="submit"
             >

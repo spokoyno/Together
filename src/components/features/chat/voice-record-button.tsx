@@ -100,8 +100,8 @@ export function VoiceRecordButton({ disabled, onRecorded, onError }: VoiceRecord
         <div
           className={`absolute bottom-full right-0 mb-2 whitespace-nowrap rounded-2xl px-3 py-2 text-xs font-medium shadow-lg ${
             cancelHint
-              ? "bg-[var(--danger-bg)] text-[var(--danger-text)]"
-              : "surface-panel text-[var(--foreground)]"
+              ? "bg-danger-bg text-danger-text"
+              : "surface-panel text-foreground"
           }`}
         >
           {cancelHint ? (
@@ -118,7 +118,7 @@ export function VoiceRecordButton({ disabled, onRecorded, onError }: VoiceRecord
       <button
         aria-label={t("chatVoiceHold")}
         className={`grid size-11 shrink-0 place-items-center rounded-full shadow-md transition-transform active:scale-95 disabled:opacity-50 ${
-          recording ? "bg-[var(--danger-bg)] text-[var(--danger-text)]" : "bg-[var(--accent)] text-white"
+          recording ? "bg-danger-bg text-danger-text" : "bg-accent-fill text-on-accent"
         }`}
         disabled={disabled}
         onPointerCancel={handlePointerUp}

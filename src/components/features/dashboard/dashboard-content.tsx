@@ -35,7 +35,7 @@ export async function DashboardContent({
     ? daysBetween(context.relationshipStartedOn)
     : null;
 
-  const [profilesResult, myMoodResult, partnerMoodResult, dailyQuestion, nearestCountdown] =
+  const [profilesResult, myMoodResult, partnerMoodResult, dailyQuestion, nearestCountdown, heroResult] =
     await Promise.all([
       supabase.from("profiles").select("id, avatar_path, birthday").in("id", profileIds),
       supabase
@@ -64,13 +64,24 @@ export async function DashboardContent({
         partnerId: partner.id,
         partnerName: partner.display_name,
       }).catch(() => null),
+      // Latest photo memory: shown behind the couple card on the home screen.
+      supabase
+        .from("memories")
+        .select("media_path")
+        .eq("couple_id", context.coupleId)
+        .not("media_path", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
     ]);
+
+  const heroPath = (heroResult.data?.media_path as string | null | undefined) ?? null;
 
   const signed = await signMediaPaths(
     supabase,
-    (profilesResult.data ?? [])
-      .map((row) => row.avatar_path)
-      .filter((path): path is string => Boolean(path)),
+    [...(profilesResult.data ?? []).map((row) => row.avatar_path), heroPath].filter(
+      (path): path is string => Boolean(path),
+    ),
   );
 
   const myProfile = profilesResult.data?.find((row) => row.id === userId);
@@ -81,6 +92,8 @@ export async function DashboardContent({
     <DashboardHome
       dailyQuestionPrompt={dailyQuestion?.questions?.prompt ?? ""}
       daysTogether={daysTogether}
+      heroPhotoUrl={heroPath ? (signed[heroPath] ?? null) : null}
+      relationshipStartedOn={context.relationshipStartedOn}
       myAvatarUrl={myProfile?.avatar_path ? signed[myProfile.avatar_path] ?? null : null}
       myMood={{
         level: (myMoodResult.data?.level as MoodLevel | undefined) ?? null,

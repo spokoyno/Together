@@ -26,8 +26,8 @@ export function GenderSelect({ value, onChange, disabled }: GenderSelectProps) {
         <button
           className={`min-h-11 rounded-2xl px-2 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60 ${
             value === option
-              ? "bg-[var(--accent)] text-white"
-              : "surface-input text-[var(--foreground)]"
+              ? "bg-accent-fill text-on-accent"
+              : "surface-input text-foreground"
           }`}
           disabled={disabled}
           key={option}

@@ -67,7 +67,7 @@ function PollResultsBody({
   return (
     <div className="grid gap-4">
       {scoreTotal > 0 ? (
-        <p className="rounded-2xl bg-[var(--accent-soft)] px-4 py-3 text-center text-sm font-semibold text-[var(--accent)]">
+        <p className="rounded-2xl bg-accent-soft px-4 py-3 text-center text-sm font-semibold text-accent">
           {t("hubPollsScore", { correct: scoreCorrect, total: scoreTotal })}
         </p>
       ) : null}
@@ -90,21 +90,21 @@ function PollResultsBody({
 
           {result.chosenTextAnswer ? (
             <p className="mt-3 text-sm">
-              <span className="text-[var(--muted)]">{t("hubPollsYourChoice")}: </span>
+              <span className="text-muted">{t("hubPollsYourChoice")}: </span>
               {result.chosenTextAnswer}
             </p>
           ) : null}
 
           {result.chosenOptionLabel ? (
             <p className="mt-3 text-sm">
-              <span className="text-[var(--muted)]">{t("hubPollsYourChoice")}: </span>
+              <span className="text-muted">{t("hubPollsYourChoice")}: </span>
               {result.chosenOptionLabel}
             </p>
           ) : null}
 
           {result.correctOptionLabels.length ? (
             <p className="mt-2 text-sm">
-              <span className="text-[var(--muted)]">{t("hubPollsCorrectAnswer")}: </span>
+              <span className="text-muted">{t("hubPollsCorrectAnswer")}: </span>
               {result.correctOptionLabels.join(", ")}
             </p>
           ) : null}
@@ -112,7 +112,7 @@ function PollResultsBody({
       ))}
 
       <button
-        className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white"
+        className="rounded-2xl btn-primary py-3 font-semibold"
         onClick={onClose}
         type="button"
       >
@@ -286,24 +286,24 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
             pendingForMe.map((poll) => (
               <article className="rounded-3xl surface-panel p-4" key={poll.id}>
                 <div className="flex items-start gap-3">
-                  <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
                     <ListChecks aria-hidden className="size-6" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{poll.title}</p>
-                    <p className="mt-1 text-sm text-[var(--muted)]">
+                    <p className="mt-1 text-sm text-muted">
                       {t("hubPollsFrom", {
                         name: poll.creator_name,
                         date: formatDateLocalized(locale, poll.created_at.slice(0, 10)),
                       })}
                     </p>
-                    <p className="mt-1 text-xs text-[var(--muted)]">
+                    <p className="mt-1 text-xs text-muted">
                       {poll.questions.length === 1
                         ? t("hubPollsQuestionOne")
                         : t("hubPollsQuestionCount", { count: poll.questions.length })}
                     </p>
                     <button
-                      className="mt-3 rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-white"
+                      className="mt-3 rounded-xl btn-primary px-3 py-2.5 text-xs font-semibold"
                       onClick={() => {
                         setAnswerPollId(poll.id);
                         setAnswerDrafts({});
@@ -334,10 +334,10 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                 onClick={() => setDetailPollId(poll.id)}
                 type="button"
               >
-                <span className="h-8 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                <span className="h-8 w-1 shrink-0 rounded-full bg-accent-fill" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{poll.title}</span>
-                  <span className="mt-0.5 block text-xs text-[var(--muted)]">
+                  <span className="mt-0.5 block text-xs text-muted">
                     {poll.respondent_name
                       ? t("hubPollsRespondedBy", { name: poll.respondent_name })
                       : poll.creator_name}
@@ -347,7 +347,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                   </span>
                 </span>
                 {poll.completed_at ? (
-                  <time className="shrink-0 text-xs text-[var(--muted)]">
+                  <time className="shrink-0 text-xs text-muted">
                     {formatDateLocalized(locale, poll.completed_at.slice(0, 10))}
                   </time>
                 ) : null}
@@ -364,7 +364,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
 
       <button
         aria-label={t("hubPollsCreate")}
-        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg active:scale-95"
+        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary active:scale-95"
         onClick={() => setShowCreate(true)}
         type="button"
       >
@@ -403,7 +403,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                     {questions.length > 1 ? (
                       <button
                         aria-label={t("hubPollsDeleteQuestion")}
-                        className="grid size-8 place-items-center rounded-full text-[var(--muted)]"
+                        className="grid size-8 place-items-center rounded-full text-muted"
                         onClick={() => removeQuestion(questionIndex)}
                         type="button"
                       >
@@ -413,7 +413,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                   </div>
 
                   <input
-                    className="w-full rounded-xl bg-[var(--surface)] px-3 py-2.5 text-sm"
+                    className="w-full rounded-xl bg-surface px-3 py-2.5 text-sm"
                     onChange={(event) => updateQuestion(questionIndex, { prompt: event.target.value })}
                     placeholder={t("hubPollsQuestionPlaceholder")}
                     required
@@ -423,7 +423,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                   <label className="mt-3 flex min-h-10 items-center gap-2 text-sm font-medium">
                     <input
                       checked={question.allowsText}
-                      className="size-4 accent-[var(--accent)]"
+                      className="size-4 accent-accent-fill"
                       onChange={(event) =>
                         updateQuestion(questionIndex, { allowsText: event.target.checked })
                       }
@@ -437,7 +437,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                       {question.options.map((option, optionIndex) => (
                         <div className="flex items-center gap-2" key={optionIndex}>
                           <input
-                            className="min-w-0 flex-1 rounded-xl bg-[var(--surface)] px-3 py-2.5 text-sm"
+                            className="min-w-0 flex-1 rounded-xl bg-surface px-3 py-2.5 text-sm"
                             onChange={(event) =>
                               updateOption(questionIndex, optionIndex, { label: event.target.value })
                             }
@@ -450,7 +450,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                             className={`grid size-11 shrink-0 place-items-center rounded-xl ${
                               option.isCorrect
                                 ? "bg-emerald-500/20 text-emerald-400"
-                                : "surface-input text-[var(--muted)]"
+                                : "surface-input text-muted"
                             }`}
                             onClick={() =>
                               updateOption(questionIndex, optionIndex, { isCorrect: !option.isCorrect })
@@ -463,13 +463,13 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                         </div>
                       ))}
                       <button
-                        className="rounded-xl px-2 py-2 text-left text-xs font-semibold text-[var(--accent)]"
+                        className="rounded-xl px-2 py-2 text-left text-xs font-semibold text-accent"
                         onClick={() => addOption(questionIndex)}
                         type="button"
                       >
                         {t("hubPollsAddOption")}
                       </button>
-                      <p className="text-xs text-[var(--muted)]">{t("hubPollsMarkCorrectHint")}</p>
+                      <p className="text-xs text-muted">{t("hubPollsMarkCorrectHint")}</p>
                     </div>
                   ) : null}
                 </div>
@@ -486,7 +486,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
 
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={!title.trim() || isPending}
                 type="submit"
               >
@@ -497,9 +497,9 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
       ) : null}
 
       {answerPoll ? (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/40 p-4 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]">
+        <div className="sheet-backdrop fixed inset-0 z-50 flex items-end bg-black/55 backdrop-blur-[3px]">
           <form
-            className="max-h-[90vh] w-full overflow-y-auto rounded-3xl surface-panel p-5 shadow-xl"
+            className="sheet-panel mx-auto max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] surface-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6"
             onSubmit={submitAnswers}
           >
             <div className="mb-4 flex items-center justify-between gap-3">
@@ -529,7 +529,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
 
                     {isTextOnly ? (
                       <textarea
-                        className="mt-3 min-h-20 w-full rounded-xl bg-[var(--surface)] px-3 py-2.5 text-sm"
+                        className="mt-3 min-h-20 w-full rounded-xl bg-surface px-3 py-2.5 text-sm"
                         onChange={(event) => setAnswer(question.id, { textAnswer: event.target.value })}
                         placeholder={t("hubPollsYourAnswer")}
                         value={draft?.textAnswer ?? ""}
@@ -539,13 +539,13 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
                         {question.options.map((option) => (
                           <label
                             className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 ${
-                              draft?.optionId === option.id ? "bg-[var(--accent-soft)]" : "bg-[var(--surface)]"
+                              draft?.optionId === option.id ? "bg-accent-soft" : "bg-surface"
                             }`}
                             key={option.id}
                           >
                             <input
                               checked={draft?.optionId === option.id}
-                              className="size-4 accent-[var(--accent)]"
+                              className="size-4 accent-accent-fill"
                               name={`poll-${question.id}`}
                               onChange={() => setAnswer(question.id, { optionId: option.id })}
                               type="radio"
@@ -562,7 +562,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
 
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={isPending}
                 type="submit"
               >
@@ -574,8 +574,8 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
       ) : null}
 
       {submitResult ? (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/40 p-4 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]">
-          <div className="max-h-[90vh] w-full overflow-y-auto rounded-3xl surface-panel p-5 shadow-xl">
+        <div className="sheet-backdrop fixed inset-0 z-50 flex items-end bg-black/55 backdrop-blur-[3px]">
+          <div className="sheet-panel mx-auto max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] surface-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6">
             <div className="mb-4 flex items-center justify-between gap-3">
               <p className="text-lg font-bold">{t("hubPollsResultsTitle")}</p>
               <button
@@ -594,8 +594,8 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
       ) : null}
 
       {detailPoll ? (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/40 p-4 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]">
-          <div className="max-h-[90vh] w-full overflow-y-auto rounded-3xl surface-panel p-5 shadow-xl">
+        <div className="sheet-backdrop fixed inset-0 z-50 flex items-end bg-black/55 backdrop-blur-[3px]">
+          <div className="sheet-panel mx-auto max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] surface-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6">
             <div className="mb-4 flex items-center justify-between gap-3">
               <p className="text-lg font-bold">{detailPoll.title}</p>
               <button
@@ -608,7 +608,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
               </button>
             </div>
 
-            <p className="mb-4 text-sm text-[var(--muted)]">
+            <p className="mb-4 text-sm text-muted">
               {t("hubPollsFrom", {
                 name: detailPoll.creator_name,
                 date: formatDateLocalized(locale, detailPoll.created_at.slice(0, 10)),
@@ -619,7 +619,7 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
             </p>
 
             {detailPoll.score_total != null && detailPoll.score_correct != null ? (
-              <p className="mb-4 rounded-2xl bg-[var(--accent-soft)] px-4 py-3 text-center text-sm font-semibold text-[var(--accent)]">
+              <p className="mb-4 rounded-2xl bg-accent-soft px-4 py-3 text-center text-sm font-semibold text-accent">
                 {t("hubPollsScore", {
                   correct: detailPoll.score_correct,
                   total: detailPoll.score_total,
@@ -655,20 +655,20 @@ export function PollsPanel({ polls, userId, partnerId, partnerName }: PollsPanel
 
                     {chosenLabel ? (
                       <p className="mt-3 text-sm">
-                        <span className="text-[var(--muted)]">{t("hubPollsYourChoice")}: </span>
+                        <span className="text-muted">{t("hubPollsYourChoice")}: </span>
                         {chosenLabel}
                       </p>
                     ) : null}
 
                     {correctLabels.length ? (
                       <p className="mt-2 text-sm">
-                        <span className="text-[var(--muted)]">{t("hubPollsCorrectAnswer")}: </span>
+                        <span className="text-muted">{t("hubPollsCorrectAnswer")}: </span>
                         {correctLabels.join(", ")}
                       </p>
                     ) : null}
 
                     {question.allows_text && question.chosen_text_answer ? (
-                      <p className="mt-2 text-xs text-[var(--muted)]">{t("hubPollsTextAnswer")}</p>
+                      <p className="mt-2 text-xs text-muted">{t("hubPollsTextAnswer")}</p>
                     ) : null}
                   </div>
                 );

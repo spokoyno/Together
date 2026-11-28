@@ -64,21 +64,21 @@ export function DistanceOnboardingForm() {
           <button
             className={`rounded-3xl border p-4 text-left transition-colors ${
               active
-                ? "border-[var(--accent)] bg-[var(--accent-soft)]"
-                : "border-[var(--border)] surface-panel"
+                ? "border-accent bg-accent-soft"
+                : "border-border surface-panel"
             }`}
             key={option.value}
             onClick={() => setSelected(option.value)}
             type="button"
           >
             <p className="font-bold">{option.label}</p>
-            <p className="mt-1 text-sm text-[var(--muted)]">{option.description}</p>
+            <p className="mt-1 text-sm text-muted">{option.description}</p>
           </button>
         );
       })}
       {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
       <button
-        className="mt-2 rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+        className="mt-2 rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
         disabled={isPending || !selected}
         type="submit"
       >

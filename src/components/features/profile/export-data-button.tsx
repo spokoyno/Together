@@ -38,7 +38,7 @@ export function ExportDataButton() {
       >
         {isPending ? t("pairExportPreparing") : t("profileExport")}
       </button>
-      {error ? <p className="mt-2 text-sm text-[var(--danger-text)]">{error}</p> : null}
+      {error ? <p className="mt-2 text-sm text-danger-text">{error}</p> : null}
     </div>
   );
 }

@@ -47,7 +47,7 @@ export function CreateCoupleForm() {
       ) : null}
 
       <button
-        className="rounded-2xl bg-[var(--accent)] px-5 py-4 font-semibold text-white disabled:opacity-60"
+        className="rounded-2xl btn-primary px-5 py-4 font-semibold disabled:opacity-60"
         disabled={isPending}
         type="submit"
       >

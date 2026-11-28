@@ -62,19 +62,34 @@ export function CountdownPanel({ events }: CountdownPanelProps) {
       <section className="grid gap-3">
         {upcoming.length ? (
           upcoming.map((event) => (
-            <article className="rounded-3xl bg-[var(--accent)] p-4 text-white" key={event.id}>
-              <div className="flex items-start justify-between gap-3">
+            <article
+              className="relative flex items-center gap-4 overflow-hidden rounded-[1.6rem] surface-card p-4"
+              key={event.id}
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -left-8 -top-10 size-32 rounded-full bg-accent/15 blur-2xl"
+              />
+              <div className="relative grid w-[4.5rem] shrink-0 place-items-center rounded-[1.2rem] bg-accent-soft py-3 text-center">
+                <span className="font-display text-3xl font-semibold leading-none tabular-nums text-accent">
+                  {daysUntil(event.target_date)}
+                </span>
+                <span className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-accent/80">
+                  {t("commonDays")}
+                </span>
+              </div>
+              <div className="relative flex min-w-0 flex-1 items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <Timer aria-hidden className="size-4 opacity-80" />
-                    <p className="text-sm opacity-80">{countdownLabel(event.target_date)}</p>
+                  <div className="flex items-center gap-1.5 text-muted">
+                    <Timer aria-hidden className="size-3.5" />
+                    <p className="text-xs font-medium">{countdownLabel(event.target_date)}</p>
                   </div>
-                  <p className="mt-2 text-lg font-bold leading-snug">{event.title}</p>
-                  <p className="mt-1 text-sm opacity-80">{formatDateLocalized(locale, event.target_date)}</p>
+                  <p className="mt-1 font-display text-lg font-semibold leading-snug">{event.title}</p>
+                  <p className="mt-0.5 text-xs text-muted">{formatDateLocalized(locale, event.target_date)}</p>
                 </div>
                 <button
                   aria-label={t("commonDelete")}
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-white/15"
+                  className="grid size-9 shrink-0 place-items-center rounded-full text-muted hover:text-danger-text"
                   disabled={isPending}
                   onClick={() =>
                     startTransition(async () => {
@@ -98,12 +113,12 @@ export function CountdownPanel({ events }: CountdownPanelProps) {
 
       {past.length ? (
         <section className="mt-6">
-          <p className="mb-3 text-sm font-semibold text-[var(--muted)]">{t("hubCountdownPast")}</p>
+          <p className="mb-3 text-sm font-semibold text-muted">{t("hubCountdownPast")}</p>
           <div className="grid gap-2">
             {past.map((event) => (
               <article className="rounded-2xl surface-input px-4 py-3 opacity-80" key={event.id}>
                 <p className="font-semibold">{event.title}</p>
-                <p className="mt-1 text-xs text-[var(--muted)]">{formatDateLocalized(locale, event.target_date)}</p>
+                <p className="mt-1 text-xs text-muted">{formatDateLocalized(locale, event.target_date)}</p>
               </article>
             ))}
           </div>
@@ -112,7 +127,7 @@ export function CountdownPanel({ events }: CountdownPanelProps) {
 
       <button
         aria-label={t("hubCountdownAddEvent")}
-        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
+        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary"
         onClick={() => setShowCreate(true)}
         type="button"
       >
@@ -121,7 +136,7 @@ export function CountdownPanel({ events }: CountdownPanelProps) {
 
       {showCreate ? (
         <ModalSheet as="form" onClose={() => setShowCreate(false)} onSubmit={submit} open>
-            <p className="text-lg font-bold">{t("hubCountdownNewEvent")}</p>
+            <p className="font-display text-xl font-semibold">{t("hubCountdownNewEvent")}</p>
             <div className="mt-3 grid gap-3">
               <input
                 className="rounded-2xl surface-input px-4 py-3"
@@ -139,7 +154,7 @@ export function CountdownPanel({ events }: CountdownPanelProps) {
               />
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={isPending}
                 type="submit"
               >

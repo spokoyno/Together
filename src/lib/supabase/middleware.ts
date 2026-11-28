@@ -1,8 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { isAuthPublicPath, isProtectedPath } from "@/lib/auth/paths";
+import { DEMO_MODE } from "@/lib/demo/mode";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
+
+  if (DEMO_MODE) {
+    return supabaseResponse;
+  }
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;

@@ -57,6 +57,8 @@ const overrides: CatalogOverride = {
   ratingLabel: "Puan",
   ratingNotYet: "henüz puanlanmadı",
   dashboardTogether: "Birlikte",
+  dashboardDaysTogether: "gün birlikte",
+  dashboardSince: "{date} tarihinden beri",
   dashboardDays: "gün",
   dashboardPartnerMood: "Partnerin ruh hali",
   dashboardYourMood: "Senin ruh halin",

@@ -57,6 +57,8 @@ const overrides: CatalogOverride = {
   ratingLabel: "評価",
   ratingNotYet: "未評価",
   dashboardTogether: "一緒に",
+  dashboardDaysTogether: "一緒に過ごした日数",
+  dashboardSince: "{date}から",
   dashboardDays: "日",
   dashboardPartnerMood: "パートナーの気分",
   dashboardYourMood: "あなたの気分",

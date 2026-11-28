@@ -1,6 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import {
+  BookOpen,
+  ChefHat,
+  ChevronRight,
+  Clapperboard,
+  Gift,
+  Heart,
+  ListChecks,
+  Sparkles,
+  Trophy,
+  type LucideIcon,
+} from "lucide-react";
 import { formatDateLocalized } from "@/lib/dates";
 import type { ActivityFeedItem } from "@/lib/hub/activity-feed.server";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -47,6 +59,27 @@ function feedSubtitle(item: ActivityFeedItem, t: (key: MessageKey, params?: Reco
   return key ? t(key) : item.subtitle;
 }
 
+const KIND_ICONS: Record<ActivityFeedItem["kind"], LucideIcon> = {
+  memory: Sparkles,
+  movie_watched: Clapperboard,
+  cooking: ChefHat,
+  wish_fulfilled: Gift,
+  tier_completed: Trophy,
+  book_read: BookOpen,
+  poll_completed: ListChecks,
+};
+
+function monthKey(value: string) {
+  return value.slice(0, 7);
+}
+
+function formatMonth(locale: string, value: string) {
+  const label = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
+    new Date(`${value.slice(0, 7)}-01T12:00:00`),
+  );
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
 type ActivityFeedProps = {
   items: ActivityFeedItem[];
 };
@@ -54,62 +87,102 @@ type ActivityFeedProps = {
 export function ActivityFeed({ items }: ActivityFeedProps) {
   const { locale, t } = useLanguage();
 
+  const groups: Array<{ month: string; items: ActivityFeedItem[] }> = [];
+  for (const item of items) {
+    const key = monthKey(item.happened_at);
+    const last = groups.at(-1);
+    if (last && last.month === key) {
+      last.items.push(item);
+    } else {
+      groups.push({ month: key, items: [item] });
+    }
+  }
+
   return (
     <>
       <header>
-        <h1 className="text-2xl font-semibold">{t("feedTitle")}</h1>
-        <p className="mt-1 text-sm text-[var(--muted)]">{t("feedSubtitle")}</p>
+        <h1 className="text-[2rem] leading-tight">{t("feedTitle")}</h1>
+        <p className="mt-1.5 text-sm text-muted">{t("feedSubtitle")}</p>
       </header>
 
       {items.length ? (
-        <section className="mt-6 grid gap-2.5">
-          {items.map((item) => (
-            <article className="rounded-[1.35rem] surface-panel p-4" key={item.id}>
-              <div className="flex gap-3">
-                {item.media_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img alt="" className="size-14 shrink-0 rounded-2xl object-cover" src={item.media_url} />
-                ) : (
-                  <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--input-bg)] text-lg">
-                    {item.kind === "book_read" ? "📚" : item.kind === "movie_watched" ? "🎬" : item.kind === "poll_completed" ? "📋" : "✨"}
-                  </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--accent)]">
-                      {t(KIND_KEYS[item.kind])}
-                    </p>
-                    <time className="shrink-0 text-xs text-[var(--muted)]">
-                      {formatDateLocalized(locale, item.happened_at.slice(0, 10))}
-                    </time>
-                  </div>
-                  <h2 className="mt-1 font-semibold leading-snug">
-                    {item.title || (item.kind === "memory" ? t("feedDefaultMoment") : item.title)}
-                  </h2>
-                  {feedSubtitle(item, t) ? (
-                    <p className="mt-1 line-clamp-2 text-sm text-[var(--muted)]">{feedSubtitle(item, t)}</p>
-                  ) : null}
-                  <p className="mt-2 text-xs text-[var(--muted)]">
-                    {item.actor_name || t("defaultPartner")}
-                  </p>
-                  {item.link_path ? (
-                    <Link
-                      className="mt-2 inline-block text-sm font-medium text-[var(--accent)]"
-                      href={item.link_path}
-                    >
-                      {t("commonOpen")}
-                    </Link>
-                  ) : null}
-                </div>
+        <div className="mt-7 space-y-8">
+          {groups.map((group) => (
+            <section key={group.month}>
+              <h2 className="mb-3 flex items-center gap-3 px-1 font-display text-lg font-semibold">
+                {formatMonth(locale, group.month)}
+                <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+              </h2>
+              <div className="grid gap-3">
+                {group.items.map((item) => (
+                  <FeedCard item={item} key={item.id} locale={locale} t={t} />
+                ))}
               </div>
-            </article>
+            </section>
           ))}
-        </section>
+        </div>
       ) : (
         <div className="mt-8">
-          <EmptyState description={t("feedEmptyHint")} title={t("feedEmpty")} />
+          <EmptyState description={t("feedEmptyHint")} icon={Heart} title={t("feedEmpty")} />
         </div>
       )}
     </>
+  );
+}
+
+type Translate = (key: MessageKey, params?: Record<string, string | number>) => string;
+
+function FeedCard({ item, locale, t }: { item: ActivityFeedItem; locale: string; t: Translate }) {
+  const Icon = KIND_ICONS[item.kind];
+  const title = item.title || (item.kind === "memory" ? t("feedDefaultMoment") : item.title);
+  const subtitle = feedSubtitle(item, t);
+  const date = formatDateLocalized(locale, item.happened_at.slice(0, 10));
+  const actor = item.actor_name || t("defaultPartner");
+
+  const body = item.media_url ? (
+    <article className="group relative overflow-hidden rounded-[1.6rem] surface-card">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        alt=""
+        className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03]"
+        loading="lazy"
+        src={item.media_url}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+        <Icon aria-hidden className="size-3.5" />
+        {t(KIND_KEYS[item.kind])}
+      </span>
+      <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+        <h3 className="font-display text-xl font-semibold leading-snug">{title}</h3>
+        {subtitle ? <p className="mt-1 line-clamp-2 text-sm text-white/80">{subtitle}</p> : null}
+        <p className="mt-2 text-xs text-white/65">
+          {actor} · {date}
+        </p>
+      </div>
+    </article>
+  ) : (
+    <article className="flex gap-3.5 rounded-[1.4rem] surface-panel p-3.5">
+      <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
+        <Icon aria-hidden className="size-5" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">{t(KIND_KEYS[item.kind])}</p>
+        <h3 className="mt-0.5 font-semibold leading-snug">{title}</h3>
+        {subtitle ? <p className="mt-0.5 line-clamp-2 text-sm text-muted">{subtitle}</p> : null}
+        <p className="mt-1.5 text-xs text-muted">
+          {actor} · {date}
+        </p>
+      </div>
+      {item.link_path ? <ChevronRight aria-hidden className="size-4 self-center text-muted" /> : null}
+    </article>
+  );
+
+  return item.link_path ? (
+    <Link className="block rounded-[1.6rem] transition-transform active:scale-[0.985]" href={item.link_path}>
+      {body}
+    </Link>
+  ) : (
+    body
   );
 }

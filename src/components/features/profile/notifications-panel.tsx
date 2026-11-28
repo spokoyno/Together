@@ -89,25 +89,25 @@ export function NotificationsPanel({ notifications }: NotificationsPanelProps) {
           const unread = !notification.read_at;
           const content = (
             <article
-              className={`rounded-3xl surface-panel p-4 transition-opacity ${unread ? "ring-1 ring-[var(--accent-soft)]" : "opacity-80"}`}
+              className={`rounded-3xl surface-panel p-4 transition-opacity ${unread ? "ring-1 ring-accent-soft" : "opacity-80"}`}
             >
               <div className="flex items-start gap-3">
-                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--accent-soft)] text-lg">
+                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-lg">
                   {notificationIcon(notification.type)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <p className="font-bold leading-snug">{notification.title}</p>
                     {unread ? (
-                      <span className="mt-1 size-2 shrink-0 rounded-full bg-[var(--accent)]" />
+                      <span className="mt-1 size-2 shrink-0 rounded-full bg-accent-fill" />
                     ) : null}
                   </div>
                   {notification.body ? (
-                    <p className="mt-1 text-sm text-[var(--muted)]">{notification.body}</p>
+                    <p className="mt-1 text-sm text-muted">{notification.body}</p>
                   ) : null}
-                  <p className="mt-2 text-xs text-[var(--muted)]">{formatDateLocalized(locale, notification.created_at)}</p>
+                  <p className="mt-2 text-xs text-muted">{formatDateLocalized(locale, notification.created_at)}</p>
                   {notification.link_path ? (
-                    <p className="mt-2 text-xs font-semibold text-[var(--accent)]">{t("profileOpenLink")}</p>
+                    <p className="mt-2 text-xs font-semibold text-accent">{t("profileOpenLink")}</p>
                   ) : null}
                 </div>
               </div>
@@ -150,7 +150,7 @@ export function NotificationsPanel({ notifications }: NotificationsPanelProps) {
       )}
 
       {!notifications.length ? (
-        <div className="mt-2 flex justify-center text-[var(--muted)]">
+        <div className="mt-2 flex justify-center text-muted">
           <Bell aria-hidden className="size-8 opacity-40" />
         </div>
       ) : null}

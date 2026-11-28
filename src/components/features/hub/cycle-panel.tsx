@@ -104,7 +104,7 @@ export function CyclePanel({ cycle, userGender, partnerName }: CyclePanelProps) 
           </button>
         </div>
 
-        <div className="grid grid-cols-7 gap-1 text-center text-xs text-[var(--muted)]">
+        <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted">
           {WEEKDAY_KEYS.map((key) => (
             <span key={key}>{t(key)}</span>
           ))}
@@ -116,7 +116,7 @@ export function CyclePanel({ cycle, userGender, partnerName }: CyclePanelProps) 
             return (
               <div
                 className={`grid aspect-square place-items-center rounded-xl text-sm ${
-                  isPeriod ? "bg-rose-500 font-semibold text-white" : "surface-input"
+                  isPeriod ? "btn-primary font-semibold" : "surface-input"
                 }`}
                 key={cell.key}
               >
@@ -126,7 +126,7 @@ export function CyclePanel({ cycle, userGender, partnerName }: CyclePanelProps) 
           })}
         </div>
 
-        <p className="mt-4 text-xs leading-5 text-[var(--muted)]">{t("hubCycleLegend")}</p>
+        <p className="mt-4 text-xs leading-5 text-muted">{t("hubCycleLegend")}</p>
       </section>
 
       {canEdit ? (
@@ -167,7 +167,7 @@ export function CyclePanel({ cycle, userGender, partnerName }: CyclePanelProps) 
             />
           </label>
           {cycle?.updated_at ? (
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs text-muted">
               {t("hubUpdatedAt", {
                 date: formatDateLocalized(locale, cycle.updated_at.slice(0, 10)),
               })}
@@ -175,7 +175,7 @@ export function CyclePanel({ cycle, userGender, partnerName }: CyclePanelProps) 
           ) : null}
           {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
           <button
-            className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+            className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
             disabled={isPending}
             type="submit"
           >
@@ -183,7 +183,7 @@ export function CyclePanel({ cycle, userGender, partnerName }: CyclePanelProps) 
           </button>
         </form>
       ) : cycle?.last_period_start ? (
-        <section className="rounded-3xl surface-panel p-5 text-sm text-[var(--muted)]">
+        <section className="rounded-3xl surface-panel p-5 text-sm text-muted">
           <p>
             {t("hubLastStart", { date: formatDateLocalized(locale, cycle.last_period_start) })}
           </p>

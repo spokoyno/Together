@@ -118,7 +118,7 @@ export function PushNotificationsSetup({
 
   if (permission === "unsupported" || !vapidPublicKey) {
     return (
-      <section className="rounded-3xl surface-panel border-dashed p-4 text-sm text-[var(--muted)]">
+      <section className="rounded-3xl surface-panel border-dashed p-4 text-sm text-muted">
         {t("pwaNotifUnavailable")}
       </section>
     );
@@ -187,7 +187,7 @@ export function PushNotificationsSetup({
     return (
       <section className="rounded-3xl surface-panel p-4">
         <p className="font-semibold">{t("pwaNotifBlocked")}</p>
-        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{t("pwaNotifBlockedHint")}</p>
+        <p className="mt-2 text-sm leading-6 text-muted">{t("pwaNotifBlockedHint")}</p>
       </section>
     );
   }
@@ -197,17 +197,17 @@ export function PushNotificationsSetup({
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-semibold">{t("pwaChatNotif")}</p>
-          <p className="mt-1 text-sm leading-6 text-[var(--muted)]">{t("pwaChatNotifHint")}</p>
+          <p className="mt-1 text-sm leading-6 text-muted">{t("pwaChatNotifHint")}</p>
         </div>
         {enabled ? (
-          <Bell aria-hidden className="size-5 shrink-0 text-[var(--accent)]" />
+          <Bell aria-hidden className="size-5 shrink-0 text-accent" />
         ) : (
-          <BellOff aria-hidden className="size-5 shrink-0 text-[var(--muted)]" />
+          <BellOff aria-hidden className="size-5 shrink-0 text-muted" />
         )}
       </div>
 
       {!serverReady ? (
-        <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <div className="mt-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
           {t("pwaServerNotReady")}
           <ul className="mt-2 list-disc pl-5">
             {!vapidConfigured ? <li>{t("pwaNoVapid")}</li> : null}
@@ -218,11 +218,11 @@ export function PushNotificationsSetup({
 
       <div className="mt-4 grid gap-2">
         {!swReady && !enabled ? (
-          <p className="text-sm text-[var(--muted)]">{t("pwaSwPreparing")}</p>
+          <p className="text-sm text-muted">{t("pwaSwPreparing")}</p>
         ) : null}
 
         <button
-          className="w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
+          className="w-full rounded-2xl btn-primary px-4 py-3 text-sm font-semibold disabled:opacity-60"
           disabled={isPending || (!enabled && !swReady)}
           onClick={enabled ? disableNotifications : enableNotifications}
           type="button"

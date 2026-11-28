@@ -108,12 +108,12 @@ export function ChatMessageRow({
 
   return (
     <article
-      className={`message-enter flex items-end gap-1 ${isMine ? "justify-end" : "justify-start"}`}
+      className={`message-enter group flex items-end gap-0.5 ${isMine ? "justify-end" : "justify-start"}`}
     >
       {!isMine && !isSending && !isFailed && !isPendingMessage ? (
         <button
           aria-label={t("chatReply")}
-          className="grid size-8 shrink-0 place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--input-bg)] hover:text-[var(--accent)]"
+          className="message-action grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-surface hover:text-accent"
           disabled={isPending}
           onClick={() => onReply(message)}
           type="button"
@@ -143,12 +143,12 @@ export function ChatMessageRow({
       >
         {message.replyTo ? (
           <div
-            className={`mb-1 rounded-xl border-l-2 border-[var(--accent)] bg-[var(--input-bg)] px-3 py-2 text-xs ${
+            className={`mb-1 rounded-2xl border-l-2 border-accent bg-surface/80 px-3 py-2 text-xs ${
               isMine ? "ml-2" : "mr-2"
             }`}
           >
-            <p className="font-medium text-[var(--accent)]">{message.replyTo.senderName}</p>
-            <p className="mt-0.5 line-clamp-2 text-[var(--muted)]">
+            <p className="font-medium text-accent">{message.replyTo.senderName}</p>
+            <p className="mt-0.5 line-clamp-2 text-muted">
               {message.replyTo.body ?? t("chatPhotoLabel")}
             </p>
           </div>
@@ -160,7 +160,7 @@ export function ChatMessageRow({
             <img
               alt=""
               className={`max-h-72 w-full object-cover ${
-                message.body || message.audioUrl ? "mb-1 rounded-t-2xl" : "rounded-2xl"
+                message.body || message.audioUrl ? "mb-0.5 rounded-t-[1.25rem] rounded-b-md" : "rounded-[1.25rem]"
               }`}
               src={message.imageUrl}
             />
@@ -169,10 +169,10 @@ export function ChatMessageRow({
 
         {message.audioUrl ? (
           <div
-            className={`px-3 py-2 shadow-sm ${
+            className={`px-3 py-2 ${
               isMine
-                ? "rounded-[18px] rounded-br-[6px] bg-[var(--chat-outgoing)] text-white"
-                : "rounded-[18px] rounded-bl-[6px] bg-[var(--chat-incoming)]"
+                ? "bubble-out rounded-[1.25rem] rounded-br-md"
+                : "bubble-in rounded-[1.25rem] rounded-bl-md"
             } ${message.body ? "mb-1" : ""}`}
           >
             <audio className="w-full max-w-[220px]" controls preload="none" src={message.audioUrl}>
@@ -183,11 +183,11 @@ export function ChatMessageRow({
 
         {message.body ? (
           <div
-            className={`px-3 py-2 shadow-sm ${
+            className={`px-3.5 py-2 ${
               isMine
-                ? `rounded-[18px] rounded-br-[6px] bg-[var(--chat-outgoing)] text-white${isFailed ? " opacity-80" : ""}`
-                : "rounded-[18px] rounded-bl-[6px] bg-[var(--chat-incoming)] text-[var(--foreground)]"
-            } ${message.imageUrl ? "rounded-t-none" : ""}`}
+                ? `bubble-out rounded-[1.25rem] rounded-br-md${isFailed ? " opacity-80" : ""}`
+                : "bubble-in rounded-[1.25rem] rounded-bl-md"
+            } ${message.imageUrl ? "rounded-t-md" : ""}`}
             onClick={handleBubbleClick}
             onKeyDown={() => undefined}
             role="button"
@@ -199,7 +199,7 @@ export function ChatMessageRow({
 
         {(message.likeCount ?? 0) > 0 ? (
           <div className={`mt-1 flex ${isMine ? "justify-end" : "justify-start"}`}>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--accent)] shadow-sm">
+            <span className="-mt-2 inline-flex items-center gap-1 rounded-full bg-surface-elevated px-2 py-0.5 text-xs font-semibold text-accent ring-2 ring-chat-bg">
               <Heart
                 aria-hidden
                 className={`size-3 ${message.likedByMe ? "fill-current" : ""}`}
@@ -211,7 +211,7 @@ export function ChatMessageRow({
 
         {isSending ? (
           <div className={`mt-1 flex ${isMine ? "justify-end" : "justify-start"}`}>
-            <Loader2 aria-label={t("chatSending")} className="size-4 animate-spin text-[var(--muted)]" />
+            <Loader2 aria-label={t("chatSending")} className="size-4 animate-spin text-muted" />
           </div>
         ) : null}
       </div>

@@ -21,11 +21,11 @@ export function PairPageShell({
   return (
     <>
       <div className="flex items-center justify-between">
-        <Link className="text-sm text-[var(--accent)]" href="/profile">
+        <Link className="text-sm text-accent" href="/profile">
           {t("navProfile")}
         </Link>
         {hasContext ? (
-          <Link className="text-sm text-[var(--muted)]" href="/dashboard">
+          <Link className="text-sm text-muted" href="/dashboard">
             {t("navHome")}
           </Link>
         ) : null}
@@ -33,9 +33,9 @@ export function PairPageShell({
 
       {!hasContext ? (
         <>
-          <p className="mt-6 text-sm font-medium text-[var(--accent)]">{t("pairSectionLabel")}</p>
-          <h1 className="mt-2 text-3xl font-semibold">{t("pairCreateTitle")}</h1>
-          <p className="mt-3 leading-7 text-[var(--muted)]">{t("pairCreateHint")}</p>
+          <p className="mt-6 text-sm font-medium text-accent">{t("pairSectionLabel")}</p>
+          <h1 className="mt-2 text-[2.1rem] leading-tight">{t("pairCreateTitle")}</h1>
+          <p className="mt-3 leading-7 text-muted">{t("pairCreateHint")}</p>
           <CreateCoupleForm />
         </>
       ) : (

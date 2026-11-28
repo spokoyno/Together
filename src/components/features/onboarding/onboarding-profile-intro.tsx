@@ -17,8 +17,8 @@ export function OnboardingProfileIntro({
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">{t("onboardingProfileTitle")}</h1>
-      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{t("onboardingProfileHint")}</p>
+      <h1 className="text-[2rem] leading-tight">{t("onboardingProfileTitle")}</h1>
+      <p className="mt-2 text-sm leading-6 text-muted">{t("onboardingProfileHint")}</p>
       <ProfileOnboardingForm displayName={displayName} initialGender={initialGender} />
     </>
   );

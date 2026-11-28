@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Heart, Pencil, Settings, Shield, LogOut, Bell } from "lucide-react";
+import { Bell, ChevronRight, Heart, LogOut, Pencil, Settings, Shield } from "lucide-react";
 import { signOut } from "@/app/auth/actions";
 import { ExportDataButton } from "@/components/features/profile/export-data-button";
 import { NotificationsPanel, type InAppNotification } from "@/components/features/profile/notifications-panel";
@@ -70,8 +70,10 @@ export function ProfileScreen({
   pushConfig,
   notifications,
 }: ProfileScreenProps) {
-  const [tab, setTab] = useState<Tab>("notifications");
   const { t } = useLanguage();
+  const [tab, setTab] = useState<Tab>(() =>
+    notifications.some((item) => !item.read_at) ? "notifications" : "settings",
+  );
   const [showEdit, setShowEdit] = useState(false);
   const resolvedName = displayName || t("defaultDisplayName");
   const [name, setName] = useState(displayName || resolvedName);
@@ -106,46 +108,58 @@ export function ProfileScreen({
 
   return (
     <main className="mx-auto min-h-screen max-w-md px-5 pb-32 pt-8">
-      <section className="flex items-center gap-4">
-        <AvatarUpload imageUrl={avatarUrl} name={resolvedName} size="lg" userId={userId} />
-        <div className="min-w-0 flex-1">
-          <h1 className="truncate text-2xl font-bold">{resolvedName}</h1>
-          <p className="truncate text-sm text-[var(--muted)]">{email}</p>
-          {gender ? (
-            <p className="truncate text-sm text-[var(--muted)]">{t(GENDER_KEYS[gender])}</p>
-          ) : null}
-        </div>
+      <section className="relative flex flex-col items-center text-center">
         <button
           aria-label={t("profileEdit")}
-          className="inline-flex items-center gap-1 rounded-2xl surface-input px-3 py-2 text-sm font-semibold"
+          className="absolute right-0 top-0 inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold surface-panel"
           onClick={() => setShowEdit(true)}
           type="button"
         >
-          <Pencil aria-hidden className="size-4" />
+          <Pencil aria-hidden className="size-3.5" />
           {t("profileEdit")}
         </button>
+        <div className="rounded-full p-[3px] [background:linear-gradient(135deg,var(--accent),var(--accent-2))]">
+          <div className="rounded-full ring-4 ring-background">
+            <AvatarUpload imageUrl={avatarUrl} name={resolvedName} size="lg" userId={userId} />
+          </div>
+        </div>
+        <h1 className="mt-4 max-w-full truncate text-[1.9rem] leading-tight">{resolvedName}</h1>
+        <p className="mt-1 max-w-full truncate text-sm text-muted">
+          {email}
+          {gender ? " · " + t(GENDER_KEYS[gender]) : ""}
+        </p>
       </section>
 
       {isComplete && partnerName && partnerId ? (
-        <section className="mt-6 flex items-center justify-center gap-4">
-          <UserAvatar imageUrl={avatarUrl} name={resolvedName} />
-          <Heart aria-hidden className="size-6 fill-[var(--accent)] text-[var(--accent)]" />
-          <UserAvatar href="/profile/partner" imageUrl={partnerAvatarUrl} name={partnerName} />
-        </section>
+        <Link
+          className="group mt-6 flex items-center gap-3 rounded-[1.6rem] surface-card p-3 pr-4"
+          href="/profile/partner"
+        >
+          <div className="flex items-center">
+            <UserAvatar imageUrl={avatarUrl} name={resolvedName} size="sm" />
+            <span className="z-10 -mx-1.5 grid size-6 place-items-center rounded-full bg-accent-fill text-on-accent ring-2 ring-surface">
+              <Heart aria-hidden className="size-3 fill-current" />
+            </span>
+            <UserAvatar imageUrl={partnerAvatarUrl} name={partnerName} size="sm" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-semibold">{partnerName}</p>
+            {daysTogether !== null ? (
+              <p className="text-xs text-muted">{t("profileTogetherDays", { days: daysTogether })}</p>
+            ) : null}
+          </div>
+          <ChevronRight aria-hidden className="size-4 text-muted transition-transform group-hover:translate-x-0.5" />
+        </Link>
       ) : null}
 
-      {daysTogether !== null ? (
-        <p className="mt-4 text-center text-sm text-[var(--muted)]">
-          {t("profileTogetherDays", { days: daysTogether })}
-        </p>
-      ) : null}
-
-      <div className="mt-8 flex rounded-full bg-[var(--input-bg)] p-1">
+      <div className="mt-6 flex rounded-[1.4rem] surface-input p-1">
         {tabButtons.map(({ id, label, shortLabel, icon: Icon, badge }) => (
           <button
             aria-label={label}
-            className={`relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 py-2 text-sm font-semibold ${
-              tab === id ? "bg-[var(--surface)] shadow-sm" : "text-[var(--muted)]"
+            className={`relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[1.1rem] px-2 py-2 text-sm font-semibold ${
+              tab === id
+                ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]"
+                : "text-muted hover:text-foreground"
             }`}
             key={id}
             onClick={() => setTab(id)}
@@ -156,7 +170,7 @@ export function ProfileScreen({
               {badge ? (
                 <span
                   aria-hidden
-                  className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[var(--accent)]"
+                  className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-badge-bg"
                 />
               ) : null}
             </span>
@@ -186,29 +200,38 @@ export function ProfileScreen({
           ) : null}
 
           {stats ? (
-            <div className="rounded-3xl surface-panel p-5">
-              <p className="font-semibold">{t("profileStats")}</p>
-              <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-                <p>{t("profileStatsFeed")}: {stats.feed}</p>
-                <p>{t("profileStatsMovies")}: {stats.movies}</p>
-                <p>{t("profileStatsGames")}: {stats.games}</p>
-                <p>{t("profileStatsSeries")}: {stats.tvSeries}</p>
-                <p>{t("profileStatsCartoons")}: {stats.cartoons}</p>
-                <p>{t("profileStatsAnime")}: {stats.anime}</p>
-                <p>{t("profileStatsBooks")}: {stats.books}</p>
-                <p>{t("profileStatsDishes")}: {stats.dishes}</p>
-                <p>{t("profileStatsCompliments")}: {stats.compliments}</p>
-                <p>{t("profileStatsWishes")}: {stats.wishes}</p>
-                <p>{t("profileStatsChatPhotos")}: {stats.chatPhotos}</p>
-                <p>{t("profileStatsAdventures")}: {stats.adventures}</p>
-              </div>
+            <div className="rounded-[1.75rem] surface-panel p-5">
+              <p className="font-display text-lg font-semibold">{t("profileStats")}</p>
+              <dl className="mt-4 grid grid-cols-3 gap-2">
+                {(
+                  [
+                    ["profileStatsFeed", stats.feed],
+                    ["profileStatsMovies", stats.movies],
+                    ["profileStatsGames", stats.games],
+                    ["profileStatsSeries", stats.tvSeries],
+                    ["profileStatsCartoons", stats.cartoons],
+                    ["profileStatsAnime", stats.anime],
+                    ["profileStatsBooks", stats.books],
+                    ["profileStatsDishes", stats.dishes],
+                    ["profileStatsCompliments", stats.compliments],
+                    ["profileStatsWishes", stats.wishes],
+                    ["profileStatsChatPhotos", stats.chatPhotos],
+                    ["profileStatsAdventures", stats.adventures],
+                  ] as const
+                ).map(([key, value]) => (
+                  <div className="flex flex-col-reverse rounded-2xl bg-input-bg px-3 py-2.5" key={key}>
+                    <dt className="truncate text-[11px] font-medium text-muted">{t(key)}</dt>
+                    <dd className="font-display text-2xl font-semibold tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ) : null}
 
           {!isComplete && hasCouple ? (
             <div className="rounded-3xl surface-panel border-dashed p-5">
               <p className="font-semibold">{t("profileWaitingPartner")}</p>
-              <Link className="mt-3 inline-block text-[var(--accent)]" href="/pair">
+              <Link className="mt-3 inline-block text-accent" href="/pair">
                 {t("profileManageInvite")}
               </Link>
             </div>
@@ -216,7 +239,7 @@ export function ProfileScreen({
 
           {!hasCouple ? (
             <div className="rounded-3xl surface-panel border-dashed p-5">
-              <Link className="text-[var(--accent)]" href="/pair">
+              <Link className="text-accent" href="/pair">
                 {t("profileCreatePair")}
               </Link>
             </div>
@@ -234,7 +257,7 @@ export function ProfileScreen({
 
           <div className="rounded-3xl surface-panel p-5">
             <p className="font-semibold">{t("profileDeleteAccount")}</p>
-            <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{t("profileDeleteHint")}</p>
+            <p className="mt-2 text-sm leading-6 text-muted">{t("profileDeleteHint")}</p>
           </div>
 
           <form action={signOut}>
@@ -251,7 +274,7 @@ export function ProfileScreen({
 
       {showEdit ? (
         <ModalSheet as="form" onClose={() => setShowEdit(false)} onSubmit={handleSaveProfile} open>
-            <p className="text-lg font-bold">{t("profileEditTitle")}</p>
+            <p className="font-display text-xl font-semibold">{t("profileEditTitle")}</p>
             <div className="mt-4 grid gap-3">
               <label className="grid gap-2">
                 <span className="text-sm font-semibold">{t("profileName")}</span>
@@ -279,7 +302,7 @@ export function ProfileScreen({
                 />
               ) : null}
               <button
-                className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
                 disabled={isPending}
                 type="submit"
               >

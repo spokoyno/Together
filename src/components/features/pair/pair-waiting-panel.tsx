@@ -15,9 +15,9 @@ export function PairWaitingPanel({ inviteUrl, relationshipStartedOn }: PairWaiti
   return (
     <div className="grid gap-6">
       <div>
-        <p className="text-sm font-medium text-[var(--accent)]">{t("profileWaitingPartner")}</p>
-        <h1 className="mt-2 text-3xl font-semibold">{t("pairWaitingTitle")}</h1>
-        <p className="mt-3 leading-7 text-[var(--muted)]">{t("pairWaitingHint")}</p>
+        <p className="text-sm font-medium text-accent">{t("profileWaitingPartner")}</p>
+        <h1 className="mt-2 text-[2.1rem] leading-tight">{t("pairWaitingTitle")}</h1>
+        <p className="mt-3 leading-7 text-muted">{t("pairWaitingHint")}</p>
       </div>
 
       {relationshipStartedOn ? (

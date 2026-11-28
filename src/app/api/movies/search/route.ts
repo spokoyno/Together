@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { localeFromRequest } from "@/lib/i18n/constants";
 
 type TmdbMovie = {
   id: number;
@@ -26,7 +27,7 @@ export async function GET(request: Request) {
   const url = new URL("https://api.themoviedb.org/3/search/movie");
   url.searchParams.set("api_key", apiKey);
   url.searchParams.set("query", query);
-  url.searchParams.set("language", "ru-RU");
+  url.searchParams.set("language", localeFromRequest(request));
   url.searchParams.set("include_adult", "false");
 
   const response = await fetch(url, { next: { revalidate: 3600 } });

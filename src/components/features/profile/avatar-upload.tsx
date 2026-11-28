@@ -89,7 +89,7 @@ export function AvatarUpload({ name, userId, imageUrl, size = "lg" }: AvatarUplo
         renderTrigger={({ open, disabled }) => (
           <button
             aria-label={t("profileChangeAvatar")}
-            className={`absolute -bottom-0.5 -right-0.5 grid ${buttonSize} place-items-center rounded-full bg-[var(--accent)] text-white shadow-md transition-transform active:scale-95 disabled:opacity-60`}
+            className={`absolute -bottom-0.5 -right-0.5 grid ${buttonSize} place-items-center rounded-full btn-primary transition-transform active:scale-95 disabled:opacity-60`}
             disabled={disabled}
             onClick={open}
             type="button"

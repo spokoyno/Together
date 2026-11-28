@@ -40,7 +40,7 @@ export function LeaveCoupleButton({
           <p className="mt-2 text-sm leading-6 opacity-90">{body}</p>
           <div className="mt-4 grid gap-2">
             <button
-              className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+              className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
               disabled={isPending}
               onClick={handleLeave}
               type="button"

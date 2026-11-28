@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { localeFromRequest } from "@/lib/i18n/constants";
 import { fetchJsonWithTimeout } from "@/lib/api/fetch-json";
 
 type TmdbTv = {
@@ -27,7 +28,7 @@ export async function GET(request: Request) {
   const url = new URL("https://api.themoviedb.org/3/search/tv");
   url.searchParams.set("api_key", apiKey);
   url.searchParams.set("query", query);
-  url.searchParams.set("language", "ru-RU");
+  url.searchParams.set("language", localeFromRequest(request));
   url.searchParams.set("include_adult", "false");
 
   const response = await fetchJsonWithTimeout<{ results?: TmdbTv[] }>(url.toString(), {

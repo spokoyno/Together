@@ -92,7 +92,7 @@ export function GalleryPanel({ items, coupleId, userId }: GalleryPanelProps) {
                 {item.caption ? (
                   <p className="text-sm">{item.caption}</p>
                 ) : null}
-                <p className="text-xs text-[var(--muted)]">
+                <p className="text-xs text-muted">
                   {item.author_name} · {formatDateLocalized(locale, item.created_at.slice(0, 10))}
                 </p>
                 {item.comments.length ? (
@@ -114,7 +114,7 @@ export function GalleryPanel({ items, coupleId, userId }: GalleryPanelProps) {
                       value={commentDraft}
                     />
                     <button
-                      className="rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white"
+                      className="rounded-xl btn-primary px-3 py-2 text-xs font-semibold"
                       disabled={isPending}
                       onClick={() => submitComment(item.id)}
                       type="button"
@@ -124,7 +124,7 @@ export function GalleryPanel({ items, coupleId, userId }: GalleryPanelProps) {
                   </div>
                 ) : (
                   <button
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)]"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-accent"
                     onClick={() => {
                       setCommentTarget(item.id);
                       setCommentDraft("");
@@ -157,7 +157,7 @@ export function GalleryPanel({ items, coupleId, userId }: GalleryPanelProps) {
         renderTrigger={({ open, disabled }) => (
           <button
             aria-label={t("hubGalleryAddPhoto")}
-            className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg disabled:opacity-60"
+            className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary disabled:opacity-60"
             disabled={disabled}
             onClick={open}
             type="button"

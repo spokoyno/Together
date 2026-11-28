@@ -75,25 +75,25 @@ export function PhotoSourcePicker({
         role="dialog"
         aria-label={t("photoSourcePicker")}
       >
-        <p className="px-2 py-2 text-center text-sm font-semibold text-[var(--muted)]">
+        <p className="px-2 py-2 text-center text-sm font-semibold text-muted">
           {t("photoAdd")}
         </p>
         <button
-          className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left font-semibold transition-colors hover:bg-[var(--input-bg)]"
+          className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left font-semibold transition-colors hover:bg-input-bg"
           onClick={() => openSource("camera")}
           type="button"
         >
-          <span className="grid size-10 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+          <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent">
             <Camera aria-hidden className="size-5" />
           </span>
           {t("photoFromCamera")}
         </button>
         <button
-          className="mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left font-semibold transition-colors hover:bg-[var(--input-bg)]"
+          className="mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left font-semibold transition-colors hover:bg-input-bg"
           onClick={() => openSource("gallery")}
           type="button"
         >
-          <span className="grid size-10 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+          <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent">
             <ImageIcon aria-hidden className="size-5" />
           </span>
           {t("photoFromGallery")}

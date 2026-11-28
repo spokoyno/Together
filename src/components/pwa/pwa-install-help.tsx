@@ -54,7 +54,7 @@ export function PwaInstallHelp() {
     <section className="mt-5 rounded-3xl surface-panel p-5">
       <p className="font-semibold">{t("pwaInstallOnPhone")}</p>
       {isIosDevice() ? (
-        <ol className="mt-3 list-decimal space-y-2 pl-4 text-sm leading-6 text-[var(--muted)]">
+        <ol className="mt-3 list-decimal space-y-2 pl-4 text-sm leading-6 text-muted">
           <li>{t("pwaInstallIos1")}</li>
           <li>
             {t("pwaInstallIosShare")}{" "}
@@ -63,14 +63,14 @@ export function PwaInstallHelp() {
           <li>{t("pwaInstallIosAdd")}</li>
         </ol>
       ) : (
-        <ol className="mt-3 list-decimal space-y-2 pl-4 text-sm leading-6 text-[var(--muted)]">
+        <ol className="mt-3 list-decimal space-y-2 pl-4 text-sm leading-6 text-muted">
           <li>{t("pwaInstallAndroidChrome")}</li>
           <li>{t("pwaInstallAndroidMenu")}</li>
           <li>{t("pwaInstallAndroidLaunch")}</li>
         </ol>
       )}
       <button
-        className="mt-4 text-sm font-semibold text-[var(--accent)]"
+        className="mt-4 text-sm font-semibold text-accent"
         onClick={showBannerAgain}
         type="button"
       >

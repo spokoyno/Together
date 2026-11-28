@@ -17,12 +17,12 @@ export function UserAvatar({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       alt=""
-      className={`${sizeClass} rounded-full object-cover ring-2 ring-[var(--surface)]`}
+      className={`${sizeClass} rounded-full object-cover ring-2 ring-surface`}
       src={imageUrl}
     />
   ) : (
     <div
-      className={`grid ${sizeClass} place-items-center rounded-full bg-[var(--accent-soft)] font-bold text-[var(--accent)]`}
+      className={`grid ${sizeClass} place-items-center rounded-full bg-accent-soft font-bold text-accent`}
     >
       {initial}
     </div>

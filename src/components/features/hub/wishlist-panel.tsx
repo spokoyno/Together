@@ -88,12 +88,12 @@ export function WishlistPanel({ items, coupleId, userId, partnerName }: Wishlist
                   />
                 </div>
                 {item.description ? (
-                  <p className="mt-1 text-sm text-[var(--muted)]">{item.description}</p>
+                  <p className="mt-1 text-sm text-muted">{item.description}</p>
                 ) : null}
-                <p className="mt-2 text-xs text-[var(--muted)]">{item.author_name}</p>
+                <p className="mt-2 text-xs text-muted">{item.author_name}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
-                    className="rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)]"
+                    className="rounded-xl bg-accent-soft px-3 py-2 text-xs font-semibold text-accent"
                     disabled={isPending}
                     onClick={() =>
                       startTransition(async () => {
@@ -124,7 +124,7 @@ export function WishlistPanel({ items, coupleId, userId, partnerName }: Wishlist
 
       {fulfilledItems.length ? (
         <section className="mt-6">
-          <p className="mb-3 text-sm font-semibold text-[var(--muted)]">{t("hubFulfilledTab")}</p>
+          <p className="mb-3 text-sm font-semibold text-muted">{t("hubFulfilledTab")}</p>
           <div className="grid gap-2">
             {fulfilledItems.map((item) => (
               <div className="flex items-center justify-between gap-2 rounded-2xl surface-input px-3 py-2 text-sm" key={item.id}>
@@ -148,7 +148,7 @@ export function WishlistPanel({ items, coupleId, userId, partnerName }: Wishlist
 
       <button
         aria-label={t("hubWishlistAdd")}
-        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
+        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary"
         onClick={() => setShowCreate(true)}
         type="button"
       >
@@ -181,7 +181,7 @@ export function WishlistPanel({ items, coupleId, userId, partnerName }: Wishlist
                 )}
               />
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
-              <button className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white" disabled={isPending} type="submit">
+              <button className="rounded-2xl btn-primary py-3 font-semibold" disabled={isPending} type="submit">
                 {t("commonAdd")}
               </button>
             </div>
@@ -198,7 +198,7 @@ export function WishlistPanel({ items, coupleId, userId, partnerName }: Wishlist
               value={planDate}
             />
             <button
-              className="mt-3 w-full rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white"
+              className="mt-3 w-full rounded-2xl btn-primary py-3 font-semibold"
               disabled={!planDate || isPending}
               onClick={() =>
                 startTransition(async () => {

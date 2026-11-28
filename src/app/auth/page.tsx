@@ -27,7 +27,7 @@ export default async function AuthPage({ searchParams }: AuthPageProps) {
   const nextPath = sanitizeNextPath(params.next ?? defaultNext);
 
   return (
-    <main className="mx-auto min-h-screen max-w-md px-5 py-8">
+    <main className="mx-auto min-h-screen max-w-md px-5 pb-10 pt-8">
       <AuthPageIntro
         initialError={initialError}
         initialMode={initialMode}

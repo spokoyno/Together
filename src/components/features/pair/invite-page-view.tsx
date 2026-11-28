@@ -25,10 +25,10 @@ export function InvitePageView({ token, state, reason }: InvitePageViewProps) {
   if (state === "invalid" && reason) {
     return (
       <>
-        <p className="text-sm font-medium text-[var(--accent)]">{t("inviteLabel")}</p>
-        <h1 className="mt-2 text-3xl font-semibold">{t("inviteInvalidTitle")}</h1>
-        <p className="mt-3 leading-7 text-[var(--muted)]">{t(REASON_KEYS[reason])}</p>
-        <Link className="mt-6 inline-block text-[var(--accent)]" href="/dashboard">
+        <p className="text-sm font-medium text-accent">{t("inviteLabel")}</p>
+        <h1 className="mt-2 text-[2.1rem] leading-tight">{t("inviteInvalidTitle")}</h1>
+        <p className="mt-3 leading-7 text-muted">{t(REASON_KEYS[reason])}</p>
+        <Link className="mt-6 inline-block text-accent" href="/dashboard">
           {t("backHome")}
         </Link>
       </>
@@ -38,8 +38,8 @@ export function InvitePageView({ token, state, reason }: InvitePageViewProps) {
   if (state === "conflict") {
     return (
       <>
-        <p className="text-sm font-medium text-[var(--accent)]">{t("inviteLabel")}</p>
-        <h1 className="mt-2 text-3xl font-semibold">{t("inviteAlreadyInPairTitle")}</h1>
+        <p className="text-sm font-medium text-accent">{t("inviteLabel")}</p>
+        <h1 className="mt-2 text-[2.1rem] leading-tight">{t("inviteAlreadyInPairTitle")}</h1>
         <div className="mt-6">
           <InviteConflictPanel isComplete={false} token={token} />
         </div>
@@ -49,13 +49,13 @@ export function InvitePageView({ token, state, reason }: InvitePageViewProps) {
 
   return (
     <>
-      <p className="text-sm font-medium text-[var(--accent)]">{t("inviteLabel")}</p>
-      <h1 className="mt-2 text-3xl font-semibold">{t("inviteJoinTitle")}</h1>
-      <p className="mt-3 leading-7 text-[var(--muted)]">{t("inviteJoinHint")}</p>
+      <p className="text-sm font-medium text-accent">{t("inviteLabel")}</p>
+      <h1 className="mt-2 text-[2.1rem] leading-tight">{t("inviteJoinTitle")}</h1>
+      <p className="mt-3 leading-7 text-muted">{t("inviteJoinHint")}</p>
       <div className="mt-8">
         <AcceptInviteButton token={token} />
       </div>
-      <Link className="mt-6 inline-block text-sm text-[var(--muted)]" href="/auth">
+      <Link className="mt-6 inline-block text-sm text-muted" href="/auth">
         {t("inviteSignInOther")}
       </Link>
     </>

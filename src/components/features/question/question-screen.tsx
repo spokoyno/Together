@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { BackLink } from "@/components/ui/back-link";
 import { useLanguage } from "@/components/providers/language-provider";
 import { saveAnswer } from "@/lib/question/actions";
 
@@ -25,19 +25,17 @@ export function QuestionScreen({
   if (!prompt) {
     return (
       <>
-        <h1 className="text-3xl font-semibold">{t("questionTitle")}</h1>
-        <p className="mt-4 text-[var(--muted)]">{t("questionNotLoaded")}</p>
+        <h1 className="text-[2.1rem] leading-tight">{t("questionTitle")}</h1>
+        <p className="mt-4 text-muted">{t("questionNotLoaded")}</p>
       </>
     );
   }
 
   return (
     <>
-      <Link className="text-sm text-[var(--accent)]" href="/dashboard">
-        ← {t("backHome")}
-      </Link>
-      <p className="mt-5 text-sm font-medium text-[var(--accent)]">{t("questionTitle")}</p>
-      <h1 className="mt-2 text-3xl font-semibold">{prompt}</h1>
+      <BackLink />
+      <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">{t("questionTitle")}</p>
+      <h1 className="mt-2 text-balance text-[2rem] italic leading-tight">{prompt}</h1>
 
       {!myAnswer ? (
         <form action={saveAnswer} className="mt-8 grid gap-3">
@@ -50,7 +48,7 @@ export function QuestionScreen({
             rows={5}
           />
           <button
-            className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white"
+            className="rounded-2xl btn-primary px-4 py-3 font-semibold"
             type="submit"
           >
             {t("questionSubmit")}
@@ -58,20 +56,20 @@ export function QuestionScreen({
         </form>
       ) : (
         <section className="mt-8 rounded-[1.75rem] surface-panel p-5">
-          <p className="text-sm text-[var(--muted)]">{t("questionYourAnswer")}</p>
+          <p className="text-sm text-muted">{t("questionYourAnswer")}</p>
           <p className="mt-2 leading-7">{myAnswer}</p>
         </section>
       )}
 
       {myAnswer && !partnerAnswer ? (
-        <p className="mt-6 rounded-2xl surface-input px-4 py-3 text-sm text-[var(--muted)]">
+        <p className="mt-6 rounded-2xl surface-input px-4 py-3 text-sm text-muted">
           {t("questionPartnerLocked", { partner: partnerName })}
         </p>
       ) : null}
 
       {bothAnswered && partnerAnswer ? (
         <section className="mt-6 rounded-[1.75rem] surface-panel p-5">
-          <p className="text-sm text-[var(--muted)]">{partnerName}</p>
+          <p className="text-sm text-muted">{partnerName}</p>
           <p className="mt-2 leading-7">{partnerAnswer}</p>
         </section>
       ) : null}

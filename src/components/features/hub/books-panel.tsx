@@ -46,7 +46,7 @@ function BookCover({ size = "card" }: { size?: "card" | "thumb" }) {
 
   return (
     <div
-      className={`grid ${cardClass} place-items-center bg-[var(--accent-soft)] text-[var(--accent)] ${size === "card" ? "text-2xl" : "text-base"}`}
+      className={`grid ${cardClass} place-items-center bg-accent-soft text-accent ${size === "card" ? "text-2xl" : "text-base"}`}
     >
       <BookOpen aria-hidden className={size === "card" ? "size-10" : "size-5"} />
     </div>
@@ -217,11 +217,11 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
                       <ConfirmDeleteButton disabled={isPending} onConfirm={() => removeBook(book.id)} />
                     </div>
                     {book.author ? (
-                      <p className="mt-1 text-sm text-[var(--muted)]">{book.author}</p>
+                      <p className="mt-1 text-sm text-muted">{book.author}</p>
                     ) : null}
                     <div className="mt-3">
                       <button
-                        className="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+                        className="rounded-xl btn-primary px-3 py-2.5 text-xs font-semibold disabled:opacity-60"
                         disabled={isPending}
                         onClick={() => openReadModal(book)}
                         type="button"
@@ -259,11 +259,11 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
                         <ConfirmDeleteButton disabled={isPending} onConfirm={() => removeBook(book.id)} />
                       </div>
                       {book.author ? (
-                        <p className="mt-1 text-sm text-[var(--muted)]">{book.author}</p>
+                        <p className="mt-1 text-sm text-muted">{book.author}</p>
                       ) : null}
                       <div className="mt-3 space-y-2">
                         <div>
-                          <p className="mb-1 text-xs text-[var(--muted)]">{t("commonYou")}</p>
+                          <p className="mb-1 text-xs text-muted">{t("commonYou")}</p>
                           <RatingInput
                             onChange={(value) =>
                               setRatingDrafts((current) => ({ ...current, [book.id]: value }))
@@ -276,7 +276,7 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
                     </div>
                   </div>
 
-                  <div className="space-y-2 border-t border-[var(--border)] px-4 py-4">
+                  <div className="space-y-2 border-t border-border px-4 py-4">
                     {partnerReview ? (
                       <p className="rounded-xl surface-input px-3 py-2 text-sm">
                         <span className="font-semibold">{partnerName}: </span>
@@ -295,7 +295,7 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
                       value={reviewDrafts[book.id] ?? myReview ?? ""}
                     />
                     <button
-                      className="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+                      className="rounded-xl btn-primary px-3 py-2.5 text-xs font-semibold disabled:opacity-60"
                       disabled={isPending}
                       onClick={() => saveFeedback(book.id)}
                       type="button"
@@ -318,7 +318,7 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
       {tab === "want" ? (
         <button
           aria-label={t("hubBooksAddBook")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg active:scale-95"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary active:scale-95"
           onClick={() => setShowForm(true)}
           type="button"
         >
@@ -359,7 +359,7 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
               value={readModal.review}
             />
             <button
-              className="mt-4 w-full rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+              className="mt-4 w-full rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
               disabled={isPending}
               type="submit"
             >
@@ -407,14 +407,14 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-semibold">{result.title}</span>
                         {result.author ? (
-                          <span className="block truncate text-xs text-[var(--muted)]">{result.author}</span>
+                          <span className="block truncate text-xs text-muted">{result.author}</span>
                         ) : null}
                       </span>
                     </button>
                   ))}
                 </div>
               ) : searchQuery.trim().length >= 2 ? (
-                <p className="text-center text-sm text-[var(--muted)]">{t("hubBooksSearchEmpty")}</p>
+                <p className="text-center text-sm text-muted">{t("hubBooksSearchEmpty")}</p>
               ) : null}
 
               <input
@@ -432,7 +432,7 @@ export function BooksPanel({ books, userId, partnerId, partnerName, isAdmin = fa
               />
 
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={!title.trim() || isPending}
                 type="submit"
               >

@@ -118,7 +118,7 @@ export function MomentsPanel({ memories, userId, coupleId }: MomentsPanelProps) 
                 // eslint-disable-next-line @next/next/no-img-element
                 <img alt="" className="aspect-square w-full object-cover" src={memory.media_url} />
               ) : (
-                <div className="grid aspect-square place-items-center bg-[var(--input-bg)] text-4xl">
+                <div className="grid aspect-square place-items-center bg-input-bg text-4xl">
                   ✨
                 </div>
               )}
@@ -129,7 +129,7 @@ export function MomentsPanel({ memories, userId, coupleId }: MomentsPanelProps) 
                     {memory.body ? (
                       <p className="leading-7">{memory.body}</p>
                     ) : null}
-                    <p className="mt-2 text-xs text-[var(--muted)]">
+                    <p className="mt-2 text-xs text-muted">
                       {formatDateLocalized(locale, memory.happened_on ?? memory.created_at.slice(0, 10))} ·{" "}
                       {memory.author_name}
                     </p>
@@ -137,7 +137,7 @@ export function MomentsPanel({ memories, userId, coupleId }: MomentsPanelProps) 
                   <form action={deleteMemory.bind(null, memory.id)}>
                     <button
                       aria-label={t("commonDelete")}
-                      className="grid size-9 place-items-center rounded-full text-[var(--muted)]"
+                      className="grid size-9 place-items-center rounded-full text-muted"
                       type="submit"
                     >
                       <Trash2 aria-hidden className="size-4" />
@@ -146,7 +146,7 @@ export function MomentsPanel({ memories, userId, coupleId }: MomentsPanelProps) 
                 </div>
 
                 {memory.comments.length ? (
-                  <div className="mt-4 space-y-2 border-t border-[var(--border)] pt-4">
+                  <div className="mt-4 space-y-2 border-t border-border pt-4">
                     {memory.comments.map((comment) => (
                       <p className="text-sm" key={comment.id}>
                         <span className="font-semibold">{comment.author_name}</span>{" "}
@@ -170,7 +170,7 @@ export function MomentsPanel({ memories, userId, coupleId }: MomentsPanelProps) 
                   />
                   <button
                     aria-label={t("commonSend")}
-                    className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--accent)] text-white disabled:opacity-60"
+                    className="grid size-11 shrink-0 place-items-center rounded-2xl btn-primary disabled:opacity-60"
                     disabled={isPending}
                     onClick={() => submitComment(memory.id)}
                     type="button"
@@ -188,7 +188,7 @@ export function MomentsPanel({ memories, userId, coupleId }: MomentsPanelProps) 
 
       <button
         aria-label={t("hubMomentsNew")}
-        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg active:scale-95"
+        className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary active:scale-95"
         onClick={() => setShowCreate(true)}
         type="button"
       >
@@ -234,7 +234,7 @@ export function MomentsPanel({ memories, userId, coupleId }: MomentsPanelProps) 
                   {t("commonCancel")}
                 </button>
                 <button
-                  className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+                  className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
                   disabled={isPending || isPreparingPhoto}
                   type="submit"
                 >

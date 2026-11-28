@@ -63,10 +63,10 @@ export function ChatPersonalPanel({
           type="button"
         >
           <span className="inline-flex items-center gap-2 text-sm font-semibold">
-            <Images aria-hidden className="size-4 text-[var(--accent)]" />
+            <Images aria-hidden className="size-4 text-accent" />
             {t("chatMediaGallery")}
           </span>
-          <span className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
+          <span className="inline-flex items-center gap-2 text-xs text-muted">
             {mediaMessages.length}
             <ChevronDown
               aria-hidden
@@ -76,13 +76,13 @@ export function ChatPersonalPanel({
         </button>
 
         {galleryOpen ? (
-          <div className="border-t border-[var(--border)] px-3 pb-3 pt-2">
+          <div className="border-t border-border px-3 pb-3 pt-2">
             {mediaMessages.length ? (
               <div className="grid grid-cols-3 gap-2">
                 {mediaMessages.map((message) =>
                   message.imageUrl ? (
                     <button
-                      className="aspect-square overflow-hidden rounded-xl bg-[var(--input-bg)]"
+                      className="aspect-square overflow-hidden rounded-xl bg-input-bg"
                       key={message.id}
                       onClick={() => setFullscreenImage(message.imageUrl!)}
                       type="button"
@@ -94,17 +94,17 @@ export function ChatPersonalPanel({
                 )}
               </div>
             ) : (
-              <p className="px-1 py-4 text-center text-sm text-[var(--muted)]">{t("chatMediaEmpty")}</p>
+              <p className="px-1 py-4 text-center text-sm text-muted">{t("chatMediaEmpty")}</p>
             )}
           </div>
         ) : null}
       </section>
 
       <section className="mt-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
           {t("chatSavedMessages")}
         </h2>
-        <p className="mt-1 text-xs text-[var(--muted)]">{t("chatSavedHint")}</p>
+        <p className="mt-1 text-xs text-muted">{t("chatSavedHint")}</p>
 
         {savedMessages.length ? (
           <ul className="mt-4 space-y-3">
@@ -115,7 +115,7 @@ export function ChatPersonalPanel({
                 <li className="surface-panel rounded-2xl p-3" key={message.id}>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-medium text-[var(--muted)]">
+                      <p className="text-xs font-medium text-muted">
                         {isMine ? t("commonYou") : partnerName} ·{" "}
                         {formatDateLocalized(locale, message.createdAt.slice(0, 10))}
                       </p>
@@ -135,7 +135,7 @@ export function ChatPersonalPanel({
                     </div>
                     <button
                       aria-label={t("chatUnsave")}
-                      className="grid size-9 shrink-0 place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--input-bg)] hover:text-[var(--accent)]"
+                      className="grid size-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-input-bg hover:text-accent"
                       disabled={isPending}
                       onClick={() => handleRemoveSaved(message.id)}
                       type="button"
@@ -148,17 +148,17 @@ export function ChatPersonalPanel({
             })}
           </ul>
         ) : (
-          <p className="mt-4 rounded-2xl surface-panel border-dashed px-4 py-6 text-center text-sm text-[var(--muted)]">
+          <p className="mt-4 rounded-2xl surface-panel border-dashed px-4 py-6 text-center text-sm text-muted">
             {t("chatBookmarkHint")}
           </p>
         )}
       </section>
 
       <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
           {t("chatMyNotes")}
         </h2>
-        <p className="mt-1 text-xs text-[var(--muted)]">{t("chatNotesFromSaved")}</p>
+        <p className="mt-1 text-xs text-muted">{t("chatNotesFromSaved")}</p>
 
         {notes.length ? (
           <ul className="mt-4 space-y-3">
@@ -167,20 +167,20 @@ export function ChatPersonalPanel({
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0 flex-1">
                     {note.linkedMessage ? (
-                      <p className="mb-2 rounded-xl bg-[var(--input-bg)] px-3 py-2 text-xs leading-5 text-[var(--muted)]">
+                      <p className="mb-2 rounded-xl bg-input-bg px-3 py-2 text-xs leading-5 text-muted">
                         {t("chatLinkedMessage")} «
                         {(note.linkedMessage.body ?? t("chatPhotoLabel")).slice(0, 120)}
                         {(note.linkedMessage.body?.length ?? 0) > 120 ? "…" : ""}»
                       </p>
                     ) : null}
                     <p className="whitespace-pre-wrap break-words text-sm leading-6">{note.body}</p>
-                    <p className="mt-2 text-xs text-[var(--muted)]">
+                    <p className="mt-2 text-xs text-muted">
                       {formatDateLocalized(locale, note.updatedAt.slice(0, 10))}
                     </p>
                   </div>
                   <button
                     aria-label={t("chatDeleteNote")}
-                    className="grid size-9 shrink-0 place-items-center rounded-full text-[var(--muted)] transition-colors hover:bg-[var(--input-bg)] hover:text-[var(--accent)]"
+                    className="grid size-9 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-input-bg hover:text-accent"
                     disabled={isPending}
                     onClick={() => handleDeleteNote(note.id)}
                     type="button"
@@ -192,7 +192,7 @@ export function ChatPersonalPanel({
             ))}
           </ul>
         ) : (
-          <p className="mt-4 rounded-2xl surface-panel border-dashed px-4 py-6 text-center text-sm text-[var(--muted)]">
+          <p className="mt-4 rounded-2xl surface-panel border-dashed px-4 py-6 text-center text-sm text-muted">
             {t("chatNotesEmpty")}
           </p>
         )}

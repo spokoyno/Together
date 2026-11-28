@@ -116,13 +116,13 @@ export function MessageContextMenu({
 
   return (
     <>
-      <div className="relative" ref={menuRef}>
+      <div className="message-action relative" ref={menuRef}>
         <button
           aria-expanded={open}
           aria-haspopup="menu"
           aria-label={t("chatMessageActions")}
           className={`grid size-8 place-items-center rounded-full transition-colors ${
-            isMine ? "hover:bg-white/15" : "hover:bg-[var(--input-bg)]"
+            isMine ? "hover:bg-white/15" : "hover:bg-input-bg"
           }`}
           disabled={disabled || isPending}
           onClick={() => setOpen((current) => !current)}
@@ -133,7 +133,7 @@ export function MessageContextMenu({
 
         {open ? (
           <div
-            className={`absolute bottom-full z-20 mb-1 min-w-44 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] py-1 shadow-lg ${
+            className={`absolute bottom-full z-20 mb-1 min-w-44 overflow-hidden rounded-2xl border border-border bg-surface py-1 shadow-lg ${
               isMine ? "right-0" : "left-0"
             }`}
             role="menu"
@@ -142,13 +142,13 @@ export function MessageContextMenu({
               const Icon = item.icon;
               return (
                 <button
-                  className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm hover:bg-[var(--input-bg)]"
+                  className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm hover:bg-input-bg"
                   key={item.id}
                   onClick={item.onClick}
                   role="menuitem"
                   type="button"
                 >
-                  <Icon aria-hidden className="size-4 shrink-0 text-[var(--muted)]" />
+                  <Icon aria-hidden className="size-4 shrink-0 text-muted" />
                   {item.label}
                 </button>
               );
@@ -158,9 +158,9 @@ export function MessageContextMenu({
       </div>
 
       {planOpen ? (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/40 p-4 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]">
+        <div className="sheet-backdrop fixed inset-0 z-50 flex items-end bg-black/55 backdrop-blur-[3px]">
           <form
-            className="w-full max-w-md rounded-3xl surface-panel p-5 shadow-xl"
+            className="sheet-panel mx-auto max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] surface-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6"
             onSubmit={(event) => {
               event.preventDefault();
               if (!planDate) {
@@ -183,7 +183,7 @@ export function MessageContextMenu({
                 <X aria-hidden className="size-5" />
               </button>
             </div>
-            <p className="mb-3 text-sm text-[var(--muted)]">{t("chatWhenPlan")}</p>
+            <p className="mb-3 text-sm text-muted">{t("chatWhenPlan")}</p>
             <input
               className="w-full rounded-2xl surface-input px-4 py-3"
               onChange={(event) => setPlanDate(event.target.value)}
@@ -192,7 +192,7 @@ export function MessageContextMenu({
               value={planDate}
             />
             <button
-              className="mt-4 w-full rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+              className="mt-4 w-full rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
               disabled={isPending}
               type="submit"
             >

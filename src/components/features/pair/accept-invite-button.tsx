@@ -26,7 +26,7 @@ export function AcceptInviteButton({ token }: AcceptInviteButtonProps) {
   return (
     <div className="grid gap-3">
       <button
-        className="rounded-2xl bg-[var(--accent)] px-5 py-4 font-semibold text-white disabled:opacity-60"
+        className="rounded-2xl btn-primary px-5 py-4 font-semibold disabled:opacity-60"
         disabled={isPending}
         onClick={handleAccept}
         type="button"

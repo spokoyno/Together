@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Share, X } from "lucide-react";
+import { Bell, Download, Share, X } from "lucide-react";
 import { useEffect, useState, useTransition } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { setNotificationsEnabled } from "@/lib/partner/actions";
@@ -85,6 +85,7 @@ type BannerShellProps = {
   onDismiss: () => void;
   actionDisabled?: boolean;
   hint?: React.ReactNode;
+  icon: React.ReactNode;
 };
 
 function BannerShell({
@@ -94,15 +95,17 @@ function BannerShell({
   onDismiss,
   actionDisabled,
   hint,
+  icon,
 }: BannerShellProps) {
   const { t } = useLanguage();
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 px-3 py-2.5 shadow-sm backdrop-blur-sm">
-      <div className="flex items-center gap-2">
-        <p className="min-w-0 flex-1 text-sm font-medium leading-snug">{label}</p>
+    <div className="rounded-[1.4rem] surface-panel p-2.5 pl-3">
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">{icon}</span>
+        <p className="min-w-0 flex-1 text-[13px] font-semibold leading-snug">{label}</p>
         <button
-          className="shrink-0 rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white disabled:opacity-60"
+          className="btn-primary shrink-0 rounded-xl px-3 py-2 text-xs font-semibold"
           disabled={actionDisabled}
           onClick={onAction}
           type="button"
@@ -111,14 +114,14 @@ function BannerShell({
         </button>
         <button
           aria-label={t("commonClose")}
-          className="grid size-11 shrink-0 place-items-center rounded-xl surface-input text-[var(--muted)]"
+          className="grid size-9 shrink-0 place-items-center rounded-xl text-muted hover:text-foreground"
           onClick={onDismiss}
           type="button"
         >
-          <X aria-hidden className="size-5" strokeWidth={2.2} />
+          <X aria-hidden className="size-4" strokeWidth={2.2} />
         </button>
       </div>
-      {hint ? <div className="mt-2 border-t border-[var(--border)] pt-2">{hint}</div> : null}
+      {hint ? <div className="mt-2 border-t border-border px-0.5 pb-0.5 pt-2">{hint}</div> : null}
     </div>
   );
 }
@@ -333,7 +336,7 @@ export function DashboardTopBanners({
     : t("pwaNotifEnable");
 
   return (
-    <div className="sticky top-0 z-30 -mx-5 space-y-2 px-3 pb-3 pt-[max(0.25rem,env(safe-area-inset-top))]">
+    <div className="mb-5 space-y-2">
       {showInstall ? (
         <BannerShell
           actionDisabled={installing}
@@ -341,9 +344,9 @@ export function DashboardTopBanners({
           hint={
             showInstallHint ? (
               isInAppBrowser() ? (
-                <p className="text-xs leading-5 text-[var(--muted)]">{t("pwaInstallInAppHint")}</p>
+                <p className="text-xs leading-5 text-muted">{t("pwaInstallInAppHint")}</p>
               ) : isIosDevice() ? (
-                <ol className="list-decimal space-y-1 pl-4 text-xs leading-5 text-[var(--muted)]">
+                <ol className="list-decimal space-y-1 pl-4 text-xs leading-5 text-muted">
                   <li>{t("pwaInstallIos1")}</li>
                   <li>
                     <Share aria-hidden className="mr-1 inline size-3.5 align-text-bottom" />
@@ -352,10 +355,11 @@ export function DashboardTopBanners({
                   <li>{t("pwaInstallIos3")}</li>
                 </ol>
               ) : (
-                <p className="text-xs leading-5 text-[var(--muted)]">{t("pwaInstallAndroidHint")}</p>
+                <p className="text-xs leading-5 text-muted">{t("pwaInstallAndroidHint")}</p>
               )
             ) : null
           }
+          icon={<Download aria-hidden className="size-4" />}
           label={t("pwaInstallLabel")}
           onAction={handleInstallAction}
           onDismiss={dismissInstall}
@@ -368,18 +372,19 @@ export function DashboardTopBanners({
           actionLabel={isPending ? "..." : t("pwaNotifAction")}
           hint={
             notifError ? (
-              <p className="text-xs text-red-600">{notifError}</p>
+              <p className="text-xs text-danger-text">{notifError}</p>
             ) : showNotificationsBecauseSettings ? (
-              <p className="text-xs leading-5 text-[var(--muted)]">{t("pwaNotifSettingsHint")}</p>
+              <p className="text-xs leading-5 text-muted">{t("pwaNotifSettingsHint")}</p>
             ) : clientState.permission === "denied" ? (
-              <p className="text-xs leading-5 text-[var(--muted)]">{t("pwaNotifDenied")}</p>
+              <p className="text-xs leading-5 text-muted">{t("pwaNotifDenied")}</p>
             ) : (
-              <p className="flex items-center gap-1.5 text-xs text-[var(--muted)]">
+              <p className="flex items-center gap-1.5 text-xs text-muted">
                 <Bell aria-hidden className="size-3.5 shrink-0" />
                 {t("pwaNotifHint")}
               </p>
             )
           }
+          icon={<Bell aria-hidden className="size-4" />}
           label={notificationsLabel}
           onAction={enableNotifications}
           onDismiss={dismissNotifications}

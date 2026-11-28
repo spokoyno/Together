@@ -17,7 +17,7 @@ export function ConfirmDeleteButton({ onConfirm, disabled }: ConfirmDeleteButton
     return (
       <div className="flex shrink-0 items-center gap-1">
         <button
-          className="rounded-xl bg-red-500/15 px-2.5 py-1.5 text-xs font-semibold text-red-400 disabled:opacity-60"
+          className="rounded-xl bg-danger-bg px-2.5 py-1.5 text-xs font-semibold text-danger-text ring-1 ring-danger-border disabled:opacity-60"
           disabled={disabled}
           onClick={() => {
             onConfirm();
@@ -41,7 +41,7 @@ export function ConfirmDeleteButton({ onConfirm, disabled }: ConfirmDeleteButton
   return (
     <button
       aria-label={t("commonDelete")}
-      className="grid size-9 shrink-0 place-items-center rounded-full surface-input text-[var(--muted)] disabled:opacity-60"
+      className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-background/50 text-muted backdrop-blur-md hover:text-danger-text disabled:opacity-60"
       disabled={disabled}
       onClick={() => setConfirming(true)}
       type="button"

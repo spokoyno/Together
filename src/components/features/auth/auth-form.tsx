@@ -171,8 +171,8 @@ export function AuthForm({
   if (mode === "reset") {
     return (
       <div>
-        <h2 className="text-xl font-bold">{t("authResetTitle")}</h2>
-        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{t("authResetHint")}</p>
+        <h2 className="font-display text-2xl font-semibold">{t("authResetTitle")}</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">{t("authResetHint")}</p>
 
         <form className="mt-8 grid gap-4" onSubmit={handleSubmit}>
           <label className="grid gap-2">
@@ -187,7 +187,7 @@ export function AuthForm({
               value={email}
             />
             {fieldErrors.email ? (
-              <span className="text-sm text-[var(--danger-text)]">{fieldErrors.email}</span>
+              <span className="text-sm text-danger-text">{fieldErrors.email}</span>
             ) : null}
           </label>
 
@@ -200,7 +200,7 @@ export function AuthForm({
           ) : null}
 
           <button
-            className="rounded-2xl bg-[var(--accent)] px-5 py-4 font-semibold text-white disabled:opacity-60"
+            className="rounded-2xl btn-primary px-5 py-4 font-semibold disabled:opacity-60"
             disabled={loading}
             type="submit"
           >
@@ -208,7 +208,7 @@ export function AuthForm({
           </button>
 
           <button
-            className="text-sm font-medium text-[var(--accent)]"
+            className="text-sm font-medium text-accent"
             onClick={() => switchMode("signin")}
             type="button"
           >
@@ -221,12 +221,12 @@ export function AuthForm({
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2 rounded-2xl surface-panel p-1">
+      <div className="grid grid-cols-2 gap-1 rounded-2xl surface-input p-1">
         <button
-          className={`rounded-xl px-4 py-3 text-sm font-semibold ${
+          className={`rounded-xl px-4 py-2.5 text-sm font-semibold ${
             mode === "signup"
-              ? "bg-[var(--accent)] text-white"
-              : "text-[var(--muted)]"
+              ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]"
+              : "text-muted hover:text-foreground"
           }`}
           onClick={() => switchMode("signup")}
           type="button"
@@ -234,10 +234,10 @@ export function AuthForm({
           {t("authSignUp")}
         </button>
         <button
-          className={`rounded-xl px-4 py-3 text-sm font-semibold ${
+          className={`rounded-xl px-4 py-2.5 text-sm font-semibold ${
             mode === "signin"
-              ? "bg-[var(--accent)] text-white"
-              : "text-[var(--muted)]"
+              ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]"
+              : "text-muted hover:text-foreground"
           }`}
           onClick={() => switchMode("signin")}
           type="button"
@@ -246,7 +246,7 @@ export function AuthForm({
         </button>
       </div>
 
-      <p className="mt-4 text-xs leading-5 text-[var(--muted)]">{t("authSessionHint")}</p>
+      <p className="mt-4 text-xs leading-5 text-muted">{t("authSessionHint")}</p>
 
       <form className="mt-6 grid gap-4" onSubmit={handleSubmit}>
         {mode === "signup" ? (
@@ -261,7 +261,7 @@ export function AuthForm({
               value={displayName}
             />
             {fieldErrors.displayName ? (
-              <span className="text-sm text-[var(--danger-text)]">{fieldErrors.displayName}</span>
+              <span className="text-sm text-danger-text">{fieldErrors.displayName}</span>
             ) : null}
           </label>
         ) : null}
@@ -278,7 +278,7 @@ export function AuthForm({
             value={email}
           />
           {fieldErrors.email ? (
-            <span className="text-sm text-[var(--danger-text)]">{fieldErrors.email}</span>
+            <span className="text-sm text-danger-text">{fieldErrors.email}</span>
           ) : null}
         </label>
 
@@ -297,13 +297,13 @@ export function AuthForm({
             value={password}
           />
           {fieldErrors.password ? (
-            <span className="text-sm text-[var(--danger-text)]">{fieldErrors.password}</span>
+            <span className="text-sm text-danger-text">{fieldErrors.password}</span>
           ) : null}
         </label>
 
         {mode === "signin" ? (
           <button
-            className="justify-self-start text-sm font-medium text-[var(--accent)]"
+            className="justify-self-start text-sm font-medium text-accent"
             onClick={() => switchMode("reset")}
             type="button"
           >
@@ -318,7 +318,7 @@ export function AuthForm({
         ) : null}
 
         <button
-          className="mt-2 rounded-2xl bg-[var(--accent)] px-5 py-4 font-semibold text-white disabled:opacity-60"
+          className="mt-2 rounded-2xl btn-primary px-5 py-4 font-semibold disabled:opacity-60"
           disabled={loading}
           type="submit"
         >

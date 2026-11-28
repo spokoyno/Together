@@ -21,8 +21,8 @@ export function EventsPageContent({ upcoming, past }: EventsPageContentProps) {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold">{t("eventsPageTitle")}</h1>
-      <p className="mt-3 leading-7 text-[var(--muted)]">{t("eventsPageHint")}</p>
+      <h1 className="text-[2.1rem] leading-tight">{t("eventsPageTitle")}</h1>
+      <p className="mt-3 leading-7 text-muted">{t("eventsPageHint")}</p>
 
       <form action={createEvent} className="mt-8 grid gap-3 rounded-[1.75rem] surface-panel p-5">
         <p className="font-semibold">{t("eventsNew")}</p>
@@ -34,7 +34,7 @@ export function EventsPageContent({ upcoming, past }: EventsPageContentProps) {
         />
         <input className="rounded-2xl surface-input px-4 py-3" name="startsAt" required type="datetime-local" />
         <button
-          className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white"
+          className="rounded-2xl btn-primary px-4 py-3 font-semibold"
           type="submit"
         >
           {t("commonAdd")}
@@ -48,14 +48,14 @@ export function EventsPageContent({ upcoming, past }: EventsPageContentProps) {
             upcoming.map((event) => (
               <article className="rounded-[1.75rem] surface-panel p-4" key={event.id}>
                 <p className="font-semibold">{event.title}</p>
-                <p className="mt-2 text-sm text-[var(--muted)]">
+                <p className="mt-2 text-sm text-muted">
                   {formatDateTimeLocalized(locale, event.starts_at)}
                 </p>
-                <p className="mt-1 text-sm font-medium text-[var(--accent)]">
+                <p className="mt-1 text-sm font-medium text-accent">
                   {t("eventsInDays", { days: daysUntil(event.starts_at.slice(0, 10)) })}
                 </p>
                 <form action={deleteEvent.bind(null, event.id)} className="mt-4">
-                  <button className="text-sm text-[var(--muted)]" type="submit">
+                  <button className="text-sm text-muted" type="submit">
                     {t("commonDelete")}
                   </button>
                 </form>
@@ -74,7 +74,7 @@ export function EventsPageContent({ upcoming, past }: EventsPageContentProps) {
             {past.map((event) => (
               <article className="rounded-[1.75rem] surface-panel p-4 opacity-75" key={event.id}>
                 <p className="font-semibold">{event.title}</p>
-                <p className="mt-2 text-sm text-[var(--muted)]">
+                <p className="mt-2 text-sm text-muted">
                   {formatDateTimeLocalized(locale, event.starts_at)}
                 </p>
               </article>

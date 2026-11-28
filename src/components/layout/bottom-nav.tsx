@@ -141,80 +141,81 @@ export function BottomNav({ coupleId, userId, initialUnread, initialUnreadNotifi
     return activePath === href;
   }
 
+  function renderLink(link: (typeof navLinkDefs)[number]) {
+    const Icon = link.icon;
+    const active = isActive(link.href);
+    const label = t(link.labelKey);
+    const badge = link.href === "/profile" ? initialUnreadNotifications : 0;
+
+    return (
+      <button
+        aria-current={active ? "page" : undefined}
+        className={`group relative flex min-h-14 min-w-14 flex-1 flex-col items-center justify-center gap-1 rounded-[1.25rem] ${
+          active ? "text-accent" : "text-muted hover:text-foreground"
+        }`}
+        key={link.href}
+        onClick={() => navigate(link.href)}
+        type="button"
+      >
+        <span
+          aria-hidden
+          className={`absolute inset-x-1.5 inset-y-1 rounded-[1.1rem] bg-accent-soft transition-all duration-300 ease-[var(--ease-soft)] ${
+            active ? "scale-100 opacity-100" : "scale-75 opacity-0"
+          }`}
+        />
+        <Icon
+          aria-hidden
+          className={`relative size-[1.35rem] transition-transform duration-300 ${active ? "-translate-y-px" : ""}`}
+          fill={active && link.href === "/memories" ? "currentColor" : "none"}
+          strokeWidth={active ? 2.3 : 1.9}
+        />
+        <span className="relative text-[10px] font-semibold leading-none">{label}</span>
+        {badge > 0 ? (
+          <span className="absolute right-[22%] top-1.5 grid min-w-4 place-items-center rounded-full bg-badge-bg px-1 py-0.5 text-[10px] font-bold leading-none text-badge-text ring-2 ring-surface">
+            {badge > 9 ? "9+" : badge}
+          </span>
+        ) : null}
+      </button>
+    );
+  }
+
+  const chatActive = isActive("/chat");
+
   return (
     <>
       {isNavigating ? (
         <div
           aria-hidden
-          className="nav-progress fixed left-0 right-0 top-0 z-50 h-0.5 origin-left bg-[var(--accent)]"
+          className="nav-progress fixed left-0 right-0 top-0 z-50 h-0.5 origin-left bg-accent"
         />
       ) : null}
 
-      <nav className="nav-shell fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-end justify-between rounded-[28px] px-2 py-2 shadow-lg">
-        {navLinkDefs.slice(0, 2).map((link) => {
-          const Icon = link.icon;
-          const active = isActive(link.href);
-          const label = t(link.labelKey);
+      <nav
+        aria-label="Main"
+        className="nav-shell fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-center justify-between rounded-[1.75rem] p-1.5"
+      >
+        {navLinkDefs.slice(0, 2).map(renderLink)}
 
-          return (
-            <button
-              aria-current={active ? "page" : undefined}
-              aria-label={label}
-              className={`grid min-h-12 min-w-12 flex-1 place-items-center rounded-2xl transition-all duration-200 ${
-                active ? "scale-105 text-[var(--accent)]" : "text-[var(--muted)]"
-              }`}
-              key={link.href}
-              onClick={() => navigate(link.href)}
-              type="button"
-            >
-              <Icon aria-hidden className="size-6" strokeWidth={active ? 2.4 : 2} />
-            </button>
-          );
-        })}
+        <div className="flex flex-1 justify-center">
+          <button
+            aria-current={chatActive ? "page" : undefined}
+            aria-label={t("navChat")}
+            className={`btn-primary relative -my-5 grid size-[3.75rem] place-items-center rounded-[1.4rem] ring-[5px] ring-background ${
+              chatActive ? "rotate-0" : ""
+            }`}
+            onClick={() => navigate("/chat")}
+            type="button"
+          >
+            <MessageCircle aria-hidden className="size-7" fill={chatActive ? "currentColor" : "none"} strokeWidth={2} />
+            {visibleUnread > 0 ? (
+              <span className="absolute -right-1.5 -top-1.5 grid min-w-5 place-items-center rounded-full bg-foreground px-1.5 py-0.5 text-[11px] font-bold leading-none text-background">
+                {visibleUnread > 99 ? "99+" : visibleUnread}
+              </span>
+            ) : null}
+          </button>
+        </div>
 
-        <button
-          aria-current={isActive("/chat") ? "page" : undefined}
-          aria-label={t("navChat")}
-          className={`relative grid size-14 -translate-y-4 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg transition-all duration-200 active:scale-95 ${
-            isActive("/chat") ? "ring-4 ring-[var(--accent-soft)]" : ""
-          }`}
-          onClick={() => navigate("/chat")}
-          type="button"
-        >
-          <MessageCircle aria-hidden className="size-7" strokeWidth={2.2} />
-          {visibleUnread > 0 ? (
-            <span className="absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-[var(--badge-bg)] px-1.5 py-0.5 text-[11px] font-bold leading-none text-[var(--badge-text)]">
-              {visibleUnread > 99 ? "99+" : visibleUnread}
-            </span>
-          ) : null}
-        </button>
-
-        {navLinkDefs.slice(2).map((link) => {
-          const Icon = link.icon;
-          const active = isActive(link.href);
-          const label = t(link.labelKey);
-          const showNotificationBadge = link.href === "/profile" && initialUnreadNotifications > 0;
-
-          return (
-            <button
-              aria-current={active ? "page" : undefined}
-              aria-label={label}
-              className={`relative grid min-h-12 min-w-12 flex-1 place-items-center rounded-2xl transition-all duration-200 ${
-                active ? "scale-105 text-[var(--accent)]" : "text-[var(--muted)]"
-              }`}
-              key={link.href}
-              onClick={() => navigate(link.href)}
-              type="button"
-            >
-              <Icon aria-hidden className="size-6" strokeWidth={active ? 2.4 : 2} />
-              {showNotificationBadge ? (
-                <span className="absolute right-2 top-1 grid min-w-4 place-items-center rounded-full bg-[var(--badge-bg)] px-1 py-0.5 text-[10px] font-bold leading-none text-[var(--badge-text)]">
-                  {initialUnreadNotifications > 9 ? "9+" : initialUnreadNotifications}
-                </span>
-              ) : null}
-            </button>
-          );
-        })}
+        {navLinkDefs.slice(2).map(renderLink)}
       </nav>
     </>
   );

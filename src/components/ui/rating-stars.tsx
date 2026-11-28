@@ -51,21 +51,21 @@ export function RatingInput({ value, onChange, disabled }: RatingInputProps) {
         <span className="inline-flex items-center gap-2.5">
           <Star
             aria-hidden
-            className="size-5 fill-[var(--accent)] text-[var(--accent)]"
+            className="size-5 fill-accent text-accent"
             style={{ opacity: starOpacity(value) }}
           />
           <span className="text-base font-bold tabular-nums">{value}</span>
-          <span className="text-sm font-medium text-[var(--muted)]">/10</span>
+          <span className="text-sm font-medium text-muted">/10</span>
         </span>
         <ChevronDown
           aria-hidden
-          className={`size-4 shrink-0 text-[var(--muted)] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`size-4 shrink-0 text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
 
       {open ? (
         <ul
-          className="absolute z-50 mt-2 max-h-56 w-full overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
+          className="absolute z-50 mt-2 max-h-56 w-full overflow-y-auto rounded-2xl border border-border bg-surface p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
           id={listId}
           role="listbox"
         >
@@ -77,8 +77,8 @@ export function RatingInput({ value, onChange, disabled }: RatingInputProps) {
                 <button
                   className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 transition-colors ${
                     selected
-                      ? "bg-[var(--accent-soft)]"
-                      : "hover:bg-[var(--input-bg)] active:bg-[var(--input-bg)]"
+                      ? "bg-accent-soft"
+                      : "hover:bg-input-bg active:bg-input-bg"
                   }`}
                   onClick={() => {
                     onChange(rating);
@@ -88,11 +88,11 @@ export function RatingInput({ value, onChange, disabled }: RatingInputProps) {
                 >
                   <Star
                     aria-hidden
-                    className={`size-4 ${selected ? "fill-[var(--accent)] text-[var(--accent)]" : "fill-[var(--accent)] text-[var(--accent)]"}`}
+                    className={`size-4 ${selected ? "fill-accent text-accent" : "fill-accent text-accent"}`}
                     style={{ opacity: starOpacity(rating) }}
                   />
                   <span
-                    className={`text-sm font-bold tabular-nums ${selected ? "text-[var(--accent)]" : "text-[var(--foreground)]"}`}
+                    className={`text-sm font-bold tabular-nums ${selected ? "text-accent" : "text-foreground"}`}
                   >
                     {rating}
                   </span>
@@ -116,7 +116,7 @@ export function RatingDisplay({ value, label }: RatingDisplayProps) {
 
   if (!value) {
     return (
-      <p className="text-sm text-[var(--muted)]">
+      <p className="text-sm text-muted">
         {label ? `${label}: ` : ""}
         {t("ratingNotYet")}
       </p>
@@ -125,11 +125,11 @@ export function RatingDisplay({ value, label }: RatingDisplayProps) {
 
   return (
     <p className="inline-flex items-center gap-1.5 text-sm">
-      {label ? <span className="text-[var(--muted)]">{label}:</span> : null}
+      {label ? <span className="text-muted">{label}:</span> : null}
       <span className="inline-flex items-center gap-1.5 font-semibold tabular-nums">
         <Star
           aria-hidden
-          className="size-4 fill-[var(--accent)] text-[var(--accent)]"
+          className="size-4 fill-accent text-accent"
           style={{ opacity: starOpacity(value) }}
         />
         {value}/10

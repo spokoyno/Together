@@ -29,14 +29,14 @@ export function InviteConflictPanel({ token, isComplete }: InviteConflictPanelPr
   if (isComplete) {
     return (
       <div className="grid gap-4">
-        <p className="leading-7 text-[var(--muted)]">{t("pairConflictFull")}</p>
+        <p className="leading-7 text-muted">{t("pairConflictFull")}</p>
         <Link
-          className="block rounded-2xl bg-[var(--accent-soft)] px-5 py-4 text-center font-semibold text-[var(--accent)]"
+          className="block rounded-2xl bg-accent-soft px-5 py-4 text-center font-semibold text-accent"
           href="/profile"
         >
           {t("pairGoToProfile")}
         </Link>
-        <Link className="text-center text-sm text-[var(--muted)]" href="/dashboard">
+        <Link className="text-center text-sm text-muted" href="/dashboard">
           {t("pairGoHome")}
         </Link>
       </div>
@@ -45,10 +45,10 @@ export function InviteConflictPanel({ token, isComplete }: InviteConflictPanelPr
 
   return (
     <div className="grid gap-4">
-      <p className="leading-7 text-[var(--muted)]">{t("pairConflictWaiting")}</p>
+      <p className="leading-7 text-muted">{t("pairConflictWaiting")}</p>
 
       <button
-        className="rounded-2xl bg-[var(--accent)] px-5 py-4 font-semibold text-white disabled:opacity-60"
+        className="rounded-2xl btn-primary px-5 py-4 font-semibold disabled:opacity-60"
         disabled={isPending}
         onClick={handleSwitch}
         type="button"

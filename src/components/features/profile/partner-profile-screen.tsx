@@ -110,7 +110,7 @@ export function PartnerProfileScreen({
   return (
     <main className="mx-auto min-h-screen max-w-md px-5 pb-32 pt-8">
       <Link
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--muted)]"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-muted"
         href="/profile"
       >
         <ArrowLeft aria-hidden className="size-4" />
@@ -120,7 +120,7 @@ export function PartnerProfileScreen({
       <section className="mt-6 flex flex-col items-center text-center">
         <UserAvatar imageUrl={partnerAvatarUrl} name={displayName} size="lg" />
         <div className="mt-4 flex items-center justify-center gap-2">
-          <h1 className="text-2xl font-bold">{displayName}</h1>
+          <h1 className="text-[2rem] leading-tight">{displayName}</h1>
           <button
             aria-label={t("profileEditNickname")}
             className="grid size-9 place-items-center rounded-full surface-input"
@@ -134,13 +134,13 @@ export function PartnerProfileScreen({
           </button>
         </div>
         {activeNickname ? (
-          <p className="mt-1 text-sm text-[var(--muted)]">{t("profileNameInProfile", { name: partnerName })}</p>
+          <p className="mt-1 text-sm text-muted">{t("profileNameInProfile", { name: partnerName })}</p>
         ) : null}
         {partnerGenderLabel ? (
-          <p className="mt-1 text-sm text-[var(--muted)]">{partnerGenderLabel}</p>
+          <p className="mt-1 text-sm text-muted">{partnerGenderLabel}</p>
         ) : null}
         {relationshipStartedOn ? (
-          <p className="mt-2 text-sm text-[var(--muted)]">
+          <p className="mt-2 text-sm text-muted">
             {t("profileTogetherSince", { date: formatDateLocalized(locale, relationshipStartedOn) })}
             {daysTogether !== null ? t("profileTogetherDaysSuffix", { days: daysTogether }) : ""}
           </p>
@@ -158,7 +158,7 @@ export function PartnerProfileScreen({
           />
           {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
           <button
-            className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+            className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
             disabled={isPending || !nicknameDraft.trim()}
             type="submit"
           >
@@ -174,7 +174,7 @@ export function PartnerProfileScreen({
             {nicknames.map((row) => (
               <li className="rounded-xl surface-input px-3 py-2 text-sm" key={row.id}>
                 <span className="font-medium">{row.nickname}</span>
-                <span className="ml-2 text-[var(--muted)]">
+                <span className="ml-2 text-muted">
                   · {formatDateLocalized(locale, row.created_at.slice(0, 10))}
                 </span>
               </li>
@@ -188,7 +188,7 @@ export function PartnerProfileScreen({
           <p className="font-semibold">{t("profileAboutPartner")}</p>
           <button
             aria-label={t("profileAddFact")}
-            className="grid size-10 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]"
+            className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent"
             onClick={() => setShowFactForm((current) => !current)}
             type="button"
           >
@@ -227,7 +227,7 @@ export function PartnerProfileScreen({
               value={description}
             />
             <button
-              className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+              className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
               disabled={isPending || !trait.trim() || !description.trim()}
               type="submit"
             >
@@ -241,13 +241,13 @@ export function PartnerProfileScreen({
             {facts.map((fact) => (
               <li className="rounded-xl surface-input px-3 py-3 text-sm" key={fact.id}>
                 <p className="font-semibold">{fact.trait}</p>
-                <p className="mt-1 text-[var(--foreground)]">{fact.description}</p>
-                <p className="mt-1 text-xs text-[var(--muted)]">{fact.author_name}</p>
+                <p className="mt-1 text-foreground">{fact.description}</p>
+                <p className="mt-1 text-xs text-muted">{fact.author_name}</p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-[var(--muted)]">{t("profileAboutPartnerEmpty")}</p>
+          <p className="mt-3 text-sm text-muted">{t("profileAboutPartnerEmpty")}</p>
         )}
       </section>
 
@@ -255,11 +255,11 @@ export function PartnerProfileScreen({
         <label className="flex items-center justify-between">
           <div>
             <p className="font-semibold">{t("profileNotificationsDefault")}</p>
-            <p className="mt-1 text-sm text-[var(--muted)]">{t("profileNotificationsDefaultHint")}</p>
+            <p className="mt-1 text-sm text-muted">{t("profileNotificationsDefaultHint")}</p>
           </div>
           <input
             checked={notifications}
-            className="size-5 accent-[var(--accent)]"
+            className="size-5 accent-accent-fill"
             onChange={(event) => handleNotifications(event.target.checked)}
             type="checkbox"
           />

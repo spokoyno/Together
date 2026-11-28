@@ -72,7 +72,7 @@ export function ProfileOnboardingForm({
       </div>
       {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
       <button
-        className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+        className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
         disabled={isPending || !name.trim() || !birthday || !gender}
         type="submit"
       >

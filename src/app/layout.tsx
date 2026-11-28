@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Lora, Manrope } from "next/font/google";
 import { cookies } from "next/headers";
 import Script from "next/script";
 import { LanguageProvider } from "@/components/providers/language-provider";
@@ -13,6 +14,19 @@ import {
   isColorPalette,
 } from "@/lib/theme/constants";
 import "./globals.css";
+
+const sans = Manrope({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const display = Lora({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-lora",
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Together — space for two",
@@ -41,7 +55,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0f0b0d",
+  themeColor: "#16100f",
 };
 
 const themeInitScript = `
@@ -95,7 +109,12 @@ export default async function RootLayout({
   const localeOverrides = await loadLocaleOverrides(serverLocale);
 
   return (
-    <html data-theme={serverPalette} lang={serverLocale} suppressHydrationWarning>
+    <html
+      className={`${sans.variable} ${display.variable}`}
+      data-theme={serverPalette}
+      lang={serverLocale}
+      suppressHydrationWarning
+    >
       <head>
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}

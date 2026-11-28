@@ -10,8 +10,8 @@ export function DashboardGreeting() {
 
   return (
     <header className="mb-1">
-      <p className="text-sm text-[var(--muted)]">{greeting}</p>
-      <h1 className="text-2xl font-semibold">Together</h1>
+      <p className="text-sm text-muted">{greeting}</p>
+      <h1 className="text-[2rem] leading-tight">Together</h1>
     </header>
   );
 }

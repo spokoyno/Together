@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Plus, Search, X } from "lucide-react";
+import { Check, Clapperboard, FolderPlus, Plus, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -70,8 +70,8 @@ function MoviePoster({ url, size = "card" }: { url: string | null; size?: "card"
   }
 
   return (
-    <div className={`grid ${cardClass} place-items-center bg-[var(--input-bg)] ${size === "card" ? "text-2xl" : "text-base"}`}>
-      🎬
+    <div className={`grid ${cardClass} place-items-center bg-input-bg text-muted`}>
+      <Clapperboard aria-hidden className={size === "card" ? "size-7" : "size-5"} />
     </div>
   );
 }
@@ -251,7 +251,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                 <article className="rounded-3xl surface-panel p-4" key={collection.id}>
                   <div>
                     <p className="font-bold">{collection.title}</p>
-                    <p className="mt-1 text-xs text-[var(--muted)]">{collection.author_name}</p>
+                    <p className="mt-1 text-xs text-muted">{collection.author_name}</p>
                   </div>
 
                   {collection.items.length ? (
@@ -262,14 +262,14 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                             // eslint-disable-next-line @next/next/no-img-element
                             <img alt="" className="aspect-[2/3] w-full object-cover" src={item.poster_url} />
                           ) : (
-                            <div className="grid aspect-[2/3] place-items-center bg-[var(--input-bg)] text-xl">🎬</div>
+                            <div className="grid aspect-[2/3] place-items-center bg-input-bg text-xl">🎬</div>
                           )}
                           <figcaption className="mt-1 line-clamp-2 text-[11px] font-medium">{item.title}</figcaption>
                         </figure>
                       ))}
                     </div>
                   ) : (
-                    <p className="mt-3 text-sm text-[var(--muted)]">{t("hubEmptyShort")}</p>
+                    <p className="mt-3 text-sm text-muted">{t("hubEmptyShort")}</p>
                   )}
                 </article>
               ))}
@@ -279,50 +279,62 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
           )}
         </section>
       ) : tab === "want" ? (
-        <section className="grid gap-4">
-          {wantMovies.length ? (
-            wantMovies.map((movie) => (
-              <article className="overflow-hidden rounded-3xl surface-panel" key={movie.id}>
-                <div className="flex gap-4 p-4">
-                  <MoviePoster url={movie.poster_url} />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <h2 className="font-bold leading-snug">{movie.title}</h2>
-                      <ConfirmDeleteButton disabled={isPending} onConfirm={() => removeMovie(movie.id)} />
+        wantMovies.length ? (
+          <section className="grid grid-cols-2 gap-3">
+            {wantMovies.map((movie) => (
+              <article className="group flex flex-col" key={movie.id}>
+                <div className="relative overflow-hidden rounded-[1.35rem] surface-card">
+                  {movie.poster_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      alt=""
+                      className="aspect-[2/3] w-full object-cover"
+                      loading="lazy"
+                      src={movie.poster_url}
+                    />
+                  ) : (
+                    <div className="grid aspect-[2/3] w-full place-items-center bg-input-bg text-muted">
+                      <Clapperboard aria-hidden className="size-9" />
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 to-transparent" />
+                  <div className="absolute right-2 top-2">
+                    <ConfirmDeleteButton disabled={isPending} onConfirm={() => removeMovie(movie.id)} />
+                  </div>
+                  <div className="absolute inset-x-2 bottom-2 flex items-center gap-1.5">
+                    <button
+                      className="btn-primary inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold"
+                      disabled={isPending}
+                      onClick={() => openWatchModal(movie)}
+                      type="button"
+                    >
+                      <Check aria-hidden className="size-3.5" strokeWidth={2.6} />
+                      {t("hubWatched")}
+                    </button>
+                    {collections.length ? (
                       <button
-                        className="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+                        aria-label={t("hubToCollection")}
+                        className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/45 text-white backdrop-blur-md"
                         disabled={isPending}
-                        onClick={() => openWatchModal(movie)}
+                        onClick={() => setCollectionPicker({ movieId: movie.id, movieTitle: movie.title })}
                         type="button"
                       >
-                        {t("hubWatched")}
+                        <FolderPlus aria-hidden className="size-4" />
                       </button>
-                      {collections.length ? (
-                        <button
-                          className="rounded-xl surface-input px-3 py-2.5 text-xs font-semibold"
-                          disabled={isPending}
-                          onClick={() =>
-                            setCollectionPicker({ movieId: movie.id, movieTitle: movie.title })
-                          }
-                          type="button"
-                        >
-                          {t("hubToCollection")}
-                        </button>
-                      ) : null}
-                    </div>
+                    ) : null}
                   </div>
                 </div>
+                <h2 className="mt-2 line-clamp-2 px-1 text-sm font-semibold leading-snug">{movie.title}</h2>
               </article>
-            ))
-          ) : (
-            <EmptyState
-              description={t("moviesListEmptyDesc")}
-              title={t("moviesListEmpty")}
-            />
-          )}
-        </section>
+            ))}
+          </section>
+        ) : (
+          <EmptyState
+            description={t("moviesListEmptyDesc")}
+            icon={Clapperboard}
+            title={t("moviesListEmpty")}
+          />
+        )
       ) : (
         <section className="grid gap-4">
           {watchedMovies.length ? (
@@ -343,7 +355,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                       </div>
                       <div className="mt-3 space-y-2">
                         <div>
-                          <p className="mb-1 text-xs text-[var(--muted)]">{t("commonYou")}</p>
+                          <p className="mb-1 text-xs text-muted">{t("commonYou")}</p>
                           <RatingInput
                             onChange={(value) =>
                               setRatingDrafts((current) => ({ ...current, [movie.id]: value }))
@@ -356,7 +368,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                     </div>
                   </div>
 
-                  <div className="space-y-2 border-t border-[var(--border)] px-4 py-4">
+                  <div className="space-y-2 border-t border-border px-4 py-4">
                     {partnerReview ? (
                       <p className="rounded-xl surface-input px-3 py-2 text-sm">
                         <span className="font-semibold">{partnerName}: </span>
@@ -375,7 +387,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                       value={reviewDrafts[movie.id] ?? myReview ?? ""}
                     />
                     <button
-                      className="rounded-xl bg-[var(--accent)] px-3 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+                      className="rounded-xl btn-primary px-3 py-2.5 text-xs font-semibold disabled:opacity-60"
                       disabled={isPending}
                       onClick={() => saveFeedback(movie.id)}
                       type="button"
@@ -398,7 +410,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
       {tab === "want" ? (
         <button
           aria-label={t("moviesAddMovie")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg active:scale-95"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary active:scale-95"
           onClick={() => setShowSearch(true)}
           type="button"
         >
@@ -409,7 +421,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
       {tab === "collections" ? (
         <button
           aria-label={t("hubCreateCollection")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg active:scale-95"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary active:scale-95"
           onClick={() => setShowCreateCollection(true)}
           type="button"
         >
@@ -431,7 +443,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                 <X aria-hidden className="size-5" />
               </button>
             </div>
-            <p className="mb-3 text-sm text-[var(--muted)]">{collectionPicker.movieTitle}</p>
+            <p className="mb-3 text-sm text-muted">{collectionPicker.movieTitle}</p>
             <div className="grid gap-2">
               {collections.map((collection) => (
                 <button
@@ -492,7 +504,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
               value={watchModal.review}
             />
             <button
-              className="mt-4 w-full rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+              className="mt-4 w-full rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
               disabled={isPending}
               type="submit"
             >
@@ -537,27 +549,27 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                     const checked = selectedMovieIds.includes(movie.id);
                     return (
                       <label
-                        className={`flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 ${checked ? "bg-[var(--accent-soft)]" : "surface-input"}`}
+                        className={`flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 ${checked ? "bg-accent-soft" : "surface-input"}`}
                         key={movie.id}
                       >
                         <input
                           checked={checked}
-                          className="size-4 accent-[var(--accent)]"
+                          className="size-4 accent-accent-fill"
                           onChange={() => toggleMovieSelection(movie.id)}
                           type="checkbox"
                         />
                         <span className="min-w-0 flex-1 text-sm font-medium">{movie.title}</span>
-                        {checked ? <Check aria-hidden className="size-4 text-[var(--accent)]" /> : null}
+                        {checked ? <Check aria-hidden className="size-4 text-accent" /> : null}
                       </label>
                     );
                   })}
                 </div>
               </div>
             ) : (
-              <p className="mt-4 text-sm text-[var(--muted)]">{t("moviesWantListHint")}</p>
+              <p className="mt-4 text-sm text-muted">{t("moviesWantListHint")}</p>
             )}
             <button
-              className="mt-4 w-full rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+              className="mt-4 w-full rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
               disabled={!collectionTitle.trim() || isPending}
               type="submit"
             >
@@ -580,7 +592,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
             <div className="relative mt-4">
               <Search
                 aria-hidden
-                className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--muted)]"
+                className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted"
               />
               <input
                 className="w-full rounded-2xl surface-input py-3 pl-11 pr-4"
@@ -598,7 +610,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                 return (
                   <button
                     className={`flex items-center gap-3 rounded-2xl p-2 text-left ${
-                      active ? "bg-[var(--accent-soft)]" : "surface-input"
+                      active ? "bg-accent-soft" : "surface-input"
                     }`}
                     key={movie.id}
                     onClick={() => setSelected(movie)}
@@ -608,12 +620,12 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                       // eslint-disable-next-line @next/next/no-img-element
                       <img alt="" className="size-12 rounded-xl object-cover" src={resultPoster} />
                     ) : (
-                      <div className="grid size-12 place-items-center rounded-xl bg-[var(--input-bg)]">🎬</div>
+                      <div className="grid size-12 place-items-center rounded-xl bg-input-bg">🎬</div>
                     )}
                     <div>
                       <p className="font-semibold">{movie.title}</p>
                       {movie.releaseDate ? (
-                        <p className="text-xs text-[var(--muted)]">{movie.releaseDate.slice(0, 4)}</p>
+                        <p className="text-xs text-muted">{movie.releaseDate.slice(0, 4)}</p>
                       ) : null}
                     </div>
                   </button>
@@ -635,7 +647,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                 {t("commonCancel")}
               </button>
               <button
-                className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
                 disabled={!selected || isPending}
                 onClick={addMovie}
                 type="button"

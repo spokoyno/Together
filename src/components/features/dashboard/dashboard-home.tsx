@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Timer } from "lucide-react";
+import { ArrowUpRight, Heart, MessageCircleQuestion } from "lucide-react";
 import { useTransition } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { UserAvatar } from "@/components/ui/user-avatar";
@@ -32,6 +32,8 @@ type DashboardHomeProps = {
   partnerName: string;
   partnerAvatarUrl: string | null;
   daysTogether: number | null;
+  relationshipStartedOn: string | null;
+  heroPhotoUrl: string | null;
   myMood: MoodSnapshot;
   partnerMood: MoodSnapshot;
   dailyQuestionPrompt: string;
@@ -45,6 +47,8 @@ export function DashboardHome({
   partnerName,
   partnerAvatarUrl,
   daysTogether,
+  relationshipStartedOn,
+  heroPhotoUrl,
   myMood,
   partnerMood,
   dailyQuestionPrompt,
@@ -54,6 +58,14 @@ export function DashboardHome({
   const { locale, t } = useLanguage();
   const [isPending, startTransition] = useTransition();
 
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 5 || hour >= 18
+      ? t("greetingEvening")
+      : hour < 12
+        ? t("greetingMorning")
+        : t("greetingAfternoon");
+
   function pickMood(level: MoodLevel) {
     const formData = new FormData();
     formData.set("level", level);
@@ -62,80 +74,129 @@ export function DashboardHome({
     });
   }
 
-  function moodLabel(level: MoodLevel) {
-    return t(MOOD_LABEL_KEYS[level]);
-  }
+  const partnerMoodEmoji = partnerMood.customLabel
+    ? (partnerMood.customEmoji ?? "✨")
+    : partnerMood.level
+      ? MOOD_EMOJI[partnerMood.level]
+      : null;
+  const partnerMoodLabel = partnerMood.customLabel
+    ? partnerMood.customLabel
+    : partnerMood.level
+      ? t(MOOD_LABEL_KEYS[partnerMood.level])
+      : t("moodPartnerQuiet");
 
-  function formatMood(snapshot: MoodSnapshot) {
-    if (snapshot.customLabel) {
-      return `${snapshot.customEmoji ?? "✨"} ${snapshot.customLabel}`;
-    }
-    if (snapshot.level) {
-      return `${MOOD_EMOJI[snapshot.level]} ${moodLabel(snapshot.level)}`;
-    }
-    return "—";
-  }
-
-  function isSelectedMood(level: MoodLevel) {
-    return myMood.level === level && !myMood.customLabel;
-  }
+  const countdownDays = nearestCountdown ? daysUntil(nearestCountdown.target_date) : null;
 
   return (
-    <>
-      <header className="mt-1 rounded-[1.75rem] surface-panel p-5">
-        <div className="flex items-center justify-center gap-5">
-          <div className="flex flex-col items-center gap-2">
-            <UserAvatar imageUrl={myAvatarUrl} name={myName || t("commonYou")} size="md" />
-            <p className="max-w-[6.5rem] truncate text-xs font-medium">{myName || t("commonYou")}</p>
-          </div>
-          <div className="grid size-11 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
-            <Heart aria-hidden className="size-6 fill-current" />
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <UserAvatar imageUrl={partnerAvatarUrl} name={partnerName} size="md" />
-            <p className="max-w-[6.5rem] truncate text-xs font-medium">{partnerName}</p>
-          </div>
+    <div className="stagger">
+      <header className="mb-5 flex items-end justify-between gap-3" style={{ "--i": 0 } as React.CSSProperties}>
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-muted">
+            {formatDateLocalized(locale, new Date().toISOString())}
+          </p>
+          <h1 className="mt-1 truncate text-[1.75rem] leading-tight">
+            {greeting}
+            {myName ? `, ${myName}` : ""}
+          </h1>
         </div>
+        <UserAvatar href="/profile" imageUrl={myAvatarUrl} name={myName || t("commonYou")} size="sm" />
+      </header>
 
-        <div className="mt-5 flex items-end justify-between gap-4 border-t border-[var(--border)] pt-4">
-          <div>
-            <p className="text-xs text-[var(--muted)]">{t("dashboardTogether")}</p>
-            <p className="mt-0.5 text-2xl font-semibold tabular-nums">
-              {daysTogether !== null ? `${daysTogether}` : "—"}
-              {daysTogether !== null ? (
-                <span className="ml-1.5 text-sm font-normal text-[var(--muted)]">
-                  {t("commonDays")}
+      {/* The couple: a photo from your memories, both faces and the days you've been together. */}
+      <section
+        className="relative overflow-hidden rounded-[2rem] surface-card"
+        style={{ "--i": 1 } as React.CSSProperties}
+      >
+        {heroPhotoUrl ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="" className="absolute inset-0 size-full object-cover" src={heroPhotoUrl} />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/10" />
+          </>
+        ) : (
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(90%_80%_at_80%_0%,var(--glow),transparent_70%)]"
+          />
+        )}
+
+        <div className="relative flex min-h-60 flex-col justify-between p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-center">
+              <div className="rounded-full ring-[3px] ring-background">
+                <UserAvatar imageUrl={myAvatarUrl} name={myName || t("commonYou")} size="md" />
+              </div>
+              <div className="z-10 -mx-2 grid size-8 place-items-center rounded-full btn-primary ring-[3px] ring-background">
+                <Heart aria-hidden className="heartbeat size-4 fill-current" />
+              </div>
+              <div className="rounded-full ring-[3px] ring-background">
+                <UserAvatar imageUrl={partnerAvatarUrl} name={partnerName} size="md" />
+              </div>
+            </div>
+
+            <Link
+              className="flex max-w-[55%] items-center gap-2 rounded-full border border-white/10 bg-background/55 py-1.5 pl-2 pr-3 backdrop-blur-md"
+              href="/mood"
+            >
+              {partnerMoodEmoji ? (
+                <span aria-hidden className="text-lg leading-none">
+                  {partnerMoodEmoji}
+                </span>
+              ) : null}
+              <span className="min-w-0 leading-tight">
+                <span className="block truncate text-[10px] font-medium text-muted">
+                  {t("dashboardPartnerMood", { name: partnerName })}
+                </span>
+                <span className="block truncate text-xs font-semibold">{partnerMoodLabel}</span>
+              </span>
+            </Link>
+          </div>
+
+          <div className="mt-10">
+            <p className="font-display text-[3.5rem] font-semibold leading-none tracking-tight tabular-nums">
+              {daysTogether ?? "—"}
+            </p>
+            <p className="mt-2 text-sm font-medium text-foreground/85">
+              {t("dashboardDaysTogether")}
+              {relationshipStartedOn ? (
+                <span className="text-muted">
+                  {" · "}
+                  {t("dashboardSince", { date: formatDateLocalized(locale, relationshipStartedOn) })}
                 </span>
               ) : null}
             </p>
           </div>
-          <div className="text-right">
-            <p className="text-xs text-[var(--muted)]">
-              {t("dashboardPartnerMood", { name: partnerName })}
-            </p>
-            <p className="mt-0.5 text-sm font-medium">{formatMood(partnerMood)}</p>
-          </div>
         </div>
-      </header>
+      </section>
 
-      <section className="mt-4 rounded-[1.75rem] surface-panel p-4">
-        <p className="text-xs text-[var(--muted)]">{t("dashboardYourMood")}</p>
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {DASHBOARD_MOODS.map((level) => (
-            <button
-              className={`rounded-full px-3 py-2 text-xs font-medium transition-colors disabled:opacity-60 ${
-                isSelectedMood(level)
-                  ? "bg-[var(--accent-soft)] text-[var(--accent)] ring-1 ring-[var(--accent)]/30"
-                  : "bg-[var(--input-bg)] text-[var(--muted)]"
-              }`}
-              disabled={isPending}
-              key={level}
-              onClick={() => pickMood(level)}
-              type="button"
-            >
-              {MOOD_EMOJI[level]} {moodLabel(level)}
-            </button>
-          ))}
+      <section className="mt-5" style={{ "--i": 2 } as React.CSSProperties}>
+        <h2 className="px-1 text-sm font-semibold text-muted">{t("moodHowAreYou")}</h2>
+        <div className="scrollbar-none -mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-1">
+          {DASHBOARD_MOODS.map((level) => {
+            const selected = myMood.level === level && !myMood.customLabel;
+            return (
+              <button
+                aria-pressed={selected}
+                className={`flex w-[4.6rem] shrink-0 flex-col items-center gap-1.5 rounded-2xl px-1 py-2.5 text-[11px] font-semibold disabled:opacity-60 ${
+                  selected
+                    ? "bg-accent-soft text-accent ring-1 ring-accent/40"
+                    : "surface-panel text-muted"
+                }`}
+                disabled={isPending}
+                key={level}
+                onClick={() => pickMood(level)}
+                type="button"
+              >
+                <span
+                  aria-hidden
+                  className={`text-2xl leading-none transition-transform duration-300 ${selected ? "scale-110" : ""}`}
+                >
+                  {MOOD_EMOJI[level]}
+                </span>
+                <span className="w-full truncate">{t(MOOD_LABEL_KEYS[level])}</span>
+              </button>
+            );
+          })}
           <CustomMoodButton
             customEmoji={myMood.customEmoji}
             customLabel={myMood.customLabel}
@@ -144,42 +205,54 @@ export function DashboardHome({
         </div>
       </section>
 
-      {nearestCountdown ? (
-        <Link
-          className="mt-4 block rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface-elevated)] p-4 transition-transform active:scale-[0.99]"
-          href="/memories/countdown"
-        >
-          <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
-            <Timer aria-hidden className="size-4 text-[var(--accent)]" />
-            <span>
-              {daysUntil(nearestCountdown.target_date) === 0
-                ? t("countdownToday")
-                : daysUntil(nearestCountdown.target_date) === 1
-                  ? t("countdownTomorrow")
-                  : t("countdownInDays", { days: daysUntil(nearestCountdown.target_date) })}
+      <div
+        className={`mt-4 grid gap-3 ${nearestCountdown ? "grid-cols-[1fr_1.35fr]" : "grid-cols-1"}`}
+        style={{ "--i": 3 } as React.CSSProperties}
+      >
+        {nearestCountdown && countdownDays !== null ? (
+          <Link
+            className="dashboard-panel-card flex flex-col justify-between rounded-[1.6rem] p-4"
+            href="/memories/countdown"
+          >
+            <p className="font-display text-4xl font-semibold leading-none tabular-nums text-accent-2">
+              {countdownDays}
+            </p>
+            <div className="mt-4">
+              <p className="text-[11px] font-medium text-muted">
+                {countdownDays === 0
+                  ? t("countdownToday")
+                  : countdownDays === 1
+                    ? t("countdownTomorrow")
+                    : t("countdownInDays", { days: countdownDays })}
+              </p>
+              <p className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug">
+                {nearestCountdown.title}
+              </p>
+            </div>
+          </Link>
+        ) : null}
+
+        <Link className="dashboard-panel-card group flex flex-col rounded-[1.6rem] p-4" href="/question">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
+              <MessageCircleQuestion aria-hidden className="size-3.5" />
+              {t("dashboardQuestionTitle")}
             </span>
+            <ArrowUpRight
+              aria-hidden
+              className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </div>
-          <p className="mt-2 font-semibold leading-snug">{nearestCountdown.title}</p>
-          <p className="mt-1 text-xs text-[var(--muted)]">
-            {formatDateLocalized(locale, nearestCountdown.target_date)}
+          <p className="mt-3 font-display text-[1.05rem] italic leading-snug">
+            {dailyQuestionPrompt || t("dashboardQuestionSoon")}
           </p>
+          <span className="mt-auto pt-3 text-xs font-semibold text-accent">{t("dashboardAnswer")} →</span>
         </Link>
-      ) : null}
+      </div>
 
-      <DashboardPanels preferences={panelPreferences} />
-
-      <section className="mt-6 rounded-[1.75rem] surface-panel p-5">
-        <p className="text-xs font-medium text-[var(--accent)]">{t("dashboardQuestionTitle")}</p>
-        <h2 className="mt-2 text-lg font-semibold leading-snug">
-          {dailyQuestionPrompt || t("dashboardQuestionSoon")}
-        </h2>
-        <Link
-          className="mt-4 block w-full rounded-2xl border border-[var(--border)] bg-[var(--input-bg)] px-4 py-3 text-center text-sm font-semibold text-[var(--foreground)]"
-          href="/question"
-        >
-          {t("dashboardAnswer")}
-        </Link>
-      </section>
-    </>
+      <div style={{ "--i": 4 } as React.CSSProperties}>
+        <DashboardPanels preferences={panelPreferences} />
+      </div>
+    </div>
   );
 }

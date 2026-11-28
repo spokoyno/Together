@@ -233,10 +233,10 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
 
   return (
     <>
-      <div className="mb-4 flex gap-2">
+      <div className="mb-5 flex gap-1 rounded-[1.25rem] surface-input p-1">
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${
-            view === "planned" ? "bg-[var(--accent)] text-white" : "surface-input"
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${
+            view === "planned" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"
           }`}
           onClick={() => setView("planned")}
           type="button"
@@ -244,8 +244,8 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
           {t("hubCookingWantCook")}
         </button>
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${
-            view === "cooked" ? "bg-[var(--accent)] text-white" : "surface-input"
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${
+            view === "cooked" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"
           }`}
           onClick={() => setView("cooked")}
           type="button"
@@ -267,11 +267,11 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                   <div className="min-w-0 flex-1">
                     <h2 className="text-lg font-bold">{dish.title}</h2>
                     {dish.recipe ? (
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--muted)]">
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-muted">
                         {dish.recipe}
                       </p>
                     ) : null}
-                    <p className="mt-2 text-xs text-[var(--muted)]">
+                    <p className="mt-2 text-xs text-muted">
                       {dish.status === "cooked" && dish.cooked_at
                         ? t("hubCookedOn", {
                             date: formatDateLocalized(locale, dish.cooked_at.slice(0, 10)),
@@ -295,7 +295,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                     />
                   {dish.status === "planned" ? (
                     <button
-                      className="inline-flex items-center gap-1 rounded-2xl bg-[var(--accent-soft)] px-3 py-2 text-sm font-semibold text-[var(--accent)]"
+                      className="inline-flex items-center gap-1 rounded-2xl bg-accent-soft px-3 py-2 text-sm font-semibold text-accent"
                       onClick={() => setCookingDishId(dish.id)}
                       type="button"
                     >
@@ -315,9 +315,9 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                 </div>
 
                 {dish.logs.length ? (
-                  <div className="mt-4 space-y-3 border-t border-[var(--border)] pt-4">
+                  <div className="mt-4 space-y-3 border-t border-border pt-4">
                     {dish.logs.map((log) => (
-                      <div className="rounded-2xl bg-[var(--input-bg)] p-3" key={log.id}>
+                      <div className="rounded-2xl bg-input-bg p-3" key={log.id}>
                         {log.media_url ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -341,7 +341,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                                 value={logDrafts[log.id] ?? log.body ?? ""}
                               />
                               <button
-                                className="rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white disabled:opacity-60"
+                                className="rounded-xl btn-primary px-3 py-2 text-xs font-semibold disabled:opacity-60"
                                 disabled={isPending}
                                 onClick={() => saveLogComment(log.id)}
                                 type="button"
@@ -353,7 +353,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                             <p className="text-sm">{log.body}</p>
                           )
                         ) : null}
-                        <p className="mt-1 text-xs text-[var(--muted)]">
+                        <p className="mt-1 text-xs text-muted">
                           {log.author_name} · {formatDateLocalized(locale, log.created_at.slice(0, 10))}
                         </p>
                       </div>
@@ -378,7 +378,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
       {view === "planned" ? (
         <button
           aria-label={t("hubCookingAddDish")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg active:scale-95"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary active:scale-95"
           onClick={() => setShowCreate(true)}
           type="button"
         >
@@ -432,7 +432,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                   {t("commonCancel")}
                 </button>
                 <button
-                  className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+                  className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
                   disabled={isPending}
                   type="submit"
                 >
@@ -446,7 +446,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
       {cookingDishId ? (
         <ModalSheet className="max-h-[85vh]" onClose={() => setCookingDishId(null)} open>
             <p className="text-lg font-bold">{t("hubCookingWeCooked")}</p>
-            <p className="mt-1 text-sm text-[var(--muted)]">{t("hubCookingAddCommentOrPhoto")}</p>
+            <p className="mt-1 text-sm text-muted">{t("hubCookingAddCommentOrPhoto")}</p>
             <div className="mt-4 grid gap-3">
               <textarea
                 className="min-h-20 rounded-2xl surface-input px-4 py-3"
@@ -487,7 +487,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                   {t("commonCancel")}
                 </button>
                 <button
-                  className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+                  className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
                   disabled={isPending}
                   onClick={confirmCooked}
                   type="button"
@@ -542,7 +542,7 @@ export function CookingPanel({ dishes, userId, coupleId }: CookingPanelProps) {
                   {t("commonCancel")}
                 </button>
                 <button
-                  className="rounded-2xl bg-[var(--accent)] px-4 py-3 font-semibold text-white disabled:opacity-60"
+                  className="rounded-2xl btn-primary px-4 py-3 font-semibold disabled:opacity-60"
                   disabled={isPending}
                   onClick={submitComment}
                   type="button"

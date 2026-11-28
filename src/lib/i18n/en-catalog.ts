@@ -77,6 +77,8 @@ export const enCatalog = {
 
   // DASHBOARD
   dashboardTogether: "Together",
+  dashboardDaysTogether: "days together",
+  dashboardSince: "since {date}",
   dashboardDays: "days",
   dashboardPartnerMood: "{name}'s mood",
   dashboardYourMood: "Your mood",

@@ -25,10 +25,10 @@ export function InviteLinkDisplay({ inviteUrl }: { inviteUrl: string }) {
 
   return (
     <div className="rounded-2xl surface-panel p-4">
-      <p className="text-sm text-[var(--muted)]">{t("pairInviteSendHint")}</p>
+      <p className="text-sm text-muted">{t("pairInviteSendHint")}</p>
       <p className="mt-2 break-all text-sm font-medium">{inviteUrl}</p>
       <button
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-soft)] px-4 py-3 font-semibold text-[var(--accent)]"
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-accent-soft px-4 py-3 font-semibold text-accent"
         onClick={() => void handleCopy()}
         type="button"
       >
@@ -44,7 +44,7 @@ export function InviteLinkDisplay({ inviteUrl }: { inviteUrl: string }) {
           </>
         )}
       </button>
-      {error ? <p className="mt-2 text-xs text-[var(--danger-text)]">{error}</p> : null}
+      {error ? <p className="mt-2 text-xs text-danger-text">{error}</p> : null}
     </div>
   );
 }

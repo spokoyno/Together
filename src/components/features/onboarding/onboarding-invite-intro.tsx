@@ -14,8 +14,8 @@ export function OnboardingInviteIntro({ inviteUrl }: OnboardingInviteIntroProps)
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">{t("onboardingInviteTitle")}</h1>
-      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{t("onboardingInviteHint")}</p>
+      <h1 className="text-[2rem] leading-tight">{t("onboardingInviteTitle")}</h1>
+      <p className="mt-2 text-sm leading-6 text-muted">{t("onboardingInviteHint")}</p>
 
       {inviteUrl ? (
         <div className="mt-8">
@@ -23,9 +23,9 @@ export function OnboardingInviteIntro({ inviteUrl }: OnboardingInviteIntroProps)
         </div>
       ) : (
         <section className="mt-8 rounded-[1.75rem] surface-panel p-5">
-          <p className="text-sm leading-6 text-[var(--muted)]">{t("onboardingInviteCreateFirst")}</p>
+          <p className="text-sm leading-6 text-muted">{t("onboardingInviteCreateFirst")}</p>
           <Link
-            className="mt-4 block w-full rounded-2xl bg-[var(--accent)] px-4 py-3 text-center font-semibold text-white"
+            className="mt-4 block w-full rounded-2xl btn-primary px-4 py-3 text-center font-semibold"
             href="/pair"
           >
             {t("onboardingInviteCreatePair")}

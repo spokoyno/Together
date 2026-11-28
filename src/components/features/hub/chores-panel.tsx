@@ -64,16 +64,16 @@ export function ChoresPanel({ chores, members }: ChoresPanelProps) {
 
   return (
     <>
-      <div className="mb-4 flex gap-2">
+      <div className="mb-5 flex gap-1 rounded-[1.25rem] surface-input p-1">
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${view === "pending" ? "bg-[var(--accent)] text-white" : "surface-input"}`}
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${view === "pending" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"}`}
           onClick={() => setView("pending")}
           type="button"
         >
           {t("hubPlannedTab")}
         </button>
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${view === "done" ? "bg-[var(--accent)] text-white" : "surface-input"}`}
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${view === "done" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"}`}
           onClick={() => setView("done")}
           type="button"
         >
@@ -96,7 +96,7 @@ export function ChoresPanel({ chores, members }: ChoresPanelProps) {
                   }
                 />
               </div>
-              <p className="mt-2 text-xs text-[var(--muted)]">
+              <p className="mt-2 text-xs text-muted">
                 {chore.status === "done" && chore.completed_by_name
                   ? t("hubCompletedBy", {
                       name: chore.completed_by_name,
@@ -119,7 +119,7 @@ export function ChoresPanel({ chores, members }: ChoresPanelProps) {
               </p>
               {chore.status === "pending" ? (
                 <button
-                  className="mt-3 rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)]"
+                  className="mt-3 rounded-xl bg-accent-soft px-3 py-2 text-xs font-semibold text-accent"
                   disabled={isPending}
                   onClick={() =>
                     startTransition(async () => {
@@ -146,7 +146,7 @@ export function ChoresPanel({ chores, members }: ChoresPanelProps) {
       {view === "pending" ? (
         <button
           aria-label={t("hubChoresAdd")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary"
           onClick={() => setShowCreate(true)}
           type="button"
         >
@@ -185,7 +185,7 @@ export function ChoresPanel({ chores, members }: ChoresPanelProps) {
               </select>
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={isPending}
                 type="submit"
               >

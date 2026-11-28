@@ -52,6 +52,8 @@ const overrides: CatalogOverride = {
   ratingLabel: "Note",
   ratingNotYet: "pas encore noté",
   dashboardTogether: "Ensemble",
+  dashboardDaysTogether: "jours ensemble",
+  dashboardSince: "depuis le {date}",
   dashboardDays: "jours",
   dashboardPartnerMood: "Humeur du partenaire",
   dashboardYourMood: "Votre humeur",

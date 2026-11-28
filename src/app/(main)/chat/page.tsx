@@ -53,7 +53,7 @@ export default async function ChatPage() {
   const savedIds = savedMessages.map((message) => message.id);
 
   return (
-    <main className="mx-auto flex h-[100dvh] max-w-md flex-col bg-[var(--chat-bg)]">
+    <main className="mx-auto flex h-[100dvh] max-w-md flex-col bg-chat-bg bg-[radial-gradient(120%_40%_at_50%_0%,var(--glow),transparent_70%)]">
       <ChatPageHeader partnerAvatarUrl={partnerAvatarUrl} partnerDisplayName={partnerDisplayName} />
 
       <ChatShell

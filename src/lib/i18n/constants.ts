@@ -46,3 +46,9 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 export function localeCookieValue(locale: Locale): string {
   return `${LOCALE_COOKIE_NAME}=${locale}; path=/; max-age=31536000; SameSite=Lax`;
 }
+
+/** Locale saved in the cookie of a request (used by route handlers). */
+export function localeFromRequest(request: Request): Locale {
+  const match = request.headers.get("cookie")?.match(/(?:^|;\s*)together-locale=([a-z]{2})/);
+  return normalizeLocale(match?.[1]);
+}

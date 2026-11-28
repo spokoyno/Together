@@ -40,3 +40,17 @@ npm run build
 - нет ошибки;
 - нет проверки прав;
 - нет инструкции ручной проверки.
+
+## Демо-режим (без Supabase)
+
+Чтобы посмотреть все экраны с готовыми данными, не подключая базу:
+
+```powershell
+$env:NEXT_PUBLIC_TOGETHER_DEMO = "1"; npm run dev
+```
+
+- Работает, только если `NEXT_PUBLIC_SUPABASE_URL` не задан, поэтому на Vercel не включится.
+- Данные лежат в `src/lib/demo/seed.ts`, хранятся в памяти и сбрасываются при перезапуске.
+- Схема таблиц для демо (`src/lib/demo/schema.ts`) сгенерирована из `supabase/migrations`;
+  после новых миграций: `node scripts/generate-demo-schema.mjs`.
+- Фото в демо берутся с picsum.photos и pravatar.cc.

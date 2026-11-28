@@ -20,29 +20,18 @@ export function PalettePicker() {
             aria-label={PALETTE_LABELS[id]}
             aria-pressed={palette === id}
             className={`flex flex-col items-center gap-1.5 rounded-2xl px-1 py-2.5 transition-colors ${
-              palette === id ? "bg-[var(--accent-soft)] ring-2 ring-[var(--accent)]" : "surface-input"
+              palette === id ? "bg-accent-soft ring-2 ring-accent" : "surface-input"
             }`}
             key={id}
             onClick={() => setPalette(id)}
             type="button"
           >
+            {/* data-theme scopes that palette's variables to the swatch, so it shows the real colours. */}
             <span
-              className="size-6 rounded-full border border-[var(--border)]"
-              data-palette={id}
-              style={{
-                background:
-                  id === "pink"
-                    ? "#ff5c8a"
-                    : id === "blue"
-                      ? "#4da3ff"
-                      : id === "purple"
-                        ? "#a78bfa"
-                        : id === "emerald"
-                          ? "#34d399"
-                          : "#fbbf24",
-              }}
+              className="size-7 rounded-full ring-2 ring-white/10 [background:radial-gradient(circle_at_30%_30%,var(--accent),var(--accent-fill)_70%)]"
+              data-theme={id}
             />
-            <span className="text-[10px] font-medium leading-tight text-[var(--muted)]">
+            <span className="text-[10px] font-medium leading-tight text-muted">
               {PALETTE_LABELS[id]}
             </span>
           </button>

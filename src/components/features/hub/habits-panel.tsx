@@ -73,16 +73,16 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
 
   return (
     <>
-      <div className="mb-4 flex gap-2">
+      <div className="mb-5 flex gap-1 rounded-[1.25rem] surface-input p-1">
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${view === "active" ? "bg-[var(--accent)] text-white" : "surface-input"}`}
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${view === "active" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"}`}
           onClick={() => setView("active")}
           type="button"
         >
           {t("hubActiveTab")}
         </button>
         <button
-          className={`flex-1 rounded-2xl px-4 py-2.5 text-sm font-semibold ${view === "completed" ? "bg-[var(--accent)] text-white" : "surface-input"}`}
+          className={`flex-1 rounded-2xl px-4 py-2 text-sm font-semibold ${view === "completed" ? "bg-surface-elevated text-foreground shadow-[0_4px_14px_-6px_var(--shadow),inset_0_1px_0_rgb(255_255_255/0.06)]" : "text-muted hover:text-foreground"}`}
           onClick={() => setView("completed")}
           type="button"
         >
@@ -95,7 +95,7 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
           visible.map((habit) => (
             <article className="rounded-3xl surface-panel p-4" key={habit.id}>
               <div className="flex items-start gap-3">
-                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
                   <Repeat aria-hidden className="size-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -111,11 +111,11 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
                     />
                   </div>
                   {habit.description ? (
-                    <p className="mt-1 text-sm text-[var(--muted)]">{habit.description}</p>
+                    <p className="mt-1 text-sm text-muted">{habit.description}</p>
                   ) : null}
                   {habit.motivation ? (
-                    <div className="mt-3 rounded-2xl bg-[var(--accent-soft)] px-3 py-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)]">
+                    <div className="mt-3 rounded-2xl bg-accent-soft px-3 py-2">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-accent">
                         <Gift aria-hidden className="size-3.5" />
                         {t("hubHabitsMotivation")}
                       </div>
@@ -135,7 +135,7 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
                         value={motivationDrafts[habit.id] ?? ""}
                       />
                       <button
-                        className="rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)]"
+                        className="rounded-xl bg-accent-soft px-3 py-2 text-xs font-semibold text-accent"
                         disabled={isPending || !motivationDrafts[habit.id]?.trim()}
                         onClick={() => saveMotivation(habit.id)}
                         type="button"
@@ -144,7 +144,7 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
                       </button>
                     </div>
                   ) : null}
-                  <p className="mt-2 text-xs text-[var(--muted)]">
+                  <p className="mt-2 text-xs text-muted">
                     {habit.author_name}
                     {habit.planned_date
                       ? ` · ${formatDateLocalized(locale, habit.planned_date)}`
@@ -152,7 +152,7 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
                   </p>
                   {habit.status === "active" ? (
                     <button
-                      className="mt-3 rounded-xl bg-[var(--accent-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent)]"
+                      className="mt-3 rounded-xl bg-accent-soft px-3 py-2 text-xs font-semibold text-accent"
                       disabled={isPending}
                       onClick={() =>
                         startTransition(async () => {
@@ -181,7 +181,7 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
       {view === "active" ? (
         <button
           aria-label={t("hubHabitsAdd")}
-          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg"
+          className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] right-5 z-30 grid size-14 place-items-center rounded-full btn-primary"
           onClick={() => setShowCreate(true)}
           type="button"
         >
@@ -212,10 +212,10 @@ export function HabitsPanel({ habits }: HabitsPanelProps) {
                 type="date"
                 value={plannedDate}
               />
-              <p className="text-xs text-[var(--muted)]">{t("hubDateCalendarHint")}</p>
+              <p className="text-xs text-muted">{t("hubDateCalendarHint")}</p>
               {error ? <p className="alert-error rounded-xl px-3 py-2 text-sm">{error}</p> : null}
               <button
-                className="rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+                className="rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
                 disabled={isPending}
                 type="submit"
               >

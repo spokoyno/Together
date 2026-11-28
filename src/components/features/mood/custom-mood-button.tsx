@@ -58,22 +58,28 @@ export function CustomMoodButton({ customLabel, customEmoji, disabled }: CustomM
     <>
       {hasCustom ? (
         <button
-          className="rounded-full bg-[var(--accent-soft)] px-3 py-2 text-xs font-medium text-[var(--accent)] ring-1 ring-[var(--accent)]/30 transition-colors disabled:opacity-60"
+          aria-pressed
+          className="flex w-[4.6rem] shrink-0 flex-col items-center gap-1.5 rounded-2xl bg-accent-soft px-1 py-2.5 text-[11px] font-semibold text-accent ring-1 ring-accent/40 disabled:opacity-60"
           disabled={disabled || isPending}
           onClick={openModal}
           type="button"
         >
-          {customEmoji ?? "✨"} {customLabel}
+          <span aria-hidden className="text-2xl leading-none">
+            {customEmoji ?? "✨"}
+          </span>
+          <span className="w-full truncate">{customLabel}</span>
         </button>
       ) : (
         <button
-          className="rounded-full border border-dashed border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--muted)] transition-colors disabled:opacity-60"
+          className="flex w-[4.6rem] shrink-0 flex-col items-center gap-1.5 rounded-2xl border border-dashed border-border px-1 py-2.5 text-[11px] font-semibold text-muted disabled:opacity-60"
           disabled={disabled || isPending}
           onClick={openModal}
           type="button"
         >
-          <Plus aria-hidden className="mr-1 inline size-3.5" />
-          {t("moodCustomAdd")}
+          <span className="grid size-6 place-items-center">
+            <Plus aria-hidden className="size-5" />
+          </span>
+          <span className="w-full truncate">{t("moodCustomAdd")}</span>
         </button>
       )}
 
@@ -109,7 +115,7 @@ export function CustomMoodButton({ customLabel, customEmoji, disabled }: CustomM
                 <button
                   className={`grid size-11 place-items-center rounded-2xl text-xl ${
                     emoji === option
-                      ? "bg-[var(--accent-soft)] ring-2 ring-[var(--accent)]"
+                      ? "bg-accent-soft ring-2 ring-accent"
                       : "surface-input"
                   }`}
                   key={option}
@@ -122,7 +128,7 @@ export function CustomMoodButton({ customLabel, customEmoji, disabled }: CustomM
             </div>
 
             <button
-              className="mt-5 w-full rounded-2xl bg-[var(--accent)] py-3 font-semibold text-white disabled:opacity-60"
+              className="mt-5 w-full rounded-2xl btn-primary py-3 font-semibold disabled:opacity-60"
               disabled={isPending || !label.trim()}
               type="submit"
             >

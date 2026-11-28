@@ -70,7 +70,7 @@ export function UpdatePasswordForm() {
           value={password}
         />
         {fieldErrors.password ? (
-          <span className="text-sm text-[var(--danger-text)]">{fieldErrors.password}</span>
+          <span className="text-sm text-danger-text">{fieldErrors.password}</span>
         ) : null}
       </label>
 
@@ -86,7 +86,7 @@ export function UpdatePasswordForm() {
           value={confirmPassword}
         />
         {fieldErrors.confirmPassword ? (
-          <span className="text-sm text-[var(--danger-text)]">{fieldErrors.confirmPassword}</span>
+          <span className="text-sm text-danger-text">{fieldErrors.confirmPassword}</span>
         ) : null}
       </label>
 
@@ -97,7 +97,7 @@ export function UpdatePasswordForm() {
       ) : null}
 
       <button
-        className="rounded-2xl bg-[var(--accent)] px-5 py-4 font-semibold text-white disabled:opacity-60"
+        className="rounded-2xl btn-primary px-5 py-4 font-semibold disabled:opacity-60"
         disabled={loading}
         type="submit"
       >

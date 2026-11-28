@@ -8,8 +8,8 @@ export function OnboardingDistanceIntro() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">{t("onboardingDistanceTitle")}</h1>
-      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{t("onboardingDistanceHint")}</p>
+      <h1 className="text-[2rem] leading-tight">{t("onboardingDistanceTitle")}</h1>
+      <p className="mt-2 text-sm leading-6 text-muted">{t("onboardingDistanceHint")}</p>
       <DistanceOnboardingForm />
     </>
   );
