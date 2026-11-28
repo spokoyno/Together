@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -15,7 +16,12 @@ import {
   localeCookieValue,
   normalizeLocale,
 } from "@/lib/i18n/constants";
-import { translate, type MessageKey } from "@/lib/i18n/messages";
+import {
+  loadLocaleOverrides,
+  translate,
+  type CatalogOverride,
+  type MessageKey,
+} from "@/lib/i18n/messages";
 import { saveLocalePreference } from "@/lib/profile/locale";
 
 type LanguageContextValue = {
@@ -35,21 +41,35 @@ function persistLocaleLocally(locale: Locale) {
 export function LanguageProvider({
   children,
   initialLocale,
+  initialOverrides,
 }: {
   children: ReactNode;
   initialLocale?: Locale | null;
+  initialOverrides?: CatalogOverride;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(() => normalizeLocale(initialLocale ?? DEFAULT_LOCALE));
+  const [state, setState] = useState(() => ({
+    locale: normalizeLocale(initialLocale ?? DEFAULT_LOCALE),
+    overrides: initialOverrides ?? {},
+  }));
+  const requestedLocale = useRef(state.locale);
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
+    requestedLocale.current = next;
     persistLocaleLocally(next);
     void saveLocalePreference(next);
+    void loadLocaleOverrides(next).then((overrides) => {
+      // Ignore a slow response if the user has already picked another language.
+      if (requestedLocale.current === next) {
+        setState({ locale: next, overrides });
+      }
+    });
   }, []);
 
+  const { locale, overrides } = state;
+
   const t = useCallback(
-    (key: MessageKey, params?: Record<string, string | number>) => translate(locale, key, params),
-    [locale],
+    (key: MessageKey, params?: Record<string, string | number>) => translate(overrides, key, params),
+    [overrides],
   );
 
   const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);

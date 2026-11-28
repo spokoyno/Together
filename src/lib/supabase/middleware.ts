@@ -36,6 +36,11 @@ export async function updateSession(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
+  // Search endpoints spend the app's TMDB/RAWG/Books quota, so only signed-in users may call them.
+  if (!user && pathname.startsWith("/api/")) {
+    return NextResponse.json({ results: [], error: "Unauthorized" }, { status: 401 });
+  }
+
   if (!user && isProtectedPath(pathname)) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/auth";

@@ -16,14 +16,21 @@ import type { DashboardPanelPreference } from "@/lib/hub/panels-preferences";
 
 export default async function DashboardPage() {
   const { supabase, user } = await requireUser();
-  const context = await getCoupleContextForUser(user.id);
   const pushConfig = getPushServerConfig();
 
-  const { data: profileSettings, error: profileError } = await supabase
-    .from("profiles")
-    .select("notifications_enabled, birthday, dashboard_panels, onboarding_step")
-    .eq("id", user.id)
-    .maybeSingle();
+  const [context, { data: profileSettings, error: profileError }, { count: pushSubscriptionCount }] =
+    await Promise.all([
+      getCoupleContextForUser(user.id),
+      supabase
+        .from("profiles")
+        .select("notifications_enabled, birthday, dashboard_panels, onboarding_step")
+        .eq("id", user.id)
+        .maybeSingle(),
+      supabase
+        .from("push_subscriptions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id),
+    ]);
 
   if (profileError && profileError.code !== "42703") {
     throw profileError;
@@ -46,11 +53,6 @@ export default async function DashboardPage() {
   }
 
   const profileNotificationsEnabled = profileFallback?.notifications_enabled ?? true;
-
-  const { count: pushSubscriptionCount } = await supabase
-    .from("push_subscriptions")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", user.id);
 
   if (!context) {
     redirect("/pair");

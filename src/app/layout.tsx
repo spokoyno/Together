@@ -5,8 +5,8 @@ import { LanguageProvider } from "@/components/providers/language-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { PwaRegister } from "@/components/pwa/pwa-register";
 import { DEFAULT_LOCALE, LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/i18n/constants";
-import { getLocalePreference } from "@/lib/profile/locale";
-import { getThemePreference } from "@/lib/profile/theme";
+import { loadLocaleOverrides } from "@/lib/i18n/messages";
+import { getProfilePreferences } from "@/lib/profile/preferences.server";
 import {
   DEFAULT_COLOR_PALETTE,
   THEME_COOKIE_NAME,
@@ -72,43 +72,27 @@ const themeInitScript = `
 })();
 `;
 
-async function resolveServerPalette() {
+async function resolveServerPreferences() {
   const cookieStore = await cookies();
   const cookieTheme = cookieStore.get(THEME_COOKIE_NAME)?.value;
-  if (isColorPalette(cookieTheme)) {
-    return cookieTheme;
-  }
-
-  const dbTheme = await getThemePreference();
-  if (dbTheme) {
-    return dbTheme;
-  }
-
-  return DEFAULT_COLOR_PALETTE;
-}
-
-async function resolveServerLocale() {
-  const cookieStore = await cookies();
   const cookieLocale = cookieStore.get(LOCALE_COOKIE_NAME)?.value;
-  if (cookieLocale) {
-    return normalizeLocale(cookieLocale);
-  }
+  const palette = isColorPalette(cookieTheme) ? cookieTheme : null;
+  const locale = cookieLocale ? normalizeLocale(cookieLocale) : null;
 
-  const dbLocale = await getLocalePreference();
-  if (dbLocale) {
-    return dbLocale;
-  }
+  // Only hit the database when a cookie is missing (first visit on a new device).
+  const saved = palette && locale ? null : await getProfilePreferences();
 
-  return DEFAULT_LOCALE;
+  return {
+    palette: palette ?? saved?.palette ?? DEFAULT_COLOR_PALETTE,
+    locale: locale ?? saved?.locale ?? DEFAULT_LOCALE,
+  };
 }
 
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [serverPalette, serverLocale] = await Promise.all([
-    resolveServerPalette(),
-    resolveServerLocale(),
-  ]);
+  const { palette: serverPalette, locale: serverLocale } = await resolveServerPreferences();
+  const localeOverrides = await loadLocaleOverrides(serverLocale);
 
   return (
     <html data-theme={serverPalette} lang={serverLocale} suppressHydrationWarning>
@@ -119,7 +103,7 @@ export default async function RootLayout({
       </head>
       <body>
         <ThemeProvider initialPalette={serverPalette}>
-          <LanguageProvider initialLocale={serverLocale}>
+          <LanguageProvider initialLocale={serverLocale} initialOverrides={localeOverrides}>
             {children}
             <PwaRegister />
           </LanguageProvider>

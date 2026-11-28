@@ -22,6 +22,8 @@ export type HubContext = {
   coupleId: string;
   partnerId: string;
   partnerName: string;
+  /** Display names of the couple's members, so author lookups can skip a query. */
+  memberNames?: Record<string, string>;
 };
 
 export type HubMenuCounts = {
@@ -48,6 +50,9 @@ export async function requireHubContext(): Promise<HubContext> {
     coupleId: context.coupleId,
     partnerId: context.partner.id,
     partnerName: context.partner.display_name,
+    memberNames: Object.fromEntries(
+      context.members.map((member) => [member.id, member.display_name]),
+    ),
   };
 }
 
@@ -101,12 +106,17 @@ export async function loadHubMenuCounts(ctx: HubContext): Promise<HubMenuCounts>
   };
 }
 
-async function loadProfileMap(supabase: SupabaseClient, userIds: string[]) {
-  if (!userIds.length) {
-    return new Map<string, string>();
+async function loadProfileMap(ctx: HubContext, userIds: string[]) {
+  const map = new Map<string, string>(Object.entries(ctx.memberNames ?? {}));
+  const unknown = [...new Set(userIds)].filter((id) => id && !map.has(id));
+  if (!unknown.length) {
+    return map;
   }
-  const { data } = await supabase.from("profiles").select("id, display_name").in("id", userIds);
-  return new Map((data ?? []).map((profile) => [profile.id, profile.display_name]));
+  const { data } = await ctx.supabase.from("profiles").select("id, display_name").in("id", unknown);
+  for (const profile of data ?? []) {
+    map.set(profile.id, profile.display_name);
+  }
+  return map;
 }
 
 export async function loadHubMemories(ctx: HubContext): Promise<HubMemory[]> {
@@ -119,7 +129,8 @@ export async function loadHubMemories(ctx: HubContext): Promise<HubMemory[]> {
       .order("created_at", { ascending: false }),
     ctx.supabase
       .from("moment_comments")
-      .select("id, memory_id, body, created_at, author_id")
+      .select("id, memory_id, body, created_at, author_id, memories!inner(couple_id)")
+      .eq("memories.couple_id", ctx.coupleId)
       .order("created_at", { ascending: true }),
   ]);
 
@@ -127,7 +138,7 @@ export async function loadHubMemories(ctx: HubContext): Promise<HubMemory[]> {
     ...new Set((memoryRows.data ?? []).map((row) => row.created_by)),
     ...new Set((commentRows.data ?? []).map((row) => row.author_id)),
   ];
-  const profileMap = await loadProfileMap(ctx.supabase, authorIds);
+  const profileMap = await loadProfileMap(ctx, authorIds);
 
   const memoryIds = new Set((memoryRows.data ?? []).map((row) => row.id));
   const commentsByMemory = new Map<string, HubComment[]>();
@@ -195,7 +206,8 @@ export async function loadHubCooking(ctx: HubContext): Promise<HubCookingDish[]>
       .order("created_at", { ascending: false }),
     ctx.supabase
       .from("cooking_logs")
-      .select("id, dish_id, body, media_path, created_at, author_id")
+      .select("id, dish_id, body, media_path, created_at, author_id, cooking_dishes!inner(couple_id)")
+      .eq("cooking_dishes.couple_id", ctx.coupleId)
       .order("created_at", { ascending: false }),
   ]);
 
@@ -203,7 +215,7 @@ export async function loadHubCooking(ctx: HubContext): Promise<HubCookingDish[]>
     ...new Set((dishRows.data ?? []).map((row) => row.created_by)),
     ...new Set((logRows.data ?? []).map((row) => row.author_id)),
   ];
-  const profileMap = await loadProfileMap(ctx.supabase, authorIds);
+  const profileMap = await loadProfileMap(ctx, authorIds);
 
   const mediaPaths = [
     ...(dishRows.data ?? []).map((row) => row.media_path),
@@ -274,7 +286,7 @@ export async function loadHubShopping(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(ctx.supabase, [
+  const profileMap = await loadProfileMap(ctx, [
     ...new Set([
       ...(rows ?? []).map((row) => row.created_by),
       ...(rows ?? []).map((row) => row.closed_by).filter(Boolean) as string[],
@@ -301,7 +313,7 @@ export async function loadHubWishlist(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(ctx.supabase, [
+  const profileMap = await loadProfileMap(ctx, [
     ...new Set([
       ...(rows ?? []).map((row) => row.created_by),
       ...(rows ?? []).map((row) => row.fulfilled_by).filter(Boolean) as string[],
@@ -343,7 +355,7 @@ export async function loadHubTierChallenges(ctx: HubContext) {
         .order("created_at", { ascending: true })
     : { data: [] as Array<{ id: string; challenge_id: string; body: string; author_id: string; created_at: string }> };
 
-  const profileMap = await loadProfileMap(ctx.supabase, [
+  const profileMap = await loadProfileMap(ctx, [
     ...(rows ?? []).map((row) => row.challenger_id),
     ...(rows ?? []).map((row) => row.target_user_id),
     ...(commentRows ?? []).map((row) => row.author_id),
@@ -390,8 +402,7 @@ export async function loadHubBooks(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set((rows ?? []).map((row) => row.added_by))],
   );
 
@@ -453,7 +464,7 @@ export async function loadHubPolls(ctx: HubContext) {
       ...(answers ?? []).map((row) => row.respondent_id),
     ]),
   ];
-  const profileMap = await loadProfileMap(ctx.supabase, profileIds);
+  const profileMap = await loadProfileMap(ctx, profileIds);
 
   const optionsByQuestion = new Map<string, NonNullable<typeof options>>();
   for (const option of options ?? []) {
@@ -532,8 +543,7 @@ export async function loadPartnerFacts(ctx: HubContext, targetUserId: string) {
     .eq("target_user_id", targetUserId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set((rows ?? []).map((row) => row.author_id))],
   );
 
@@ -554,8 +564,7 @@ export async function loadCoupleGallery(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set((rows ?? []).map((row) => row.created_by))],
   );
 
@@ -593,8 +602,7 @@ export async function loadMovieCollections(ctx: HubContext) {
     .in("collection_id", collectionIds)
     .order("sort_order", { ascending: true });
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set(rows.map((row) => row.created_by))],
   );
 
@@ -627,8 +635,7 @@ export async function loadHubTravel(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set((rows ?? []).map((row) => row.created_by))],
   );
 
@@ -653,7 +660,7 @@ export async function loadHubChores(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(ctx.supabase, [
+  const profileMap = await loadProfileMap(ctx, [
     ...new Set([
       ...(rows ?? []).map((row) => row.created_by),
       ...(rows ?? []).map((row) => row.assigned_to).filter(Boolean) as string[],
@@ -683,8 +690,7 @@ export async function loadHubCountdowns(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("target_date", { ascending: true });
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set((rows ?? []).map((row) => row.created_by))],
   );
 
@@ -729,8 +735,7 @@ export async function loadHubHabits(ctx: HubContext) {
     .eq("couple_id", ctx.coupleId)
     .order("created_at", { ascending: false });
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set((rows ?? []).map((row) => row.created_by))],
   );
 
@@ -760,8 +765,7 @@ export async function loadHubCatalog(ctx: HubContext, kind: CatalogKind): Promis
     return [];
   }
 
-  const profileMap = await loadProfileMap(
-    ctx.supabase,
+  const profileMap = await loadProfileMap(ctx,
     [...new Set((rows ?? []).map((row) => row.added_by))],
   );
 
@@ -813,7 +817,7 @@ export async function loadHubGallery(ctx: HubContext): Promise<HubGalleryItem[]>
     .in("gallery_id", galleryIds)
     .order("created_at", { ascending: true });
 
-  const profileMap = await loadProfileMap(ctx.supabase, [
+  const profileMap = await loadProfileMap(ctx, [
     ...new Set([
       ...rows.map((row) => row.created_by),
       ...(commentRows ?? []).map((row) => row.author_id),

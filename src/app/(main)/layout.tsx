@@ -8,12 +8,14 @@ export default async function MainLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const { supabase, user } = await requireUser();
-  const context = await getCoupleContextForUser(user.id);
+  const [context, unreadNotifications] = await Promise.all([
+    getCoupleContextForUser(user.id),
+    loadUnreadNotificationCount(supabase, user.id),
+  ]);
   const unread =
     context?.isComplete
       ? await getUnreadChatCountCached(supabase, user.id, context.coupleId)
       : 0;
-  const unreadNotifications = await loadUnreadNotificationCount(supabase, user.id);
 
   return (
     <>

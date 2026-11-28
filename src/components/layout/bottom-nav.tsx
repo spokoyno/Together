@@ -10,7 +10,6 @@ import {
   UserRound,
 } from "lucide-react";
 import { setAppBadgeCount } from "@/lib/pwa/app-badge";
-import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/components/providers/language-provider";
 
 type BottomNavProps = {
@@ -32,13 +31,30 @@ export function BottomNav({ coupleId, userId, initialUnread, initialUnreadNotifi
   const pathname = usePathname();
   const { t } = useLanguage();
   const [pendingPath, setPendingPath] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
+  const [isNavigating, startTransition] = useTransition();
+  const [unreadBase, setUnreadBase] = useState(initialUnread);
+  const [syncedInitialUnread, setSyncedInitialUnread] = useState(initialUnread);
   const [liveUnread, setLiveUnread] = useState(0);
 
   const isChatActive = pathname === "/chat";
-  const visibleUnread = isChatActive ? 0 : initialUnread + liveUnread;
-  const activePath = pendingPath !== null && pendingPath !== pathname ? pendingPath : pathname;
-  const isNavigating = pendingPath !== null && pendingPath !== pathname;
+
+  // A fresh server count (e.g. after router.refresh) replaces the local tally.
+  if (initialUnread !== syncedInitialUnread) {
+    setSyncedInitialUnread(initialUnread);
+    setUnreadBase(initialUnread);
+    setLiveUnread(0);
+  }
+
+  // Opening the chat reads everything, so the badge must not come back on leaving it.
+  if (isChatActive && (unreadBase !== 0 || liveUnread !== 0)) {
+    setUnreadBase(0);
+    setLiveUnread(0);
+  }
+
+  const visibleUnread = isChatActive ? 0 : unreadBase + liveUnread;
+  // The transition stays pending until the new route has rendered, including redirects
+  // and back/forward navigation, so the progress bar can no longer get stuck.
+  const activePath = isNavigating && pendingPath ? pendingPath : pathname;
 
   useEffect(() => {
     const prefetchMainTabs = () => {
@@ -65,31 +81,45 @@ export function BottomNav({ coupleId, userId, initialUnread, initialUnreadNotifi
       return;
     }
 
-    const supabase = createClient();
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
 
-    const channel = supabase
-      .channel(`nav-unread:${coupleId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "messages",
-          filter: `couple_id=eq.${coupleId}`,
-        },
-        (payload: { new: Record<string, unknown> }) => {
-          const row = payload.new as { sender_id: string };
-          if (row.sender_id === userId) {
-            return;
-          }
+    // Realtime is not needed for the first paint; load the Supabase client afterwards.
+    void import("@/lib/supabase/client").then(({ createClient }) => {
+      if (cancelled) {
+        return;
+      }
 
-          setLiveUnread((current) => current + 1);
-        },
-      )
-      .subscribe();
+      const supabase = createClient();
+      const channel = supabase
+        .channel(`nav-unread:${coupleId}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "messages",
+            filter: `couple_id=eq.${coupleId}`,
+          },
+          (payload: { new: Record<string, unknown> }) => {
+            const row = payload.new as { sender_id: string };
+            if (row.sender_id === userId) {
+              return;
+            }
+
+            setLiveUnread((current) => current + 1);
+          },
+        )
+        .subscribe();
+
+      unsubscribe = () => {
+        void supabase.removeChannel(channel);
+      };
+    });
 
     return () => {
-      void supabase.removeChannel(channel);
+      cancelled = true;
+      unsubscribe?.();
     };
   }, [coupleId, isChatActive, userId]);
 

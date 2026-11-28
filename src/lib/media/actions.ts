@@ -26,14 +26,26 @@ export async function signMediaPaths(
   paths: string[],
 ): Promise<Record<string, string>> {
   const unique = [...new Set(paths.filter(Boolean))];
-  const entries = await Promise.all(
-    unique.map(async (path) => {
-      const { data } = await supabase.storage.from("couple-media").createSignedUrl(path, 60 * 60);
-      return [path, data?.signedUrl ?? ""] as const;
-    }),
-  );
+  if (!unique.length) {
+    return {};
+  }
 
-  return Object.fromEntries(entries.filter(([, url]) => url));
+  // One batched request instead of one request per image.
+  const { data, error } = await supabase.storage
+    .from("couple-media")
+    .createSignedUrls(unique, 60 * 60);
+
+  if (error || !data) {
+    return {};
+  }
+
+  const signed: Record<string, string> = {};
+  for (const item of data) {
+    if (item.path && item.signedUrl && !item.error) {
+      signed[item.path] = item.signedUrl;
+    }
+  }
+  return signed;
 }
 
 type UploadResult = { ok: true; path: string } | { ok: false; error: string };

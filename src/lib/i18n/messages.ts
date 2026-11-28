@@ -1,43 +1,45 @@
 import type { Locale } from "@/lib/i18n/constants";
 import { enCatalog } from "@/lib/i18n/en-catalog";
-import { localeOverrides } from "@/lib/i18n/locale-overrides";
 
-export type Messages = Record<MessageKey, string>;
 export type MessageKey = keyof typeof enCatalog;
+export type CatalogOverride = Partial<Record<MessageKey, string>>;
 
-function buildLocale(locale: Locale): Messages {
-  return { ...enCatalog, ...(localeOverrides[locale] ?? {}) };
-}
-
-export const messagesByLocale: Record<Locale, Messages> = {
-  en: buildLocale("en"),
-  uk: buildLocale("uk"),
-  es: buildLocale("es"),
-  de: buildLocale("de"),
-  it: buildLocale("it"),
-  zh: buildLocale("zh"),
-  hi: buildLocale("hi"),
-  pt: buildLocale("pt"),
-  ja: buildLocale("ja"),
-  tr: buildLocale("tr"),
-  fr: buildLocale("fr"),
-  ko: buildLocale("ko"),
+// Each locale is its own chunk, so the browser only downloads the language in use.
+const overrideLoaders: Record<Exclude<Locale, "en">, () => Promise<{ default: CatalogOverride }>> = {
+  uk: () => import("@/lib/i18n/locales/uk"),
+  es: () => import("@/lib/i18n/locales/es"),
+  de: () => import("@/lib/i18n/locales/de"),
+  it: () => import("@/lib/i18n/locales/it"),
+  zh: () => import("@/lib/i18n/locales/zh"),
+  hi: () => import("@/lib/i18n/locales/hi"),
+  pt: () => import("@/lib/i18n/locales/pt"),
+  ja: () => import("@/lib/i18n/locales/ja"),
+  tr: () => import("@/lib/i18n/locales/tr"),
+  fr: () => import("@/lib/i18n/locales/fr"),
+  ko: () => import("@/lib/i18n/locales/ko"),
 };
 
+export async function loadLocaleOverrides(locale: Locale): Promise<CatalogOverride> {
+  if (locale === "en") {
+    return {};
+  }
+  const loader = overrideLoaders[locale];
+  return loader ? (await loader()).default : {};
+}
+
 export function translate(
-  locale: Locale,
+  overrides: CatalogOverride,
   key: MessageKey,
   params?: Record<string, string | number>,
 ): string {
-  const template = messagesByLocale[locale]?.[key] ?? messagesByLocale.en[key] ?? String(key);
+  const template = overrides[key] ?? enCatalog[key] ?? String(key);
   if (!params) {
     return template;
   }
   return Object.entries(params).reduce<string>(
-    (text, [name, value]) => text.replace(`{${name}}`, String(value)),
+    (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
     template,
   );
 }
 
-// Re-export for convenience
 export { enCatalog };

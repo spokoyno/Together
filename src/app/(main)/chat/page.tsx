@@ -25,9 +25,8 @@ export default async function ChatPage() {
     context.members.map((member) => [member.id, member.display_name]),
   );
 
-  await markChatAsRead(supabase, user.id, context.coupleId);
-
-  const [myProfile, partnerProfile] = await Promise.all([
+  const [, myProfile, partnerProfile] = await Promise.all([
+    markChatAsRead(supabase, user.id, context.coupleId),
     supabase.from("profiles").select("partner_nickname").eq("id", user.id).single(),
     supabase.from("profiles").select("avatar_path").eq("id", partner!.id).single(),
   ]);
@@ -39,20 +38,17 @@ export default async function ChatPage() {
 
   memberNames[partner!.id] = partnerDisplayName;
 
-  const signed = await signMediaPaths(
-    supabase,
-    partnerProfile.data?.avatar_path ? [partnerProfile.data.avatar_path] : [],
-  );
-  const partnerAvatarUrl = partnerProfile.data?.avatar_path
-    ? (signed[partnerProfile.data.avatar_path] ?? null)
-    : null;
+  const partnerAvatarPath = partnerProfile.data?.avatar_path ?? null;
 
-  const [messagesPage, savedMessages, notes, mediaMessages] = await Promise.all([
+  const [signed, messagesPage, savedMessages, notes, mediaMessages] = await Promise.all([
+    signMediaPaths(supabase, partnerAvatarPath ? [partnerAvatarPath] : []),
     getRecentCoupleMessages(supabase, context.coupleId, memberNames, user.id),
     getSavedMessages(supabase, user.id, context.coupleId, memberNames),
     getChatNotes(supabase, user.id, context.coupleId, memberNames),
     getChatMediaMessages(supabase, context.coupleId, memberNames, user.id),
   ]);
+
+  const partnerAvatarUrl = partnerAvatarPath ? (signed[partnerAvatarPath] ?? null) : null;
 
   const savedIds = savedMessages.map((message) => message.id);
 
