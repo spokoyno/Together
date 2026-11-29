@@ -255,7 +255,7 @@ export function DashboardHome({
               className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </div>
-          <p className="mt-3 font-display text-[1.05rem] italic leading-snug">
+          <p className="mt-3 font-display-italic text-[1.05rem] italic leading-snug">
             {dailyQuestionPrompt || t("dashboardQuestionSoon")}
           </p>
           <span className="mt-auto pt-3 text-xs font-semibold text-accent">{t("dashboardAnswer")} →</span>

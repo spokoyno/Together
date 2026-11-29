@@ -5,7 +5,6 @@ import { useState } from "react";
 import { ZodError } from "zod";
 import { useLanguage } from "@/components/providers/language-provider";
 import type { MessageKey } from "@/lib/i18n/messages";
-import { createClient } from "@/lib/supabase/client";
 import { getAppUrl } from "@/lib/config/app-url";
 import {
   resetPasswordRequestSchema,
@@ -73,6 +72,8 @@ export function AuthForm({
     setFieldErrors({});
     setLoading(true);
 
+    // supabase-js (~60 KB gzip) is loaded only when the form is submitted, not with the page.
+    const { createClient } = await import("@/lib/supabase/client");
     const supabase = createClient();
 
     try {

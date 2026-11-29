@@ -27,8 +27,16 @@ const sans = Manrope({
 const display = Lora({
   subsets: ["latin", "cyrillic"],
   variable: "--font-lora",
-  style: ["normal", "italic"],
   display: "swap",
+});
+
+// Italic is only used by a few accents (question of the day), so it is not preloaded.
+const displayItalic = Lora({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-lora-italic",
+  style: "italic",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -119,7 +127,7 @@ export default async function RootLayout({
 
   return (
     <html
-      className={`${sans.variable} ${display.variable}`}
+      className={`${sans.variable} ${display.variable} ${displayItalic.variable}`}
       // An explicit choice is known on the server; "system" is resolved by the init script before paint.
       data-mode={serverMode === "system" ? undefined : serverMode}
       data-theme={serverPalette}

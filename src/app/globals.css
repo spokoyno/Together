@@ -230,6 +230,7 @@
 
   --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-display-italic: var(--font-lora-italic), Georgia, "Times New Roman", serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -264,10 +265,12 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-h1 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+@layer base {
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
 }
 
 button,

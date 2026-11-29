@@ -32,7 +32,7 @@ export function AuthPageIntro({ initialError, initialMode, nextPath }: AuthPageI
     <div className="stagger">
       <div className="flex flex-col items-center pt-6 text-center" style={{ "--i": 0 } as React.CSSProperties}>
         <TogetherMark />
-        <p className="mt-6 font-display text-sm font-semibold italic tracking-wide text-accent">Together</p>
+        <p className="mt-6 font-display text-sm font-semibold text-accent">Together</p>
         <h1 className="mt-2 text-balance text-[2.25rem] leading-[1.1]">{t("authTitle")}</h1>
         <p className="mt-3 max-w-[32ch] text-balance leading-7 text-muted">{t("authSubtitle")}</p>
       </div>

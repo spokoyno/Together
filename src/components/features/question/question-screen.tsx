@@ -35,7 +35,7 @@ export function QuestionScreen({
     <>
       <BackLink />
       <p className="mt-6 text-xs font-semibold text-accent">{t("questionTitle")}</p>
-      <h1 className="mt-2 text-balance text-[2rem] italic leading-tight">{prompt}</h1>
+      <h1 className="mt-2 text-balance font-display-italic text-[2rem] italic leading-tight">{prompt}</h1>
 
       {!myAnswer ? (
         <form action={saveAnswer} className="mt-8 grid gap-3">

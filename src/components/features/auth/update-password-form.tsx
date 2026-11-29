@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ZodError } from "zod";
 import { useLanguage } from "@/components/providers/language-provider";
-import { createClient } from "@/lib/supabase/client";
 import { updatePasswordSchema } from "@/lib/validation/auth";
 
 export function UpdatePasswordForm() {
@@ -24,6 +23,7 @@ export function UpdatePasswordForm() {
 
     try {
       const parsed = updatePasswordSchema.parse({ password, confirmPassword });
+      const { createClient } = await import("@/lib/supabase/client");
       const supabase = createClient();
 
       const { error: updateError } = await supabase.auth.updateUser({
