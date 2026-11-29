@@ -15,25 +15,29 @@ import {
 import { saveDashboardPanels } from "@/lib/profile/actions";
 
 /** Icon colour per panel tone, written out so Tailwind keeps the classes. */
+/** Icon colour per panel tone (light shade at night, deep shade on paper), written out for Tailwind. */
 const TONE_ICON: Record<string, string> = {
-  sky: "text-sky-300",
-  purple: "text-purple-300",
-  slate: "text-slate-300",
-  yellow: "text-yellow-200",
-  red: "text-red-300",
-  emerald: "text-emerald-300",
-  amber: "text-amber-200",
-  pink: "text-pink-300",
-  lime: "text-lime-200",
-  fuchsia: "text-fuchsia-300",
-  orange: "text-orange-300",
-  indigo: "text-indigo-300",
-  violet: "text-violet-300",
-  rose: "text-rose-300",
-  cyan: "text-cyan-200",
-  teal: "text-teal-200",
-  blue: "text-blue-300",
+  sky: "text-sky-300 light:text-sky-700",
+  purple: "text-purple-300 light:text-purple-700",
+  slate: "text-slate-300 light:text-slate-700",
+  yellow: "text-yellow-200 light:text-yellow-800",
+  red: "text-red-300 light:text-red-700",
+  emerald: "text-emerald-300 light:text-emerald-700",
+  amber: "text-amber-200 light:text-amber-800",
+  pink: "text-pink-300 light:text-pink-700",
+  lime: "text-lime-200 light:text-lime-800",
+  fuchsia: "text-fuchsia-300 light:text-fuchsia-700",
+  orange: "text-orange-300 light:text-orange-700",
+  indigo: "text-indigo-300 light:text-indigo-700",
+  violet: "text-violet-300 light:text-violet-700",
+  rose: "text-rose-300 light:text-rose-700",
+  cyan: "text-cyan-200 light:text-cyan-800",
+  teal: "text-teal-200 light:text-teal-800",
+  blue: "text-blue-300 light:text-blue-700",
 };
+
+/** The user's first sections (their own order) get full tiles; the rest are a quick list. */
+const FEATURED_COUNT = 4;
 
 function toneName(tone: string) {
   return tone.match(/from-([a-z]+)-/)?.[1] ?? "rose";
@@ -95,19 +99,15 @@ export function DashboardPanels({ preferences }: DashboardPanelsProps) {
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
-        {panels.map((panel) => {
+        {panels.slice(0, FEATURED_COUNT).map((panel) => {
           const Icon = panel.icon;
           const tone = toneName(panel.tone);
           return (
             <Link
-              className={`dashboard-panel-card relative flex min-h-[7.5rem] flex-col justify-between overflow-hidden rounded-[1.5rem] p-3.5`}
+              className="dashboard-panel-card relative flex min-h-[7.5rem] flex-col justify-between overflow-hidden rounded-[1.5rem] p-3.5"
               href={panel.href}
               key={panel.id}
             >
-              <div
-                aria-hidden
-                className={`pointer-events-none absolute -right-6 -top-6 size-24 rounded-full bg-gradient-to-br opacity-70 blur-2xl ${panel.tone}`}
-              />
               <div
                 className={`relative grid size-10 place-items-center rounded-2xl bg-gradient-to-br ring-1 ring-white/5 ${panel.tone} ${TONE_ICON[tone] ?? "text-accent"}`}
               >
@@ -123,6 +123,26 @@ export function DashboardPanels({ preferences }: DashboardPanelsProps) {
           );
         })}
       </div>
+
+      {panels.length > FEATURED_COUNT ? (
+        <ul className="mt-2.5 grid grid-cols-2 gap-x-2.5 overflow-hidden rounded-[1.5rem] surface-panel px-1.5 py-1.5">
+          {panels.slice(FEATURED_COUNT).map((panel) => {
+            const Icon = panel.icon;
+            const tone = toneName(panel.tone);
+            return (
+              <li key={panel.id}>
+                <Link
+                  className="flex min-h-11 items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm font-medium hover:bg-input-bg"
+                  href={panel.href}
+                >
+                  <Icon aria-hidden className={`size-4 shrink-0 ${TONE_ICON[tone] ?? "text-accent"}`} />
+                  <span className="truncate">{t(PANEL_LABEL_KEYS[panel.id])}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
 
       <ModalSheet onClose={() => setShowEditor(false)} open={showEditor}>
         <p className="font-display text-xl font-semibold">{t("dashboardPanelsTitle")}</p>

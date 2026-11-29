@@ -41,7 +41,7 @@ export function ConfirmDeleteButton({ onConfirm, disabled }: ConfirmDeleteButton
   return (
     <button
       aria-label={t("commonDelete")}
-      className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-background/50 text-muted backdrop-blur-md hover:text-danger-text disabled:opacity-60"
+      className="grid size-9 shrink-0 place-items-center rounded-full bg-background/85 text-muted hover:text-danger-text disabled:opacity-60"
       disabled={disabled}
       onClick={() => setConfirming(true)}
       type="button"

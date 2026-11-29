@@ -34,7 +34,7 @@ export function QuestionScreen({
   return (
     <>
       <BackLink />
-      <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">{t("questionTitle")}</p>
+      <p className="mt-6 text-xs font-semibold text-accent">{t("questionTitle")}</p>
       <h1 className="mt-2 text-balance text-[2rem] italic leading-tight">{prompt}</h1>
 
       {!myAnswer ? (

@@ -2,17 +2,41 @@
 
 import { useTheme } from "@/components/providers/theme-provider";
 import { useLanguage } from "@/components/providers/language-provider";
+import { Monitor, Moon, Sun } from "lucide-react";
+import { TabGrid } from "@/components/ui/tab-grid";
 import {
   COLOR_PALETTES,
   PALETTE_LABELS,
+  type ThemeMode,
 } from "@/lib/theme/constants";
 
+const MODE_ICONS = { system: Monitor, light: Sun, dark: Moon } as const;
+
 export function PalettePicker() {
-  const { palette, setPalette } = useTheme();
+  const { palette, setPalette, mode, setMode } = useTheme();
   const { t } = useLanguage();
 
   return (
     <div className="rounded-3xl surface-panel p-5">
+      <p className="font-semibold">{t("themeModeTitle")}</p>
+      <div className="mt-3">
+        <TabGrid<ThemeMode>
+          onChange={setMode}
+          tabs={(["system", "light", "dark"] as const).map((id) => {
+            const Icon = MODE_ICONS[id];
+            return {
+              id,
+              label: (
+                <span className="inline-flex items-center justify-center gap-1.5">
+                  <Icon aria-hidden className="size-4" />
+                  {t(id === "system" ? "themeModeSystem" : id === "light" ? "themeModeLight" : "themeModeDark")}
+                </span>
+              ),
+            };
+          })}
+          value={mode}
+        />
+      </div>
       <p className="font-semibold">{t("profileColorPalette")}</p>
       <div className="mt-3 grid grid-cols-5 gap-2">
         {COLOR_PALETTES.map((id) => (

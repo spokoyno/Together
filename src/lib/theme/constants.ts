@@ -29,3 +29,14 @@ export const PALETTE_LABELS: Record<ColorPalette, string> = {
   emerald: "Forest",
   amber: "Gold",
 };
+
+/** Light "paper" or dark "evening"; "system" follows the device setting. */
+export const THEME_MODES = ["system", "light", "dark"] as const;
+export type ThemeMode = (typeof THEME_MODES)[number];
+export const DEFAULT_THEME_MODE: ThemeMode = "system";
+export const MODE_STORAGE_KEY = "together-mode";
+export const MODE_COOKIE_NAME = "together-mode";
+
+export function isThemeMode(value: string | null | undefined): value is ThemeMode {
+  return THEME_MODES.includes(value as ThemeMode);
+}

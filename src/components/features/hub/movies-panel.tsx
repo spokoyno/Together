@@ -289,8 +289,10 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                     <img
                       alt=""
                       className="aspect-[2/3] w-full object-cover"
+                      height={513}
                       loading="lazy"
                       src={movie.poster_url}
+                      width={342}
                     />
                   ) : (
                     <div className="grid aspect-[2/3] w-full place-items-center bg-input-bg text-muted">
@@ -314,7 +316,7 @@ export function MoviesPanel({ movies, collections, userId, partnerId, partnerNam
                     {collections.length ? (
                       <button
                         aria-label={t("hubToCollection")}
-                        className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/45 text-white backdrop-blur-md"
+                        className="grid size-9 shrink-0 place-items-center rounded-xl bg-black/60 text-white"
                         disabled={isPending}
                         onClick={() => setCollectionPicker({ movieId: movie.id, movieTitle: movie.title })}
                         type="button"

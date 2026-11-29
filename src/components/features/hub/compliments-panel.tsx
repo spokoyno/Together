@@ -223,7 +223,7 @@ export function ComplimentsPanel({ partnerName, state }: ComplimentsPanelProps) 
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-6">
           <div className="w-full max-w-sm rounded-3xl surface-panel p-6 text-center shadow-2xl">
             <Gift aria-hidden className="mx-auto size-10 text-accent" />
-            <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-accent">
+            <p className="mt-3 text-sm font-semibold text-accent">
               {t("hubComplimentsForYou")}
             </p>
             <p className="mt-4 text-xl font-semibold leading-8">{drawnText}</p>

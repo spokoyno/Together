@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import {
+  BookHeart,
   BookOpen,
   ChefHat,
   ChevronRight,
@@ -9,7 +10,6 @@ import {
   Gift,
   Heart,
   ListChecks,
-  Sparkles,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
@@ -60,7 +60,7 @@ function feedSubtitle(item: ActivityFeedItem, t: (key: MessageKey, params?: Reco
 }
 
 const KIND_ICONS: Record<ActivityFeedItem["kind"], LucideIcon> = {
-  memory: Sparkles,
+  memory: BookHeart,
   movie_watched: Clapperboard,
   cooking: ChefHat,
   wish_fulfilled: Gift,
@@ -145,11 +145,13 @@ function FeedCard({ item, locale, t }: { item: ActivityFeedItem; locale: string;
       <img
         alt=""
         className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03]"
+        height={600}
         loading="lazy"
         src={item.media_url}
+        width={800}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white">
         <Icon aria-hidden className="size-3.5" />
         {t(KIND_KEYS[item.kind])}
       </span>
@@ -167,7 +169,7 @@ function FeedCard({ item, locale, t }: { item: ActivityFeedItem; locale: string;
         <Icon aria-hidden className="size-5" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">{t(KIND_KEYS[item.kind])}</p>
+        <p className="text-[11px] font-semibold text-accent">{t(KIND_KEYS[item.kind])}</p>
         <h3 className="mt-0.5 font-semibold leading-snug">{title}</h3>
         {subtitle ? <p className="mt-0.5 line-clamp-2 text-sm text-muted">{subtitle}</p> : null}
         <p className="mt-1.5 text-xs text-muted">

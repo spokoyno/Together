@@ -75,7 +75,7 @@ export function DashboardHome({
   }
 
   const partnerMoodEmoji = partnerMood.customLabel
-    ? (partnerMood.customEmoji ?? "✨")
+    ? (partnerMood.customEmoji ?? "🙂")
     : partnerMood.level
       ? MOOD_EMOJI[partnerMood.level]
       : null;
@@ -94,7 +94,7 @@ export function DashboardHome({
           <p className="text-sm font-medium text-muted">
             {formatDateLocalized(locale, new Date().toISOString())}
           </p>
-          <h1 className="mt-1 truncate text-[1.75rem] leading-tight">
+          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight">
             {greeting}
             {myName ? `, ${myName}` : ""}
           </h1>
@@ -110,7 +110,14 @@ export function DashboardHome({
         {heroPhotoUrl ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img alt="" className="absolute inset-0 size-full object-cover" src={heroPhotoUrl} />
+            <img
+              alt=""
+              className="absolute inset-0 size-full object-cover"
+              fetchPriority="high"
+              height={900}
+              src={heroPhotoUrl}
+              width={900}
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/10" />
           </>
         ) : (
@@ -123,19 +130,24 @@ export function DashboardHome({
         <div className="relative flex min-h-60 flex-col justify-between p-5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center">
-              <div className="rounded-full ring-[3px] ring-background">
-                <UserAvatar imageUrl={myAvatarUrl} name={myName || t("commonYou")} size="md" />
+              {/* Ring colours are the two inks: mine and my partner's (DESIGN.md). */}
+              <div className="rounded-full p-[3px] bg-me">
+                <div className="rounded-full ring-2 ring-background">
+                  <UserAvatar imageUrl={myAvatarUrl} name={myName || t("commonYou")} size="md" />
+                </div>
               </div>
               <div className="z-10 -mx-2 grid size-8 place-items-center rounded-full btn-primary ring-[3px] ring-background">
                 <Heart aria-hidden className="heartbeat size-4 fill-current" />
               </div>
-              <div className="rounded-full ring-[3px] ring-background">
-                <UserAvatar imageUrl={partnerAvatarUrl} name={partnerName} size="md" />
+              <div className="rounded-full p-[3px] bg-you">
+                <div className="rounded-full ring-2 ring-background">
+                  <UserAvatar imageUrl={partnerAvatarUrl} name={partnerName} size="md" />
+                </div>
               </div>
             </div>
 
             <Link
-              className="flex max-w-[55%] items-center gap-2 rounded-full border border-white/10 bg-background/55 py-1.5 pl-2 pr-3 backdrop-blur-md"
+              className="flex max-w-[55%] items-center gap-2 rounded-full bg-background/85 py-1.5 pl-2 pr-3 ring-1 ring-you/40"
               href="/mood"
             >
               {partnerMoodEmoji ? (
@@ -144,7 +156,7 @@ export function DashboardHome({
                 </span>
               ) : null}
               <span className="min-w-0 leading-tight">
-                <span className="block truncate text-[10px] font-medium text-muted">
+                <span className="block truncate text-[10px] font-semibold text-you">
                   {t("dashboardPartnerMood", { name: partnerName })}
                 </span>
                 <span className="block truncate text-xs font-semibold">{partnerMoodLabel}</span>
@@ -154,7 +166,7 @@ export function DashboardHome({
 
           <div className="mt-10">
             <p className="font-display text-[3.5rem] font-semibold leading-none tracking-tight tabular-nums">
-              {daysTogether ?? "—"}
+              {daysTogether ?? "…"}
             </p>
             <p className="mt-2 text-sm font-medium text-foreground/85">
               {t("dashboardDaysTogether")}
@@ -234,7 +246,7 @@ export function DashboardHome({
 
         <Link className="dashboard-panel-card group flex flex-col rounded-[1.6rem] p-4" href="/question">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent">
               <MessageCircleQuestion aria-hidden className="size-3.5" />
               {t("dashboardQuestionTitle")}
             </span>

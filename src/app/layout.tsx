@@ -10,8 +10,11 @@ import { loadLocaleOverrides } from "@/lib/i18n/messages";
 import { getProfilePreferences } from "@/lib/profile/preferences.server";
 import {
   DEFAULT_COLOR_PALETTE,
+  DEFAULT_THEME_MODE,
+  MODE_COOKIE_NAME,
   THEME_COOKIE_NAME,
   isColorPalette,
+  isThemeMode,
 } from "@/lib/theme/constants";
 import "./globals.css";
 
@@ -29,7 +32,7 @@ const display = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Together — space for two",
+  title: "Together, a space for two",
   description: "Private app for couples.",
   manifest: "/manifest.webmanifest",
   applicationName: "Together",
@@ -73,8 +76,11 @@ const themeInitScript = `
     else if (palettes.includes(cookieTheme)) theme = cookieTheme;
     localStorage.setItem(key, theme);
     document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = "dark";
     document.cookie = "together-theme=" + theme + "; path=/; max-age=31536000; samesite=lax";
+    const storedMode = localStorage.getItem("together-mode");
+    const mode = storedMode === "light" || storedMode === "dark" ? storedMode : "system";
+    document.documentElement.dataset.mode =
+      mode === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : mode;
     const localeKey = "together-locale";
     const cookieLocale = document.cookie.match(/(?:^|; )together-locale=([a-z]{2})(?:;|$)/)?.[1];
     const storedLocale = localStorage.getItem(localeKey);
@@ -90,6 +96,7 @@ async function resolveServerPreferences() {
   const cookieStore = await cookies();
   const cookieTheme = cookieStore.get(THEME_COOKIE_NAME)?.value;
   const cookieLocale = cookieStore.get(LOCALE_COOKIE_NAME)?.value;
+  const cookieMode = cookieStore.get(MODE_COOKIE_NAME)?.value;
   const palette = isColorPalette(cookieTheme) ? cookieTheme : null;
   const locale = cookieLocale ? normalizeLocale(cookieLocale) : null;
 
@@ -99,18 +106,22 @@ async function resolveServerPreferences() {
   return {
     palette: palette ?? saved?.palette ?? DEFAULT_COLOR_PALETTE,
     locale: locale ?? saved?.locale ?? DEFAULT_LOCALE,
+    mode: isThemeMode(cookieMode) ? cookieMode : DEFAULT_THEME_MODE,
   };
 }
 
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const { palette: serverPalette, locale: serverLocale } = await resolveServerPreferences();
+  const { palette: serverPalette, locale: serverLocale, mode: serverMode } =
+    await resolveServerPreferences();
   const localeOverrides = await loadLocaleOverrides(serverLocale);
 
   return (
     <html
       className={`${sans.variable} ${display.variable}`}
+      // An explicit choice is known on the server; "system" is resolved by the init script before paint.
+      data-mode={serverMode === "system" ? undefined : serverMode}
       data-theme={serverPalette}
       lang={serverLocale}
       suppressHydrationWarning
@@ -121,7 +132,7 @@ export default async function RootLayout({
         </Script>
       </head>
       <body>
-        <ThemeProvider initialPalette={serverPalette}>
+        <ThemeProvider initialMode={serverMode} initialPalette={serverPalette}>
           <LanguageProvider initialLocale={serverLocale} initialOverrides={localeOverrides}>
             {children}
             <PwaRegister />

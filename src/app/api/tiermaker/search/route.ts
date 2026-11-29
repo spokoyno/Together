@@ -90,7 +90,7 @@ export async function GET(request: Request) {
 
     if (!html) {
       return NextResponse.json(
-        { results: [], error: "TierMaker unavailable — paste a link manually" },
+        { results: [], error: "TierMaker unavailable. Paste a link manually" },
         { status: 502 },
       );
     }

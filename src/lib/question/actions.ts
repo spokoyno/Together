@@ -221,7 +221,7 @@ export async function saveAnswer(formData: FormData): Promise<void> {
       userId: partnerId,
       type: "daily_answer",
       title: "Партнёр ответил на вопрос дня",
-      body: `${profile?.display_name ?? "Партнёр"} уже ответил — ваш ответ откроет его.`,
+      body: `${profile?.display_name ?? "Партнёр"} уже ответил. Ваш ответ откроет его.`,
       linkPath: "/question",
       referenceId: parsed.data.dailyQuestionId,
     });

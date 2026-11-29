@@ -511,7 +511,7 @@ export function ChatPanel({
             {renderedMessages.map(({ message, showDay }) => (
               <div key={message.id}>
                 {showDay ? (
-                  <p className="sticky top-1 z-[1] mx-auto my-4 w-fit rounded-full border border-border/60 bg-chat-bg/80 px-3 py-1 text-center text-[11px] font-semibold text-muted backdrop-blur">
+                  <p className="sticky top-1 z-[1] mx-auto my-4 w-fit rounded-full border border-border/60 bg-chat-bg px-3 py-1 text-center text-[11px] font-semibold text-muted">
                     {formatChatDayHeaderLocalized(locale, message.createdAt)}
                   </p>
                 ) : null}

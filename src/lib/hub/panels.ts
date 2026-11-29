@@ -14,12 +14,12 @@ import {
   Plane,
   Repeat,
   ShoppingBag,
-  Sparkles,
+  Camera,
   Star,
   Timer,
   Trophy,
   Tv,
-  Wand2,
+  Film,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -78,7 +78,7 @@ export const DASHBOARD_PANELS: DashboardPanelConfig[] = [
     label: "Аниме",
     description: "Любимое аниме",
     href: "/memories/anime",
-    icon: Wand2,
+    icon: Film,
     tone: "from-red-500/20 to-red-500/5",
   },
   {
@@ -142,7 +142,7 @@ export const DASHBOARD_PANELS: DashboardPanelConfig[] = [
     label: "Моменты",
     description: "Фото и заметки",
     href: "/memories/moments",
-    icon: Sparkles,
+    icon: Camera,
     tone: "from-violet-500/20 to-violet-500/5",
   },
   {

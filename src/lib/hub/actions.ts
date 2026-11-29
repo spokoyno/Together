@@ -320,7 +320,7 @@ export async function drawCompliment(): Promise<
     .limit(50);
 
   if (!compliments?.length) {
-    return actionError("Банка пуста — попросите партнёра добавить комплимент.");
+    return actionError("Банка пуста. Попросите партнёра добавить комплимент.");
   }
 
   const picked = compliments[Math.floor(Math.random() * compliments.length)]!;

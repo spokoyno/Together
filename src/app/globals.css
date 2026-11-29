@@ -18,6 +18,7 @@
   --on-accent: #ffffff;
   --accent-soft: #3a2026;
   --accent-2: #f3c38f;
+  --accent-2-ink: #9a4f1c;
   --border: #352823;
   --chat-bg: #140e0d;
   --chat-incoming: #271d1a;
@@ -49,6 +50,7 @@
   --on-accent: #ffffff;
   --accent-soft: #1c2a3d;
   --accent-2: #9fd6e6;
+  --accent-2-ink: #1d6b78;
   --border: #263040;
   --chat-bg: #0d1015;
   --chat-incoming: #1c222c;
@@ -80,6 +82,7 @@
   --on-accent: #ffffff;
   --accent-soft: #2b2142;
   --accent-2: #f0b3d6;
+  --accent-2-ink: #9a3473;
   --border: #2f2840;
   --chat-bg: #110e17;
   --chat-incoming: #221d2e;
@@ -111,6 +114,7 @@
   --on-accent: #ffffff;
   --accent-soft: #183129;
   --accent-2: #d8e39a;
+  --accent-2-ink: #66701c;
   --border: #233530;
   --chat-bg: #0c1210;
   --chat-incoming: #1a2420;
@@ -142,6 +146,7 @@
   --on-accent: #ffffff;
   --accent-soft: #3a2c17;
   --accent-2: #f2a48a;
+  --accent-2-ink: #a3432a;
   --border: #372d20;
   --chat-bg: #120e0a;
   --chat-incoming: #261f16;
@@ -161,6 +166,38 @@
   color-scheme: dark;
 }
 
+/*
+ * Paper mode: the same five palettes on cream paper with dark ink.
+ * --accent becomes the deep fill tone and --accent-2 its darker ink so both read on light surfaces.
+ * data-mode is resolved to light/dark before paint by the init script in app/layout.tsx.
+ */
+[data-mode="light"] {
+  --background: #f7f1ea;
+  --foreground: #2a1f1b;
+  --surface: #fffaf5;
+  --surface-elevated: #ffffff;
+  --input-bg: #f1e8df;
+  --muted: #6b5d55;
+  /* Text-weight accent: the fill tone deepened so small text keeps 4.5:1 on paper. */
+  --accent: color-mix(in srgb, var(--accent-fill) 80%, #000);
+  --accent-2: var(--accent-2-ink);
+  --accent-soft: color-mix(in srgb, var(--accent-fill) 11%, #fffaf5);
+  --border: #e5d9ce;
+  --chat-bg: #f4ece3;
+  --chat-incoming: #fffaf5;
+  --nav-bg: rgb(255 250 245 / 0.86);
+  --shadow: rgb(70 45 30 / 0.16);
+  --glow: color-mix(in srgb, var(--accent-fill) 14%, transparent);
+  --glow-2: color-mix(in srgb, var(--accent-2-ink) 9%, transparent);
+  --danger-bg: #fbe9e9;
+  --danger-border: #efc2c4;
+  --danger-text: #9b2c36;
+  --success-bg: #e8f4ec;
+  --success-border: #bfdcc9;
+  --success-text: #2f6b45;
+  color-scheme: light;
+}
+
 /* Palette variables as Tailwind colors: text-muted, bg-surface, border-border, bg-accent-fill … */
 @theme inline {
   --color-background: var(--background);
@@ -174,6 +211,9 @@
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-2: var(--accent-2);
+  /* Two inks: what I did vs what my partner did. */
+  --color-me: var(--accent);
+  --color-you: var(--accent-2);
   --color-border: var(--border);
   --color-chat-bg: var(--chat-bg);
   --color-chat-incoming: var(--chat-incoming);
@@ -273,7 +313,23 @@ textarea::placeholder {
   color: color-mix(in srgb, var(--muted) 80%, transparent);
 }
 
+@custom-variant light (&:where([data-mode="light"], [data-mode="light"] *));
+
 @layer base {
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  summary,
+  select,
+  label:has(input[type="radio"], input[type="checkbox"]),
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -401,8 +457,9 @@ input[type="radio"] {
   }
 }
 
+/* Three beats on arrival, then still: a greeting, not a loop. */
 .heartbeat {
-  animation: heartbeat 2.4s ease-in-out infinite;
+  animation: heartbeat 1.6s ease-in-out 0.4s 3;
 }
 
 @keyframes shimmer {
@@ -598,10 +655,11 @@ body::after {
     box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--chat-outgoing) 90%, transparent);
   }
 
+  /* Partner messages carry the partner ink (two-inks motif, DESIGN.md). */
   .bubble-in {
-    background: var(--chat-incoming);
+    background: color-mix(in srgb, var(--accent-2) 11%, var(--chat-incoming));
     color: var(--foreground);
-    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-2) 22%, var(--border));
   }
 }
 

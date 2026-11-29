@@ -46,7 +46,7 @@ function MoodTimeline({ moods, emptyTitle, emptyDescription }: {
               aria-hidden
               className="relative grid size-9 shrink-0 place-items-center rounded-full bg-surface-elevated text-xl ring-4 ring-background"
             >
-              {MOOD_EMOJI[level] ?? "✨"}
+              {MOOD_EMOJI[level] ?? "🙂"}
             </span>
             <div className="min-w-0 flex-1 pt-0.5">
               <div className="flex items-baseline justify-between gap-2">

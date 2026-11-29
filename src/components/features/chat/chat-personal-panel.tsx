@@ -101,7 +101,7 @@ export function ChatPersonalPanel({
       </section>
 
       <section className="mt-6">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
+        <h2 className="text-sm font-semibold text-muted">
           {t("chatSavedMessages")}
         </h2>
         <p className="mt-1 text-xs text-muted">{t("chatSavedHint")}</p>
@@ -155,7 +155,7 @@ export function ChatPersonalPanel({
       </section>
 
       <section className="mt-8">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
+        <h2 className="text-sm font-semibold text-muted">
           {t("chatMyNotes")}
         </h2>
         <p className="mt-1 text-xs text-muted">{t("chatNotesFromSaved")}</p>

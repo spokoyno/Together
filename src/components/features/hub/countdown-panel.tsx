@@ -66,15 +66,11 @@ export function CountdownPanel({ events }: CountdownPanelProps) {
               className="relative flex items-center gap-4 overflow-hidden rounded-[1.6rem] surface-card p-4"
               key={event.id}
             >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -left-8 -top-10 size-32 rounded-full bg-accent/15 blur-2xl"
-              />
               <div className="relative grid w-[4.5rem] shrink-0 place-items-center rounded-[1.2rem] bg-accent-soft py-3 text-center">
                 <span className="font-display text-3xl font-semibold leading-none tabular-nums text-accent">
                   {daysUntil(event.target_date)}
                 </span>
-                <span className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-accent/80">
+                <span className="mt-1 text-[10px] font-semibold text-accent/80">
                   {t("commonDays")}
                 </span>
               </div>

@@ -1,7 +1,9 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 type TabGridProps<T extends string> = {
-  tabs: { id: T; label: string }[];
+  tabs: { id: T; label: ReactNode }[];
   value: T;
   onChange: (id: T) => void;
 };

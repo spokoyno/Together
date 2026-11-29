@@ -10,7 +10,7 @@ export const MOOD_LABELS: Record<MoodLevel, string> = {
 };
 
 export const MOOD_EMOJI: Record<MoodLevel, string> = {
-  great: "✨",
+  great: "🥰",
   good: "🙂",
   neutral: "😐",
   irritated: "😤",
